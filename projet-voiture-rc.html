@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet — Voiture radiocommandée (V2)</title>
+<script src="./support.js"></script>
+<script src="./i18n-dict.js"></script>
+<script src="./i18n.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F2F0}
+a{color:#1E2023}a:hover{color:#1E2023}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E2023; background-color: #F5F5F5; background-image: linear-gradient(rgba(0,0,0,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.045) 1px, transparent 1px); background-size: 44px 44px; min-height: 100vh">
+<div style="position: sticky; top: 0; z-index: 10; padding: 12px 20px 0">
+<dc-import name="V2-Nav" current="2" hint-size="100%,54px"></dc-import>
+</div>
+<div style="max-width: 1180px; margin: 0 auto; padding: 40px 32px 80px; display: flex; flex-direction: column; gap: 32px">
+<a href="projets.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: #4A4D53; text-decoration: none">← Retour aux projets</a>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #5E6166">PROJET TUTORÉ · SEPT. 2026 → EN COURS</span>
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 4vw, 44px); line-height: 1.1">Voiture radiocommandée</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.75; color: #4A4D53">En équipe de 4, nous concevons toute l'électronique d'une voiture télécommandée et de sa manette, à partir du châssis et de la mécanique d'une voiture RC existante (FTX Comet 1/12).</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="border: 1px solid #DADAD6; border-radius: 12px; background: #FFFFFF; padding: 14px 18px; display: flex; gap: 12px; align-items: center; min-width: 170px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3A3D42">&lt;/&gt;</span><span><span style="display: block; font-weight: 700; font-size: 18px">4</span><span style="font-size: 12px; color: #4A4D53">étudiants dans l'équipe</span></span></div>
+<div style="border: 1px solid #DADAD6; border-radius: 12px; background: #FFFFFF; padding: 14px 18px; display: flex; gap: 12px; align-items: center; min-width: 170px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3A3D42">◎</span><span><span style="display: block; font-weight: 700; font-size: 18px">En cours</span><span style="font-size: 12px; color: #4A4D53">depuis sept. 2026</span></span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px dashed #C6C6C2; border-radius: 10px; font-size: 13px; color: #5E6166">▶ Vidéo [à venir]</span>
+<span style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px dashed #C6C6C2; border-radius: 10px; font-size: 13px; color: #5E6166">↗ Routage KiCad ci-contre</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 600">Technologies utilisées</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<span style="padding: 6px 12px; border: 1px solid #DADAD6; border-radius: 999px; background: #FFFFFF; color: #3A3D42">STM32 Nucleo-L432KC</span>
+<span style="padding: 6px 12px; border: 1px solid #DADAD6; border-radius: 999px; background: #FFFFFF; color: #3A3D42">Radio HC-12</span>
+<span style="padding: 6px 12px; border: 1px solid #DADAD6; border-radius: 999px; background: #FFFFFF; color: #3A3D42">KiCad</span>
+<span style="padding: 6px 12px; border: 1px solid #DADAD6; border-radius: 999px; background: #FFFFFF; color: #3A3D42">C embarqué</span>
+</div>
+</div>
+</div>
+
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="border: 1px solid #DADAD6; border-radius: 16px; background: #FFFFFF; padding: 14px; display: flex; align-items: center; justify-content: center"><img src="img/chassis.jpg" alt="Voiture RC démontée : châssis, moteur, batterie et cartes" style="width: 100%; object-fit: contain; display: block"></div>
+<div style="border: 1px solid #DADAD6; border-radius: 16px; overflow: hidden; background: #1E3A5F"><img src="img/pcb.jpg" alt="Routage KiCad de la carte de la manette" style="width: 100%; display: block"></div>
+<div style="border: 1px solid #DADAD6; border-radius: 16px; background: #FFFFFF; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600">✦ Étapes clés</span>
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.6; color: #4A4D53">
+<li>Choix de l'architecture et des composants (STM32, radio HC-12, joysticks analogiques)</li>
+<li>Schémas et routage des cartes voiture et manette sous KiCad</li>
+<li>Fabrication des cartes, implantation et soudure</li>
+<li>Programmation : lecture des joysticks, radio, propulsion et direction</li>
+<li>Tests : chaque carte, puis la liaison radio, puis la voiture complète</li>
+</ol>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
+<div style="border: 1px solid #DADAD6; border-radius: 16px; background: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166">MA PART</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #3A3D42">[À ÉCRIRE PAR TOI : ce que tu as fait toi-même, en 3 ou 4 lignes.]</p>
+<p style="margin: 0; font-size: 12px; color: #5E6166">Avec Luis, Romain et Célian.</p>
+</div>
+<div style="border: 1px solid #DADAD6; border-radius: 16px; background: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166">CE QUI A PLANTÉ → CE QUE J'AI CORRIGÉ</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #3A3D42">[Un vrai problème rencontré, comment tu l'as trouvé, ce que tu as changé et le résultat.]</p>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

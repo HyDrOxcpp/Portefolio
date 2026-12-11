@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu du portfolio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Navigation principale" style="max-width: 1180px; margin: 0 auto; padding: 4px 10px 4px 22px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; border: 1px solid #DADAD6; border-radius: 14px; background: #FFFFFF; font-family: 'JetBrains Mono', monospace; color: #1E2023">
+<a href="index.html" style="font-size: 14px; color: #3A3D42; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">gabin.lochard</a>
+<div style="display: flex; align-items: center; gap: 4px 22px; flex-wrap: wrap">
+<div ref="{{setBox}}" onMouseLeave="{{leave}}" style="position: relative; display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 13px">
+<sc-for list="{{items}}" as="n" hint-placeholder-count="4">
+<a href="{{n.href}}" aria-current="{{n.current}}" onMouseEnter="{{n.enter}}" onFocus="{{n.enter}}" onBlur="{{leave}}" style="color: {{n.color}}; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; transition: color 0.25s">{{n.label}}</a>
+</sc-for>
+<span aria-hidden="true" style="position: absolute; bottom: 0; height: 2px; border-radius: 2px; background: #1E2023; left: {{left}}; width: {{width}}; opacity: {{op}}; transition: {{trans}}"></span>
+</div>
+<div role="group" aria-label="Langue" style="display: flex; padding: 3px; border: 1px solid #DADAD6; border-radius: 999px; font-size: 12px">
+<sc-for list="{{langs}}" as="g" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{g.pressed}}" aria-label="{{g.aria}}" onClick="{{g.pick}}" style="min-width: 40px; min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; background: {{g.bg}}; color: {{g.fg}}; transition: background 0.2s, color 0.2s">{{g.code}}</button>
+</sc-for>
+</div>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":"enum","options":["0","1","2","3"],"default":"0"},"$preview":{"width":1240,"height":72}}'>
+const NAV = [['index.html', 'Accueil', 'Home'], ['profil.html', 'Profil', 'Profile'], ['projets.html', 'Projets', 'Projects'], ['contact.html', 'Contact', 'Contact']];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let lang = 'fr';
+    try { if (window.sessionStorage.getItem('gl-lang') === 'en') lang = 'en'; } catch (e) {}
+    this.state = { l: 0, w: 0, hover: null, anim: false, shown: false, lang };
+    this.box = null;
+    this.setBox = (node) => { this.box = node; };
+  }
+  cur() { const c = parseInt(this.props.current ?? '0', 10); return isNaN(c) ? 0 : c; }
+  pos(i) { if (!this.box) return null; const a = this.box.querySelectorAll('a')[i]; return a ? { l: a.offsetLeft, w: a.offsetWidth } : null; }
+  componentDidMount() {
+    const cur = this.cur();
+    let prev = cur;
+    try { const v = window.sessionStorage.getItem('gl-nav'); if (v !== null) prev = parseInt(v, 10); window.sessionStorage.setItem('gl-nav', String(cur)); } catch (e) {}
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.reduce = reduce;
+    setTimeout(() => {
+      const p0 = this.pos(reduce ? cur : prev) || this.pos(cur);
+      if (p0) this.setState({ ...p0, anim: false, shown: true });
+      setTimeout(() => { const p = this.pos(cur); if (p) this.setState({ ...p, anim: !reduce }); }, 80);
+    }, 30);
+    this.onResize = () => { const p = this.pos(this.state.hover ?? this.cur()); if (p) this.setState({ ...p, anim: false }); };
+    window.addEventListener('resize', this.onResize);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  renderVals() {
+    const cur = this.cur();
+    const lit = this.state.hover ?? cur;
+    return {
+      setBox: this.setBox,
+      items: NAV.map(([href, fr, en], i) => ({
+        href, label: this.state.lang === 'en' ? en : fr,
+        current: i === cur ? 'page' : 'false',
+        color: i === lit ? '#1E2023' : '#4A4D53',
+        enter: () => { const p = this.pos(i); if (p) this.setState({ ...p, hover: i, anim: !this.reduce }); }
+      })),
+      langs: [['fr', 'FR', 'Français'], ['en', 'EN', 'English']].map(([id, code, aria]) => ({
+        code, aria, pressed: this.state.lang === id ? 'true' : 'false',
+        bg: this.state.lang === id ? '#1E2023' : 'transparent', fg: this.state.lang === id ? '#FFFFFF' : '#4A4D53',
+        pick: () => {
+          try { window.sessionStorage.setItem('gl-lang', id); } catch (e) {}
+          this.setState({ lang: id });
+          setTimeout(() => { const p = this.pos(this.state.hover ?? this.cur()); if (p) this.setState({ ...p, anim: false }); }, 0);
+        }
+      })),
+      leave: () => { const p = this.pos(cur); if (p) this.setState({ ...p, hover: null, anim: !this.reduce }); },
+      left: this.state.l + 'px', width: this.state.w + 'px', op: this.state.shown ? '1' : '0',
+      trans: this.state.anim ? 'left 0.4s cubic-bezier(.4,0,.2,1), width 0.4s cubic-bezier(.4,0,.2,1)' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

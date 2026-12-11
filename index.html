@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabin Lochard — Accueil</title>
+<script src="./support.js"></script>
+<script src="./i18n-dict.js"></script>
+<script src="./i18n.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F2F0}
+a{color:#1E2023}a:hover{color:#1E2023}
+@keyframes blink{50%{opacity:0}}
+@keyframes pulse{from{stroke-dashoffset:40}to{stroke-dashoffset:-1000}}
+.pulse{animation-name:pulse;animation-timing-function:linear;animation-iteration-count:infinite}
+@media (prefers-reduced-motion: reduce){.pulse,.blink{animation:none!important}}
+.badge-col{margin-top:-40px}
+@media (max-width: 860px){.badge-col{margin-top:0}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E2023; background-color: #F5F5F5; background-image: linear-gradient(rgba(0,0,0,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.045) 1px, transparent 1px); background-size: 44px 44px; min-height: 100vh">
+
+<div style="position: sticky; top: 0; z-index: 10; padding: 12px 20px 0">
+<dc-import name="V2-Nav" current="0" hint-size="100%,54px"></dc-import>
+</div>
+
+<section style="position: relative; overflow: hidden; margin-top: -72px; padding-top: 72px; min-height: 820px; box-sizing: border-box; display: flex; flex-direction: column">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #F2F2F0 0%, rgba(242,242,240,0.85) 40%, rgba(242,242,240,0) 62%)"></div>
+<div style="position: relative; flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 72px 32px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="position: relative; z-index: 1; flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #4A4D53">✦ Disponible · stage mai – juin 2027 · alternance sept. 2027</p>
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(28px, 6.2vw, 88px); line-height: 0.98; letter-spacing: -0.02em; overflow-wrap: anywhere"><span style="display: block; color: #1E2023">Électronique</span><span style="display: block; color: #7A7D82">Embarquée</span></h1>
+<p style="margin: 6px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #3A3D42; min-height: 24px"><span aria-hidden="true">{{typed}}</span><span class="blink" aria-hidden="true" style="animation: blink 1s steps(1) infinite">_</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4A4D53; max-width: 520px">Gabin Lochard, étudiant en BUT GEII à l'IUT de Montpellier-Sète. Je conçois des cartes électroniques, je les soude, je les programme et je les teste.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px">
+<a href="projets.html" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; background: #1E2023; color: #F5F5F5; text-decoration: none; font-weight: 600; font-size: 14px; border-radius: 10px">Voir mes projets</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid #AEAEAA; background: rgba(242,242,240,0.6); color: #1E2023; text-decoration: none; font-weight: 600; font-size: 14px; border-radius: 10px">Télécharger le CV</a>
+</div>
+</div>
+<div style="position: relative; flex: 1 1 280px; min-width: 0; display: flex; justify-content: center">
+<svg viewBox="0 0 1440 900" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 1440px; height: 900px; transform: translate(-50%, -50%); opacity: 0.5; pointer-events: none">
+<sc-for list="{{traces}}" as="t" hint-placeholder-count="40"><path d="{{t.d}}" stroke="#D0D0CC" stroke-width="1.3" fill="none"></path></sc-for>
+<sc-for list="{{traces}}" as="t" hint-placeholder-count="40"><path class="pulse" d="{{t.d}}" pathLength="1000" stroke="#1E2023" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="40 2000" style="animation-duration: {{t.dur}}; animation-delay: {{t.delay}}"></path></sc-for>
+<sc-for list="{{vias}}" as="v" hint-placeholder-count="40"><circle cx="{{v.x}}" cy="{{v.y}}" r="3" fill="#F2F2F0" stroke="#9E9E9A" stroke-width="1.2"></circle></sc-for>
+</svg>
+<img src="img/portrait.jpg" alt="Portrait de Gabin Lochard" style="position: relative; width: 100%; max-width: 320px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 18px; border: 1px solid #C6C6C2; box-shadow: 0 24px 60px rgba(0,0,0,0.10); display: block">
+</div>
+</div>
+<p style="position: relative; margin: 0; padding: 32px 0; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; color: #5E6166">SCROLL ↓</p>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 72px 32px 40px">
+<p style="margin: 0 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #5E6166">PROJET PHARE</p>
+<article style="display: flex; flex-wrap: wrap; border: 1px solid #DADAD6; border-radius: 18px; background: #FFFFFF; overflow: hidden">
+<div style="flex: 1 1 420px; min-width: 0; min-height: 300px; background: #FFFFFF; border-right: 1px solid #E4E4E1; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box"><img src="img/chassis.jpg" alt="Voiture RC démontée : châssis, moteur, batterie et cartes" style="width: 100%; max-height: 320px; object-fit: contain; display: block"></div>
+<div style="flex: 1 1 420px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px">
+<span style="padding: 5px 10px; border-radius: 999px; background: #1E2023; color: #F5F5F5">EN COURS</span>
+<span style="padding: 5px 10px; border-radius: 999px; border: 1px solid #C6C6C2; color: #3A3D42">PROJET TUTORÉ BUT2</span>
+<span style="padding: 5px 10px; border-radius: 999px; border: 1px solid #C6C6C2; color: #3A3D42">ÉQUIPE DE 4</span>
+</div>
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Voiture radiocommandée</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4A4D53">Toute l'électronique de la voiture et de sa manette : cartes conçues sous KiCad, microcontrôleur STM32, liaison radio HC-12, programme embarqué et tests.</p>
+<a href="projet-voiture-rc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #AEAEAA; border-radius: 999px; font-size: 14px; color: #1E2023; text-decoration: none; margin-top: 6px">Étude de cas →</a>
+</div>
+</article>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 24px 32px 72px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px">
+<sc-for list="{{pages}}" as="p" hint-placeholder-count="3">
+<a href="{{p.href}}" style="text-decoration: none; color: #1E2023; border: 1px solid #DADAD6; border-radius: 16px; background: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 10px; min-height: 150px; box-sizing: border-box">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E6166">{{p.num}}</span>
+<span style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px">{{p.title}}</span>
+<span style="font-size: 14px; line-height: 1.6; color: #4A4D53; flex: 1">{{p.desc}}</span>
+<span style="font-size: 13px; color: #3A3D42">Ouvrir →</span>
+</a>
+</sc-for>
+</div>
+<p style="margin: 64px 0 0; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E6166">© 2026 Gabin Lochard</p>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+function rng(seed) { let s = seed; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+function pcb(cx, cy, half, seed) {
+  const r = rng(seed), traces = [], vias = [];
+  [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([nx, ny]) => {
+    const tx = -ny, ty = nx;
+    for (let i = 0; i < 11; i++) {
+      const off = -half + 18 + i * ((2 * half - 36) / 10);
+      const x0 = cx + nx * half + tx * off, y0 = cy + ny * half + ty * off;
+      const l1 = 20 + r() * 90, side = off < 0 ? -1 : 1, d = 30 + r() * 180;
+      const x1 = x0 + nx * l1, y1 = y0 + ny * l1;
+      const x2 = x1 + nx * d + tx * side * d, y2 = y1 + ny * d + ty * side * d;
+      const x3 = x2 + nx * 700, y3 = y2 + ny * 700;
+      traces.push({ d: `M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}L${x3.toFixed(1)} ${y3.toFixed(1)}`,
+        dur: (1.8 + r() * 3).toFixed(2) + 's', delay: '-' + (r() * 4).toFixed(2) + 's' });
+      if (r() > 0.45) vias.push({ x: x2.toFixed(1), y: y2.toFixed(1) });
+    }
+  });
+  return { traces, vias };
+}
+const PCB = pcb(720, 450, 175, 11);
+const gw = () => { try { if (window.sessionStorage.getItem('gl-lang') === 'en' && window.GL_EN_WORDS) return window.GL_EN_WORDS; } catch (e) {} return WORDS; };
+const WORDS = ['Étudiant BUT GEII', 'Électronique & systèmes embarqués', 'En recherche de stage'];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { w: 0, c: 0 }; }
+  componentDidMount() {
+    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ c: 99 }); return; }
+    this.timer = setInterval(() => {
+      const word = gw()[this.state.w % gw().length];
+      if (this.state.c < word.length + 12) this.setState({ c: this.state.c + 1 });
+      else this.setState({ w: this.state.w + 1, c: 0 });
+    }, 90);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const word = gw()[this.state.w % gw().length];
+    return {
+      typed: word.slice(0, Math.min(this.state.c, word.length)),
+      traces: PCB.traces, vias: PCB.vias,
+      pages: [
+        { num: '01', title: 'Profil', desc: 'Mon parcours, mes expériences, la montagne et les voyages.', href: 'profil.html' },
+        { num: '02', title: 'Projets', desc: 'Projets de BUT1 et BUT2, engagement au BDE, logiciels.', href: 'projets.html' },
+        { num: '03', title: 'Contact', desc: 'LinkedIn, e-mail, CV et disponibilités.', href: 'contact.html' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
