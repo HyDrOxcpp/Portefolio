@@ -1,6 +1,9 @@
 // Traduction FR -> EN du portfolio (appliquée quand on choisit EN dans le menu).
 window.GL_EN = {
 "/in/gabin-lochard": "/in/gabin-lochard",
+"CARTES": "BOARDS",
+"← Retour aux projets": "← Back to projects",
+"↗ Routage KiCad ci-contre": "↗ KiCad routing alongside",
 "✦ Disponible · stage mai – juin 2027 · alternance sept. 2027": "✦ Available · internship May – June 2027 · work-study Sept. 2027",
 "ÉQUIPE DE 4": "TEAM OF 4",
 "Étude de cas →": "Case study →",
