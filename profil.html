@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F2F2F0}
+body{margin:0;background:#E9E9E6}
 a{color:#1E2023}a:hover{color:#1E2023}
 button:focus-visible,a:focus-visible{outline:2px solid #1E2023;outline-offset:3px}
 .trek-map{aspect-ratio:5/3}
@@ -22,7 +22,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #1E2023;outline-offset:3p
 @media (max-width: 860px){.xline{display:none}}
 </style>
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #1E2023; background-color: #F2F2F0; min-height: 100vh">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E2023; background-color: #E9E9E6; min-height: 100vh">
 
 <div style="position: sticky; top: 0; z-index: 10; padding: 12px 20px 0">
 <dc-import name="V2-Nav" current="1" hint-size="100%,54px"></dc-import>
@@ -48,7 +48,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #1E2023;outline-offset:3p
 <div class="xline" aria-hidden="true" style="position: absolute; top: 8px; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, #4A4D53, #DADAD6)"></div>
 <sc-for list="{{degrees}}" as="d" hint-placeholder-count="2">
 <article style="position: relative; border: 1px solid #DADAD6; border-radius: 16px; background: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-<span class="xline" aria-hidden="true" style="position: absolute; top: -25px; left: 22px; width: 9px; height: 9px; border-radius: 50%; background: #F2F2F0; border: 1px solid #1E2023"></span>
+<span class="xline" aria-hidden="true" style="position: absolute; top: -25px; left: 22px; width: 9px; height: 9px; border-radius: 50%; background: #E9E9E6; border: 1px solid #1E2023"></span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3A3D42">{{d.when}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4D53; border: 1px solid #D0D0CC; border-radius: 6px; padding: 4px 8px">{{d.badge}}</span></div>
 <img src="{{d.logo}}" alt="{{d.logoAlt}}" style="height: 64px; width: auto; max-width: 200px; object-fit: contain; object-position: left center; align-self: flex-start; display: block; margin: 4px 0 2px">
 <h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px">{{d.title}}</h3>
@@ -67,7 +67,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #1E2023;outline-offset:3p
 <div class="xline" aria-hidden="true" style="position: absolute; top: 8px; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, #4A4D53, #DADAD6)"></div>
 <sc-for list="{{experiences}}" as="e" hint-placeholder-count="4">
 <article style="position: relative; border: 1px solid #DADAD6; border-radius: 16px; background: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 10px">
-<span class="xline" aria-hidden="true" style="position: absolute; top: -25px; left: 20px; width: 9px; height: 9px; border-radius: 50%; background: #F2F2F0; border: 1px solid #1E2023"></span>
+<span class="xline" aria-hidden="true" style="position: absolute; top: -25px; left: 20px; width: 9px; height: 9px; border-radius: 50%; background: #E9E9E6; border: 1px solid #1E2023"></span>
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3A3D42">{{e.when}}</span><img src="{{e.logo}}" alt="{{e.logoAlt}}" style="width: 96px; height: 56px; object-fit: {{e.logoFit}}; background: {{e.logoBg}}; border-radius: 10px; border: 1px solid #E4E4E1; flex: none; display: block"></div>
 <h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px">{{e.role}}</h3>
 <p style="margin: 0; font-size: 14px; color: #3A3D42">{{e.where}}</p>
@@ -122,7 +122,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #1E2023;outline-offset:3p
 <sc-for list="{{arcs}}" as="a" hint-placeholder-count="5"><path d="{{a.d}}" fill="none" stroke="#1E2023" stroke-opacity="{{a.op}}" stroke-width="{{a.w}}" stroke-linecap="round"></path></sc-for>
 <sc-for list="{{markers}}" as="m" hint-placeholder-count="2">
 <circle cx="{{m.cx}}" cy="{{m.cy}}" r="11" fill="none" stroke="#1E2023" stroke-opacity="{{m.ring}}" stroke-width="1"></circle>
-<circle cx="{{m.cx}}" cy="{{m.cy}}" r="{{m.r}}" fill="#1E2023" stroke="#F2F2F0" stroke-width="1.5"></circle>
+<circle cx="{{m.cx}}" cy="{{m.cy}}" r="{{m.r}}" fill="#1E2023" stroke="#E9E9E6" stroke-width="1.5"></circle>
 <text x="{{m.tx}}" y="{{m.ty}}" text-anchor="{{m.anchor}}" font-family="JetBrains Mono, monospace" font-size="11" fill="{{m.fill}}">{{m.label}}</text>
 </sc-for>
 </g>
@@ -312,7 +312,7 @@ class Component extends DCLogic {
       const on = st.dest === d.id;
       return {
         name: d.name, hint: d.hint, pressed: on ? 'true' : 'false',
-        bg: on ? '#1E2023' : '#FFFFFF', fg: on ? '#F2F2F0' : '#1E2023', sub: on ? '#AEAEAA' : '#5E6166', border: on ? '#1E2023' : '#DADAD6',
+        bg: on ? '#1E2023' : '#FFFFFF', fg: on ? '#E9E9E6' : '#1E2023', sub: on ? '#AEAEAA' : '#5E6166', border: on ? '#1E2023' : '#DADAD6',
         pick: () => {
           const fl = d.flon ?? d.lon, fa = d.flat ?? d.lat, z = d.z ?? 1;
           if (this.reduce) this.setState({ dest: d.id, rot: norm(fl), tilt: fa, target: null, zoom: z, zt: z });
@@ -351,7 +351,7 @@ class Component extends DCLogic {
       checkpoints: CHECKPOINTS.map((c, i) => ({
         num: '0' + (i + 1), left: c[0] + '%', top: c[1] + '%', pressed: n === i ? 'true' : 'false',
         aria: 'Trek ' + (i + 1) + ' : ' + TREKS[i].name,
-        bg: n === i ? '#1E2023' : '#F2F2F0', fg: n === i ? '#F2F2F0' : '#1E2023',
+        bg: n === i ? '#1E2023' : '#E9E9E6', fg: n === i ? '#E9E9E6' : '#1E2023',
         glow: n === i ? '0 0 0 6px rgba(0,0,0,0.12), 0 0 0 7px rgba(0,0,0,0.3)' : 'none',
         pick: () => this.setState({ trek: i })
       })),

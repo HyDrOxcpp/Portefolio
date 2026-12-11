@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F2F2F0}
+body{margin:0;background:#E9E9E6}
 a{color:#1E2023}a:hover{color:#1E2023}
 @keyframes blink{50%{opacity:0}}
 @keyframes pulse{from{stroke-dashoffset:40}to{stroke-dashoffset:-1000}}
@@ -24,7 +24,7 @@ a{color:#1E2023}a:hover{color:#1E2023}
 @media (max-width: 860px){.badge-col{margin-top:0}}
 </style>
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #1E2023; background-color: #F2F2F0; min-height: 100vh">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E2023; background-color: #E9E9E6; min-height: 100vh">
 
 <div style="position: sticky; top: 0; z-index: 10; padding: 12px 20px 0">
 <dc-import name="V2-Nav" current="0" hint-size="100%,54px"></dc-import>
@@ -39,14 +39,14 @@ a{color:#1E2023}a:hover{color:#1E2023}
 <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4A4D53; max-width: 520px">Gabin Lochard, étudiant en BUT GEII à l'IUT de Montpellier-Sète. Je conçois des cartes électroniques, je les soude, je les programme et je les teste.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px">
 <a href="projets.html" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; background: #1E2023; color: #F5F5F5; text-decoration: none; font-weight: 600; font-size: 14px; border-radius: 10px">Voir mes projets</a>
-<a href="cv/CV_Gabin_Lochard.pdf" target="_blank" rel="noopener" download="CV_Gabin_Lochard.pdf" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid #AEAEAA; background: rgba(242,242,240,0.6); color: #1E2023; text-decoration: none; font-weight: 600; font-size: 14px; border-radius: 10px">Télécharger le CV</a>
+<a href="cv/CV_Gabin_Lochard.pdf" target="_blank" rel="noopener" download="CV_Gabin_Lochard.pdf" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid #AEAEAA; background: rgba(233,233,230,0.6); color: #1E2023; text-decoration: none; font-weight: 600; font-size: 14px; border-radius: 10px">Télécharger le CV</a>
 </div>
 </div>
 <div style="position: relative; flex: 1 1 280px; min-width: 0; display: flex; justify-content: center">
 <svg viewBox="0 0 1440 900" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 1440px; height: 900px; transform: translate(-50%, -50%); opacity: 0.55; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 40%), linear-gradient(180deg, #000 68%, transparent 90%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 22%, #000 40%), linear-gradient(180deg, #000 68%, transparent 90%); mask-composite: intersect">
 <sc-for list="{{traces}}" as="t" hint-placeholder-count="40"><path d="{{t.d}}" stroke="#D0D0CC" stroke-width="1.3" fill="none"></path></sc-for>
 <sc-for list="{{traces}}" as="t" hint-placeholder-count="40"><path class="pulse" d="{{t.d}}" pathLength="1000" stroke="#1E2023" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="40 2000" style="animation-duration: {{t.dur}}; animation-delay: {{t.delay}}"></path></sc-for>
-<sc-for list="{{vias}}" as="v" hint-placeholder-count="40"><circle cx="{{v.x}}" cy="{{v.y}}" r="3" fill="#F2F2F0" stroke="#9E9E9A" stroke-width="1.2"></circle></sc-for>
+<sc-for list="{{vias}}" as="v" hint-placeholder-count="40"><circle cx="{{v.x}}" cy="{{v.y}}" r="3" fill="#E9E9E6" stroke="#9E9E9A" stroke-width="1.2"></circle></sc-for>
 </svg>
 <img src="img/portrait.jpg" alt="Portrait de Gabin Lochard" style="position: relative; width: 280px; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 18px; border: 1px solid #C6C6C2; box-shadow: 0 24px 60px rgba(0,0,0,0.10); display: block">
 </div>
