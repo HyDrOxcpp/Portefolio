@@ -50,6 +50,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #1E2023;outline-offset:3p
 <article style="position: relative; border: 1px solid #DADAD6; border-radius: 16px; background: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 10px">
 <span class="xline" aria-hidden="true" style="position: absolute; top: -25px; left: 22px; width: 9px; height: 9px; border-radius: 50%; background: #F2F2F0; border: 1px solid #1E2023"></span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3A3D42">{{d.when}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4D53; border: 1px solid #D0D0CC; border-radius: 6px; padding: 4px 8px">{{d.badge}}</span></div>
+<img src="{{d.logo}}" alt="{{d.logoAlt}}" style="height: 64px; width: auto; max-width: 200px; object-fit: contain; object-position: left center; align-self: flex-start; display: block; margin: 4px 0 2px">
 <h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px">{{d.title}}</h3>
 <p style="margin: 0; font-size: 14px; color: #4A4D53">{{d.where}}</p>
 <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #4A4D53">{{d.detail}}</p>
@@ -331,8 +332,8 @@ class Component extends DCLogic {
         { tag: '05 · ENSUITE', text: 'Stage de 8 semaines en mai – juin 2027, puis alternance à partir de septembre 2027, en France ou à l\'étranger.' }
       ],
       degrees: [
-        { when: '2025 → 2028', badge: 'EN COURS', title: 'BUT GEII · Électronique et Systèmes Embarqués', where: 'IUT de Montpellier-Sète', detail: 'BUT1 en 2025-2026, BUT2 en 2026-2027.' },
-        { when: '2025', badge: 'MENTION ASSEZ BIEN', title: 'Baccalauréat général', where: 'Lycée Amiral de Grasse', detail: 'Spécialités : mathématiques, physique, anglais monde contemporain.' }
+        { when: '2025 → 2028', badge: 'EN COURS', title: 'BUT GEII · Électronique et Systèmes Embarqués', where: 'IUT de Montpellier-Sète', logo: 'img/logo-iut.png', logoAlt: 'Logo de l\'IUT de Montpellier-Sète', detail: 'BUT1 en 2025-2026, BUT2 en 2026-2027.' },
+        { when: '2025', badge: 'MENTION ASSEZ BIEN', title: 'Baccalauréat général', where: 'Lycée Amiral de Grasse', logo: 'img/logo-amiral.png', logoAlt: 'Logo du lycée Amiral de Grasse', detail: 'Spécialités : mathématiques, physique, anglais monde contemporain.' }
       ],
       experiences: EXPERIENCES,
       skills: [

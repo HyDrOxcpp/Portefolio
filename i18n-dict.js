@@ -1,6 +1,8 @@
 // Traduction FR -> EN du portfolio (appliquée quand on choisit EN dans le menu).
 window.GL_EN = {
 "/in/gabin-lochard": "/in/gabin-lochard",
+"@Logo de l'IUT de Montpellier-Sète": "IUT Montpellier-Sète logo",
+"@Logo du lycée Amiral de Grasse": "Lycée Amiral de Grasse logo",
 "CARTES": "BOARDS",
 "← Retour aux projets": "← Back to projects",
 "↗ Routage KiCad ci-contre": "↗ KiCad routing alongside",
