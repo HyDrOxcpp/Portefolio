@@ -24,14 +24,13 @@ a{color:#1E2023}a:hover{color:#1E2023}
 @media (max-width: 860px){.badge-col{margin-top:0}}
 </style>
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #1E2023; background-color: #F5F5F5; background-image: linear-gradient(rgba(0,0,0,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.045) 1px, transparent 1px); background-size: 44px 44px; min-height: 100vh">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E2023; background-color: #F2F2F0; background-image: linear-gradient(rgba(0,0,0,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.045) 1px, transparent 1px); background-size: 44px 44px; min-height: 100vh">
 
 <div style="position: sticky; top: 0; z-index: 10; padding: 12px 20px 0">
 <dc-import name="V2-Nav" current="0" hint-size="100%,54px"></dc-import>
 </div>
 
 <section style="position: relative; overflow: hidden; margin-top: -72px; padding-top: 72px; min-height: 820px; box-sizing: border-box; display: flex; flex-direction: column">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #F2F2F0 0%, rgba(242,242,240,0.85) 40%, rgba(242,242,240,0) 62%)"></div>
 <div style="position: relative; flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 72px 32px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
 <div style="position: relative; z-index: 1; flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #4A4D53">✦ Disponible · stage mai – juin 2027 · alternance sept. 2027</p>
@@ -44,12 +43,13 @@ a{color:#1E2023}a:hover{color:#1E2023}
 </div>
 </div>
 <div style="position: relative; flex: 1 1 280px; min-width: 0; display: flex; justify-content: center">
-<svg viewBox="0 0 1440 900" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 1440px; height: 900px; transform: translate(-50%, -50%); opacity: 0.5; pointer-events: none">
+<svg viewBox="0 0 1440 900" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 1440px; height: 900px; transform: translate(-50%, -50%); opacity: 0.55; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 40%), linear-gradient(180deg, #000 68%, transparent 90%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 22%, #000 40%), linear-gradient(180deg, #000 68%, transparent 90%); mask-composite: intersect">
 <sc-for list="{{traces}}" as="t" hint-placeholder-count="40"><path d="{{t.d}}" stroke="#D0D0CC" stroke-width="1.3" fill="none"></path></sc-for>
 <sc-for list="{{traces}}" as="t" hint-placeholder-count="40"><path class="pulse" d="{{t.d}}" pathLength="1000" stroke="#1E2023" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="40 2000" style="animation-duration: {{t.dur}}; animation-delay: {{t.delay}}"></path></sc-for>
+<sc-for list="{{pads}}" as="q" hint-placeholder-count="40"><rect x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="1" fill="#8E8E8A"></rect></sc-for>
 <sc-for list="{{vias}}" as="v" hint-placeholder-count="40"><circle cx="{{v.x}}" cy="{{v.y}}" r="3" fill="#F2F2F0" stroke="#9E9E9A" stroke-width="1.2"></circle></sc-for>
 </svg>
-<img src="img/portrait.jpg" alt="Portrait de Gabin Lochard" style="position: relative; width: 100%; max-width: 320px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 18px; border: 1px solid #C6C6C2; box-shadow: 0 24px 60px rgba(0,0,0,0.10); display: block">
+<img src="img/portrait.jpg" alt="Portrait de Gabin Lochard" style="position: relative; width: 280px; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 18px; border: 1px solid #C6C6C2; box-shadow: 0 24px 60px rgba(0,0,0,0.10); display: block">
 </div>
 </div>
 <p style="position: relative; margin: 0; padding: 32px 0; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; color: #5E6166">SCROLL ↓</p>
@@ -90,13 +90,15 @@ a{color:#1E2023}a:hover{color:#1E2023}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
 function rng(seed) { let s = seed; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
-function pcb(cx, cy, half, seed) {
-  const r = rng(seed), traces = [], vias = [];
+function pcb(cx, cy, hw, hh, seed) {
+  const r = rng(seed), traces = [], vias = [], pads = [];
   [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([nx, ny]) => {
     const tx = -ny, ty = nx;
-    for (let i = 0; i < 11; i++) {
-      const off = -half + 18 + i * ((2 * half - 36) / 10);
-      const x0 = cx + nx * half + tx * off, y0 = cy + ny * half + ty * off;
+    const along = nx ? hh : hw, out = nx ? hw : hh, n = nx ? 11 : 9;
+    for (let i = 0; i < n; i++) {
+      const off = -along + 26 + i * ((2 * along - 52) / (n - 1));
+      const x0 = cx + nx * out + tx * off, y0 = cy + ny * out + ty * off;
+      pads.push({ x: (x0 + nx * 3 - (nx ? 4 : 2.5)).toFixed(1), y: (y0 + ny * 3 - (nx ? 2.5 : 4)).toFixed(1), w: nx ? 8 : 5, h: nx ? 5 : 8 });
       const l1 = 20 + r() * 90, side = off < 0 ? -1 : 1, d = 30 + r() * 180;
       const x1 = x0 + nx * l1, y1 = y0 + ny * l1;
       const x2 = x1 + nx * d + tx * side * d, y2 = y1 + ny * d + ty * side * d;
@@ -106,9 +108,9 @@ function pcb(cx, cy, half, seed) {
       if (r() > 0.45) vias.push({ x: x2.toFixed(1), y: y2.toFixed(1) });
     }
   });
-  return { traces, vias };
+  return { traces, vias, pads };
 }
-const PCB = pcb(720, 450, 175, 11);
+const PCB = pcb(720, 450, 140, 175, 11);
 const gw = () => { try { if (window.sessionStorage.getItem('gl-lang') === 'en' && window.GL_EN_WORDS) return window.GL_EN_WORDS; } catch (e) {} return WORDS; };
 const WORDS = ['Étudiant BUT GEII', 'Électronique & systèmes embarqués', 'En recherche de stage'];
 class Component extends DCLogic {
@@ -126,7 +128,7 @@ class Component extends DCLogic {
     const word = gw()[this.state.w % gw().length];
     return {
       typed: word.slice(0, Math.min(this.state.c, word.length)),
-      traces: PCB.traces, vias: PCB.vias,
+      traces: PCB.traces, vias: PCB.vias, pads: PCB.pads,
       pages: [
         { num: '01', title: 'Profil', desc: 'Mon parcours, mes expériences, la montagne et les voyages.', href: 'profil.html' },
         { num: '02', title: 'Projets', desc: 'Projets de BUT1 et BUT2, engagement au BDE, logiciels.', href: 'projets.html' },
