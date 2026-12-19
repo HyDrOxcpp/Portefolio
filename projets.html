@@ -146,6 +146,8 @@ a{color:#1E2023}a:hover{color:#1E2023}
 <div><span style="display: block; font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px">Vice-président</span><span style="font-size: 14px; color: #4A4D53">BDE GEII · IUT de Montpellier-Sète</span></div>
 </div>
 <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4A4D53">L'association était à l'abandon depuis plusieurs années. Avec des amis, nous l'avons reprise de zéro : structure et financement à remonter.</p>
+<div style="border-top: 1px solid #E4E4E1; padding-top: 14px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166">MES MISSIONS</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{bdeMissions}}" as="mi" hint-placeholder-count="3"><li style="font-size: 14px; line-height: 1.55; color: #3A3D42; padding-left: 16px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 10px; width: 8px; height: 1px; background: #1E2023"></span>{{mi}}</li></sc-for></ul></div>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; border: 1px solid #DADAD6; border-radius: 18px; background: #FFFFFF; padding: 24px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166">ACTIONS</span>
@@ -415,18 +417,24 @@ class Component extends DCLogic {
       ],
       rcTags: ['KiCad', 'Routage PCB', 'Soudure', 'STM32', 'Programmation embarquée', 'Liaison radio HC-12', 'Tests'],
       but1: BUT1.map((p) => ({ ...p, btn: btn(p.id), expanded: o === p.id ? 'true' : 'false', ring: o === p.id ? '#1E2023' : '#DADAD6', toggle: () => this.toggle(p.id) })),
-      bdeActions: [
-        'Partenariats démarchés : bars, soirées, événements',
-        'BDE soutenu par Red Bull',
-        'Nouveau logo et nouvelle identité Instagram',
-        'Projet de merch : t-shirts et hoodies'
+      bdeMissions: [
+        'Communication : gestion du compte Instagram et de l\'identité visuelle du BDE.',
+        'Recherche de partenaires avec le secrétaire, et rendez-vous avec eux (Red Bull, WeCheers, la Pozo).',
+        'Réflexion en cours pour élargir nos partenariats.'
       ],
-      showBdeStats: false,
+      bdeActions: [
+        'Soirées organisées avec la Pozo',
+        'Sponsoring Red Bull : canettes distribuées aux 1re année pour lancer notre Instagram',
+        'Nouveau logo et nouvelle identité Instagram',
+        'Projet de merch : t-shirts et hoodies',
+        'Salle du BDE récupérée, aménagement en cours'
+      ],
+      showBdeStats: true,
       bdeStats: [
-        { v: '[X]', l: 'ADHÉRENTS' },
-        { v: '[X]', l: 'ÉVÉNEMENTS' },
-        { v: '[X]', l: 'PARTENAIRES' },
-        { v: '[X €]', l: 'BUDGET' }
+        { v: '7', l: 'MEMBRES DU BUREAU' },
+        { v: '~180', l: 'ÉTUDIANTS DANS LA FILIÈRE' },
+        { v: '400–600', l: 'PARTICIPANTS PAR SOIRÉE' },
+        { v: '668', l: 'ABONNÉS INSTAGRAM' }
       ],
       bdeLearn: [
         { t: 'Gestion de projet', d: 'Remonter une structure et son financement à partir de zéro.' },
