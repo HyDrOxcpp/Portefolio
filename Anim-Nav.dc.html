@@ -339,7 +339,7 @@ function glAnim() {
   const go = (dir) => { const links = navLinks(), cur = links.findIndex((a) => a.getAttribute('aria-current') === 'page'); return dir > 0 ? links[cur + 1] : links[cur - 1]; };
   let acc = 0, lock = 0, wt = null;
   window.addEventListener('wheel', (e) => {
-    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.2 || skip(e.target) || Date.now() < lock) return;
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.2 || skip(e.target) || Date.now() < lock || performance.now() < 1500) return;
     acc += e.deltaX; clearTimeout(wt); wt = setTimeout(() => { acc = 0; hint.style.opacity = '0'; }, 250);
     const next = go(acc > 0 ? 1 : -1); if (!next) { hint.style.opacity = '0'; return; }
     show(next, acc > 0 ? 1 : -1, Math.min(1, Math.abs(acc) / 120));
