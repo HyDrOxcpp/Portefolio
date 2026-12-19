@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu du portfolio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+
+.gl-rail-wrap{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:40}
+.gl-rail{width:64px;box-sizing:border-box;padding:10px 8px;display:flex;flex-direction:column;align-items:stretch;gap:14px;border:1px solid #DADAD6;border-radius:22px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 36px rgba(30,32,35,.08);font-family:'JetBrains Mono',monospace;overflow:hidden;transition:width .35s cubic-bezier(.4,0,.2,1),box-shadow .35s}
+.gl-rail:hover,.gl-rail:focus-within{width:196px;box-shadow:0 18px 48px rgba(30,32,35,.14)}
+.gl-logo{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 4px;text-decoration:none;color:#222222;white-space:nowrap}
+.gl-mono{flex:none;width:38px;height:38px;border-radius:12px;background:#222222;color:#F5F5F5;display:inline-flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;position:relative;overflow:hidden}
+.gl-mono::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:glShine 5s ease-in-out infinite}
+@keyframes glShine{0%,70%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.gl-items{position:relative;display:flex;flex-direction:column;gap:8px;border-top:1px solid #E4E4E1;border-bottom:1px solid #E4E4E1;padding:10px 0}
+.gl-item{position:relative;z-index:1;display:flex;align-items:center;gap:14px;min-height:46px;padding:0 13px;border-radius:14px;text-decoration:none;white-space:nowrap;font-size:13px;transition:color .25s}
+.gl-item svg{flex:none}
+.gl-lbl,.gl-txt{opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.gl-rail:hover .gl-lbl,.gl-rail:focus-within .gl-lbl,.gl-rail:hover .gl-txt,.gl-rail:focus-within .gl-txt{opacity:1;transform:none;transition-delay:.08s}
+.gl-ind{position:absolute;left:0;right:0;border-radius:14px;background:rgba(34,34,34,.04);border:1px solid #CFCFCB;box-sizing:border-box;z-index:0;pointer-events:none}
+.gl-tools{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.gl-langs{display:flex;flex-direction:column;gap:2px;padding:3px;border:1px solid #DADAD6;border-radius:999px;font-size:11px}
+.gl-langs button{flex:1;min-width:0;min-height:30px;padding:0 6px;border:0;border-radius:999px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em}
+.gl-rail:hover .gl-langs,.gl-rail:focus-within .gl-langs{flex-direction:row}
+.gl-langs button{min-height:26px}
+.gl-theme{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 11px;border:1px solid #DADAD6;border-radius:14px;background:transparent;color:#222222;cursor:pointer;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:12px}
+.gl-theme svg{flex:none}
+html[data-theme="dark"] .gl-rail{background:rgba(44,44,44,.86);border-color:#383838;box-shadow:0 12px 36px rgba(0,0,0,.35)}
+html[data-theme="dark"] .gl-logo,html[data-theme="dark"] .gl-theme{color:#E9E9E6}
+html[data-theme="dark"] .gl-mono{background:#E9E9E6;color:#222222}
+html[data-theme="dark"] .gl-ind{background:rgba(255,255,255,.05);border-color:#4A4A4A}
+html[data-theme="dark"] .gl-items{border-color:#383838}
+html[data-theme="dark"] .gl-langs,html[data-theme="dark"] .gl-theme{border-color:#383838}
+
+.gl-top-wrap{position:sticky!important;top:0!important;left:auto!important;transform:none!important;padding:12px 20px 0}
+.gl-rail.gl-top,.gl-rail.gl-top:hover,.gl-rail.gl-top:focus-within{width:auto;max-width:1180px;margin:0 auto;flex-direction:row;align-items:center;justify-content:space-between;gap:18px;padding:6px 8px 6px 10px;border-radius:12px;box-shadow:0 6px 20px rgba(30,32,35,.05)}
+.gl-top .gl-item svg{display:none}
+.gl-top .gl-ind{border-radius:9px}
+.gl-top .gl-lbl,.gl-top .gl-txt{opacity:1;transform:none}
+.gl-top .gl-items{flex:1;flex-direction:row;justify-content:space-around;border:0;padding:0;gap:8px;margin:0 32px}
+.gl-top .gl-item{min-height:38px;padding:0 18px;gap:10px;border-radius:9px}
+.gl-top .gl-item svg{width:17px;height:17px}
+.gl-top .gl-logo{min-height:40px}
+.gl-top .gl-mono{width:32px;height:32px;font-size:12px;border-radius:9px}
+.gl-top .gl-tools{flex-direction:row;align-items:center}
+.gl-top .gl-langs{flex-direction:row}
+.gl-top .gl-theme{min-height:38px;padding:0 10px}
+.gl-top .gl-theme .gl-txt{display:none}
+.gl-rail.gl-intro{width:196px}
+.gl-rail.gl-hidden{opacity:0}
+.gl-ghost{position:fixed;z-index:39;box-sizing:border-box;border:1px solid #DADAD6;background:rgba(255,255,255,.86);box-shadow:0 6px 20px rgba(30,32,35,.05);pointer-events:none}
+html[data-theme="dark"] .gl-ghost{background:rgba(44,44,44,.86);border-color:#383838}
+.gl-intro .gl-lbl,.gl-intro .gl-txt{opacity:1;transform:none}
+.gl-intro .gl-langs{flex-direction:row}
+@keyframes glArrive{from{opacity:0;transform:translate(40vw,-42vh) scale(.92)}60%{opacity:1}to{opacity:1;transform:none}}
+@media (min-width:761px) and (max-width:1380px){body:not(:has(.gl-top)){padding-left:84px}}
+@media (max-width:760px){
+.gl-top-wrap{position:fixed!important;top:auto!important;bottom:12px;left:50%!important;transform:translateX(-50%)!important;padding:0}
+.gl-rail.gl-top,.gl-rail.gl-top:hover{gap:6px;padding:6px}
+.gl-top .gl-tools{display:none}
+.gl-rail.gl-intro{width:auto;animation:none}
+.gl-rail-wrap{left:50%;top:auto;bottom:12px;transform:translateX(-50%)}
+.gl-rail,.gl-rail:hover,.gl-rail:focus-within{width:auto;flex-direction:row;align-items:center;gap:6px;padding:6px}
+.gl-logo,.gl-langs,.gl-lbl,.gl-txt{display:none}
+.gl-items{flex-direction:row;border:0;padding:0}
+.gl-item{padding:0 12px}
+.gl-theme{padding:0 12px}
+body{padding-bottom:84px}
+}
+@media (prefers-reduced-motion: reduce){.gl-rail,.gl-lbl,.gl-txt{transition:none}.gl-mono::after,.gl-rail.gl-intro{animation:none}}
+</style>
+<style>
+html,body{overscroll-behavior-x:none}
+html[data-theme="dark"]{--acc:#C9C9C5;--acc-soft:#3A3A3A;color-scheme:dark}
+html[data-theme="dark"] body{background:#222222!important}
+html[data-theme="dark"] a{color:#E9E9E6}
+html.gl-theming *{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
+html[data-theme="dark"] [style^="color: rgb(34, 34, 34)"],
+html[data-theme="dark"] [style*="; color: rgb(34, 34, 34)"]{color:#E9E9E6!important}
+html[data-theme="dark"] [style^="color: rgb(58, 61, 66)"],
+html[data-theme="dark"] [style*="; color: rgb(58, 61, 66)"]{color:#C9C9C5!important}
+html[data-theme="dark"] [style^="color: rgb(74, 77, 83)"],
+html[data-theme="dark"] [style*="; color: rgb(74, 77, 83)"]{color:#B0B0AB!important}
+html[data-theme="dark"] [style^="color: rgb(94, 97, 102)"],
+html[data-theme="dark"] [style*="; color: rgb(94, 97, 102)"]{color:#8F8F8A!important}
+html[data-theme="dark"] [style^="color: rgb(122, 125, 130)"],
+html[data-theme="dark"] [style*="; color: rgb(122, 125, 130)"]{color:#8A8A86!important}
+html[data-theme="dark"] [style*="solid rgb(218, 218, 214)"],
+html[data-theme="dark"] [style*="dashed rgb(218, 218, 214)"],
+html[data-theme="dark"] [style*="solid rgb(228, 228, 225)"],
+html[data-theme="dark"] [style*="dashed rgb(228, 228, 225)"],
+html[data-theme="dark"] [style*="solid rgb(214, 214, 210)"],
+html[data-theme="dark"] [style*="dashed rgb(214, 214, 210)"],
+html[data-theme="dark"] [style*="solid rgb(208, 208, 204)"],
+html[data-theme="dark"] [style*="dashed rgb(208, 208, 204)"],
+html[data-theme="dark"] [style*="solid rgb(207, 207, 203)"],
+html[data-theme="dark"] [style*="dashed rgb(207, 207, 203)"]{border-color:#383838!important}
+html[data-theme="dark"] [style*="solid rgb(198, 198, 194)"],
+html[data-theme="dark"] [style*="dashed rgb(198, 198, 194)"],
+html[data-theme="dark"] [style*="solid rgb(174, 174, 170)"],
+html[data-theme="dark"] [style*="dashed rgb(174, 174, 170)"],
+html[data-theme="dark"] [style*="solid rgb(74, 77, 83)"],
+html[data-theme="dark"] [style*="dashed rgb(74, 77, 83)"],
+html[data-theme="dark"] [style*="solid rgb(58, 61, 66)"],
+html[data-theme="dark"] [style*="dashed rgb(58, 61, 66)"]{border-color:#4A4A4A!important}
+html[data-theme="dark"] [style*="solid rgb(34, 34, 34)"],
+html[data-theme="dark"] [style*="dashed rgb(34, 34, 34)"]{border-color:#E9E9E6!important}
+html[data-theme="dark"] [style*="solid rgb(255, 255, 255)"],
+html[data-theme="dark"] [style*="dashed rgb(255, 255, 255)"]{border-color:#2C2C2C!important}
+html[data-theme="dark"] [style*="background: rgb(255, 255, 255)"],
+html[data-theme="dark"] [style*="background-color: rgb(255, 255, 255)"]{background-color:#2C2C2C!important;}
+html[data-theme="dark"] [style*="background: rgb(241, 241, 238)"],
+html[data-theme="dark"] [style*="background-color: rgb(241, 241, 238)"],
+html[data-theme="dark"] [style*="background: rgb(247, 247, 245)"],
+html[data-theme="dark"] [style*="background-color: rgb(247, 247, 245)"],
+html[data-theme="dark"] [style*="background: rgb(245, 245, 243)"],
+html[data-theme="dark"] [style*="background-color: rgb(245, 245, 243)"],
+html[data-theme="dark"] [style*="background: rgb(231, 231, 228)"],
+html[data-theme="dark"] [style*="background-color: rgb(231, 231, 228)"],
+html[data-theme="dark"] [style*="background: rgb(218, 218, 214)"],
+html[data-theme="dark"] [style*="background-color: rgb(218, 218, 214)"]{background-color:#333333!important;}
+html[data-theme="dark"] [style*="background: rgb(233, 233, 230)"],
+html[data-theme="dark"] [style*="background-color: rgb(233, 233, 230)"]{background-color:#222222!important;}
+html[data-theme="dark"] [style*="background: rgb(34, 34, 34)"],
+html[data-theme="dark"] [style*="background-color: rgb(34, 34, 34)"]{background-color:#E9E9E6!important;color:#222222!important}
+html[data-theme="dark"] nav [style*="background: rgb(69, 72, 77)"]{background-color:#C9C9C5!important}
+html[data-theme="dark"] [stroke="#222222"],
+html[data-theme="dark"] [stroke="#222222"]{stroke:#E9E9E6}
+html[data-theme="dark"] [fill="#222222"],
+html[data-theme="dark"] [fill="#222222"]{fill:#E9E9E6}
+html[data-theme="dark"] [fill="#E9E9E6"],
+html[data-theme="dark"] [fill="#e9e9e6"]{fill:#222222}
+html[data-theme="dark"] [stroke="#E9E9E6"],
+html[data-theme="dark"] [stroke="#e9e9e6"]{stroke:#222222}
+html[data-theme="dark"] [fill="#F7F7F5"],
+html[data-theme="dark"] [fill="#f7f7f5"]{fill:#2C2C2C}
+html[data-theme="dark"] [stroke="#DADAD6"],
+html[data-theme="dark"] [stroke="#dadad6"],
+html[data-theme="dark"] [stroke="#D0D0CC"],
+html[data-theme="dark"] [stroke="#d0d0cc"],
+html[data-theme="dark"] [stroke="#C9C9C5"],
+html[data-theme="dark"] [stroke="#c9c9c5"],
+html[data-theme="dark"] [stroke="#AEAEAA"],
+html[data-theme="dark"] [stroke="#aeaeaa"]{stroke:#444444}
+html[data-theme="dark"] [fill="#5E6166"],
+html[data-theme="dark"] [fill="#5e6166"],
+html[data-theme="dark"] [fill="#4A4D53"],
+html[data-theme="dark"] [fill="#4a4d53"]{fill:#B0B0AB}
+html[data-theme="dark"] [fill="#45484D"],
+html[data-theme="dark"] [fill="#45484d"]{fill:#C9C9C5}
+html[data-theme="dark"] [stroke="#45484D"],
+html[data-theme="dark"] [stroke="#45484d"]{stroke:#C9C9C5}
+html[data-theme="dark"] .ttile svg path{fill:#E9E9E6}
+html[data-theme="dark"] [style*="background: rgba(233, 233, 230"]{background-color:transparent!important;border-color:#4A4A4A!important}
+html[data-theme="dark"] [style*="background: var(--acc)"]{color:#222222!important}
+html[data-theme="dark"] [style*="box-shadow: rgb(255, 255, 255) 0px 0px 0px 10px"],html[data-theme="dark"] [style*="box-shadow: 0px 0px 0px 10px rgb(255, 255, 255)"]{box-shadow:0 0 0 10px #2C2C2C,0 0 0 11px #383838!important}
+</style>
+</helmet>
+<nav aria-label="Navigation principale" class="{{navClass}}">
+<a class="gl-logo" href="index.html" aria-label="Accueil"><span class="gl-mono" aria-hidden="true">GL</span></a>
+<div class="gl-items" ref="{{setBox}}" onMouseLeave="{{leave}}">
+<span class="gl-ind" aria-hidden="true" style="top: {{iy}}; height: {{ih}}; left: {{ix}}; width: {{iw}}; opacity: {{op}}; transition: {{trans}}"></span>
+<sc-for list="{{items}}" as="n" hint-placeholder-count="4">
+<a class="gl-item" href="{{n.href}}" aria-current="{{n.current}}" onMouseEnter="{{n.enter}}" onFocus="{{n.enter}}" onBlur="{{leave}}" style="color: {{n.color}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"></path></svg><span class="gl-lbl">{{n.label}}</span></a>
+</sc-for>
+</div>
+<div class="gl-tools">
+<div class="gl-langs" role="group" aria-label="Langue">
+<sc-for list="{{langs}}" as="g" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{g.pressed}}" aria-label="{{g.aria}}" onClick="{{g.pick}}" style="background: {{g.bg}}; color: {{g.fg}}">{{g.code}}</button>
+</sc-for>
+</div>
+<button type="button" class="gl-theme" onClick="{{toggleTheme}}" aria-pressed="{{darkPressed}}" aria-label="Mode sombre" title="Mode sombre">
+<sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if><sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if><span class="gl-txt">{{themeLabel}}</span>
+</button>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":"enum","options":["0","1","2","3"],"default":"0"},"layout":{"editor":"enum","options":["side","top"],"default":"side"},"$preview":{"width":1240,"height":72}}'>
+const GL_ICONS = ["M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z", "M16 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21c0-4 4-6 8-6s8 2 8 6", "M4.5 3h4A1.5 1.5 0 0 1 10 4.5v4A1.5 1.5 0 0 1 8.5 10h-4A1.5 1.5 0 0 1 3 8.5v-4A1.5 1.5 0 0 1 4.5 3zM15.5 3h4A1.5 1.5 0 0 1 21 4.5v4a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 14 8.5v-4A1.5 1.5 0 0 1 15.5 3zM4.5 14h4a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 8.5 21h-4A1.5 1.5 0 0 1 3 19.5v-4A1.5 1.5 0 0 1 4.5 14zM15.5 14h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5z", "M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 7l9 6 9-6"];
+const NAV = [['index.html', 'Accueil', 'Home'], ['profil.html', 'Profil', 'Profile'], ['projets.html', 'Projets', 'Projects'], ['contact.html', 'Contact', 'Contact']];
+// Traduction FR -> EN de toute la page, pilotée par le bouton FR / EN
+const GL_EN = {"/in/gabin-lochard": "/in/gabin-lochard", "@Logo de l'IUT de Montpellier-Sète": "IUT Montpellier-Sète logo", "@Logo du lycée Amiral de Grasse": "Lycée Amiral de Grasse logo", "CARTES": "BOARDS", "← Retour aux projets": "← Back to projects", "↗ Routage KiCad ci-contre": "↗ KiCad routing alongside", "✦ Disponible · stage mai – juin 2027 · alternance sept. 2027": "✦ Available · internship May – June 2027 · work-study Sept. 2027", "ÉQUIPE DE 4": "TEAM OF 4", "Étude de cas →": "Case study →", "ÉVÉNEMENTS": "EVENTS", "étudiants dans l'équipe": "students in the team", "▶ Vidéo [à venir]": "▶ Video [coming soon]", "✦ Étapes clés": "✦ Key steps", "8 semaines, mai – juin 2027": "8 weeks, May – June 2027", "@Carte de commande analogique du robot": "Robot's analog control board", "@Carte du dé électronique avec afficheur 7 segments": "Electronic dice board with 7-segment display", "@Cascade en forêt de mélèzes": "Waterfall in a larch forest", "@Chamois sur un rocher": "Chamois on a rock", "@Châssis FTX Comet démonté": "Disassembled FTX Comet chassis", "@Crête enneigée": "Snowy ridge", "@Dunes au coucher du soleil": "Dunes at sunset", "@Dôme d'un musée à Vienne": "Dome of a museum in Vienna", "@Globe en points, tournant lentement": "Dotted globe, slowly rotating", "@Grande roue illuminée à Munich": "Illuminated Ferris wheel in Munich", "@Ksar en terre sous un ciel bleu": "Earthen ksar under a blue sky", "@Lac de montagne au lever du soleil": "Mountain lake at sunrise", "@Langue": "Language", "@Le lac d'Allos et ses sommets": "Lake Allos and its peaks", "@Logo du BDE GEII Montpellier": "BDE GEII Montpellier logo", "@Méandres d'un ruisseau dans un alpage": "Stream meandering through an alpine meadow", "@Navigation principale": "Main navigation", "@Portrait de Gabin Lochard": "Portrait of Gabin Lochard", "@Robot suiveur de ligne sur la piste": "Line-following robot on the track", "@Routage KiCad de la carte de la manette": "KiCad routing of the controller board", "@Tracker de lumière et ses deux capteurs": "Light tracker and its two sensors", "@Trek 1 : Lac d'Allos": "Trek 1: Lake Allos", "@Trek 2 : Mercantour": "Trek 2: Mercantour", "@Trek 3 : [TREK 3]": "Trek 3: [TREK 3]", "@Trek 4 : [TREK 4]": "Trek 4: [TREK 4]", "@Village en pisé au pied des montagnes": "Mud-brick village at the foot of the mountains", "@Voiture RC démontée : châssis, moteur, batterie et cartes": "Disassembled RC car: chassis, motor, battery and boards", "@Voitures anciennes devant la Hofburg, Vienne": "Vintage cars in front of the Hofburg, Vienna", "ACTIONS": "ACTIONS", "ADHÉRENTS": "MEMBERS", "AFRIQUE DU NORD": "NORTH AFRICA", "ALLEMAGNE": "GERMANY", "ALTERNANCE": "WORK-STUDY", "AUTRICHE": "AUSTRIA", "Accueil, prise de commandes et service, en coordination avec la cuisine.": "Welcoming guests, taking orders and serving, in coordination with the kitchen.", "Accueil, service et encaissement ; gestion des rushs.": "Customer service, serving and checkout; handling rush hours.", "Aide-cuisinier": "Kitchen assistant", "Analyse de cartes": "Board analysis", "Architecture et choix des composants": "Architecture and component selection", "Assemblage": "Assembly", "Avec Luis, Romain et Célian.": "With Luis, Romain and Célian.", "BASÉ À": "BASED IN", "BDE GEII · IUT de Montpellier-Sète": "BDE GEII (student union) · IUT Montpellier-Sète", "BDE soutenu par Red Bull": "Student union backed by Red Bull", "BUDGET": "BUDGET", "BUREAUTIQUE / AUTRES": "OFFICE / OTHER", "BUT GEII · Électronique et Systèmes Embarqués": "BUT GEII · Electronics and Embedded Systems", "BUT1 en 2025-2026, BUT2 en 2026-2027.": "1st year in 2025-2026, 2nd year in 2026-2027.", "BUT1 · 2025–2026": "1ST YEAR · 2025–2026", "BUT2 · 2026–2027": "2ND YEAR · 2026–2027", "BUT3, à partir de septembre 2027": "3rd year, from September 2027", "Baccalauréat général": "French general baccalaureate", "C embarqué": "Embedded C", "CE QUE ÇA M'APPREND": "WHAT IT TEACHES ME", "CE QUI A PLANTÉ → CE QUE J'AI CORRIGÉ": "WHAT FAILED → WHAT I FIXED", "COMMANDE": "CONTROL", "CONCEPTION": "DESIGN", "Capteur IR": "IR sensor", "Capteur IR · moteur CC": "IR sensor · DC motor", "Chaque compétence, et les projets qui la prouvent.": "Each skill, and the projects that prove it.", "Choix de l'architecture et des composants (STM32, radio HC-12, joysticks analogiques)": "Choice of architecture and components (STM32, HC-12 radio, analog joysticks)", "Commande analogique : schéma et routage du PCB sous KiCad, réalisation et soudure de la carte, capteur infrarouge, moteur à courant continu. Commande numérique : STM32 programmé pour traiter les signaux du capteur et commander le moteur.": "Analog control: PCB schematic and routing in KiCad, board fabrication and soldering, infrared sensor, DC motor. Digital control: STM32 programmed to process the sensor signals and drive the motor.", "Communication": "Communication", "Comprendre le fonctionnement de la carte de commande.": "Understanding how the control board works.", "Compte HelloAsso en cours de création": "HelloAsso account being set up", "Compétences développées": "Skills developed", "Concevoir toute l'électronique d'une voiture télécommandée et de sa manette, en réutilisant le châssis et la mécanique d'une FTX Comet 1/12.": "Design all the electronics of a remote-controlled car and its controller, reusing the chassis and mechanics of a 1/12 FTX Comet.", "Construire une identité visuelle et animer un compte Instagram.": "Building a visual identity and running an Instagram account.", "Des jobs en parallèle de mes études depuis 2023, après un premier stage en 2021. Surtout en restauration, sur la Côte d'Azur.": "Jobs alongside my studies since 2023, after a first internship in 2021. Mostly in restaurants, on the French Riviera.", "Diplômes": "Education", "DÉC. 2021": "DEC. 2021", "Dé électronique": "Electronic dice", "Débogage": "Debugging", "Démarcher des partenaires et défendre le projet du BDE.": "Reaching out to partners and pitching the student union's project.", "E-MAIL": "E-MAIL", "EN COURS": "IN PROGRESS", "ENGAGEMENT ASSOCIATIF": "STUDENT LIFE", "Électronique": "Embedded", "Embarquée": "Electronics", "Employé polyvalent": "Crew member", "En cours": "In progress", "En équipe de 4, nous concevons toute l'électronique d'une voiture télécommandée et de sa manette, à partir du châssis et de la mécanique d'une voiture RC existante (FTX Comet 1/12).": "In a team of 4, we are designing all the electronics of a remote-controlled car and its controller, based on the chassis and mechanics of an existing RC car (1/12 FTX Comet).", "Engagement — BDE GEII": "Involvement — BDE GEII", "Environnement : [À PRÉCISER]": "Environment: [TO BE SPECIFIED]", "Expériences": "Experience", "FORMATION": "EDUCATION", "Fabrication des cartes, implantation et soudure": "Board fabrication, component placement and soldering", "Fabrication, implantation et soudure": "Fabrication, component placement and soldering", "Fiche bientôt": "Page coming soon", "GRASSE · STAGE": "GRASSE · INTERNSHIP", "Gabin Lochard — Accueil": "Gabin Lochard — Home", "Gabin Lochard — Contact": "Gabin Lochard — Contact", "Gabin Lochard — Profil": "Gabin Lochard — Profile", "Gabin Lochard, étudiant en BUT GEII à l'IUT de Montpellier-Sète. Je conçois des cartes électroniques, je les soude, je les programme et je les teste.": "Gabin Lochard, electrical engineering student (BUT GEII) at IUT Montpellier-Sète. I design electronic boards, solder them, program them and test them.", "Gestion de projet": "Project management", "HORS CURSUS": "BEYOND THE CURRICULUM", "INDONÉSIE": "INDONESIA", "Interrail": "Interrail", "JUIL. – AOÛT 2025": "JUL. – AUG. 2025", "JUIN 2023 – MARS 2025": "JUNE 2023 – MAR. 2025", "JUIN – AOÛT 2026": "JUNE – AUG. 2026", "Joysticks analogiques": "Analog joysticks", "KiCad · schéma et routage PCB": "KiCad · PCB schematic and routing", "L'association était à l'abandon depuis plusieurs années. Avec des amis, nous l'avons reprise de zéro : structure et financement à remonter.": "The association had been inactive for several years. With friends, we restarted it from scratch: structure and funding to rebuild.", "LIAISON RADIO": "RADIO LINK", "LONDRES": "LONDON", "Lac d'Allos": "Lake Allos", "Langage C": "C language", "Les 4 projets": "All 4 projects", "Liaison radio HC-12": "HC-12 radio link", "LinkedIn, e-mail, CV et disponibilités.": "LinkedIn, e-mail, CV and availability.", "Logiciels et outils": "Software and tools", "Londres": "London", "Lycée Amiral de Grasse": "Lycée Amiral de Grasse (high school)", "MA PART": "MY PART", "MAI – JUIN 2026 · BUREAU D'ÉTUDES DE 5": "MAY – JUNE 2026 · DESIGN TEAM OF 5", "MAROC": "MOROCCO", "MARS – AVR. 2026 · BINÔME": "MAR. – APR. 2026 · PAIR PROJECT", "MENTION ASSEZ BIEN": "WITH HONOURS", "MESURE": "MEASUREMENT", "MICROCONTRÔLEUR": "MICROCONTROLLER", "MON RÔLE": "MY ROLE", "Maroc": "Morocco", "Module HC-12": "HC-12 module", "Mon parcours, mes expériences, la montagne et les voyages.": "My background, my experience, the mountains and travel.", "Montagne, randonnée et nuits en bivouac. Choisissez un point du sentier.": "Mountains, hiking and nights in a bivouac. Pick a point on the trail.", "Montpellier · mobile en France et à l'étranger": "Montpellier · open to moving in France and abroad", "Moteur CC": "DC motor", "Moteur pas à pas": "Stepper motor", "Moteur pas à pas · analyse de cartes": "Stepper motor · board analysis", "Nouveau logo et nouvelle identité Instagram": "New logo and new Instagram identity", "Négociation": "Negotiation", "Ouvrir →": "Open →", "PARCOURS PRO": "WORK EXPERIENCE", "PARTENAIRES": "PARTNERS", "PROFIL": "PROFILE", "PROGRAMMATION": "PROGRAMMING", "PROJET PHARE": "FLAGSHIP PROJECT", "PROJET TUTORÉ BUT2": "2ND-YEAR TEAM PROJECT", "PROJET TUTORÉ · SEPT. 2026 → EN COURS": "TEAM PROJECT · SEPT. 2026 → IN PROGRESS", "PROJETS UNIVERSITAIRES": "UNIVERSITY PROJECTS", "Partenariats démarchés : bars, soirées, événements": "Partnerships sought: bars, parties, events", "Passions": "Interests", "Profil": "Profile", "Programmation : lecture des joysticks, radio, propulsion et direction": "Programming: joystick reading, radio, propulsion and steering", "Programmation embarquée": "Embedded programming", "Programmation embarquée : joysticks, radio, propulsion, direction": "Embedded programming: joysticks, radio, propulsion, steering", "Projet de merch : t-shirts et hoodies": "Merch project: t-shirts and hoodies", "Projet en cours — [RÉSULTAT À VENIR]": "Project in progress — [RESULT TO COME]", "Projet — Voiture radiocommandée (V2)": "Project — Radio-controlled car (V2)", "Projets": "Projects", "Projets de BUT1 et BUT2, engagement au BDE, logiciels.": "1st and 2nd-year projects, student union involvement, software.", "Projets — Gabin Lochard": "Projects — Gabin Lochard", "Préparation des commandes en respectant l'hygiène et les délais.": "Preparing orders while meeting hygiene standards and deadlines.", "PÉGOMAS · CDD": "PÉGOMAS · FIXED-TERM", "CANNES · CDD": "CANNES · FIXED-TERM", "ROYAUME-UNI": "UNITED KINGDOM", "Radio HC-12": "HC-12 radio", "Remonter une structure et son financement à partir de zéro.": "Rebuilding an organisation and its funding from scratch.", "Robot suiveur": "Line follower", "Robot suiveur de ligne": "Line-following robot", "Routage PCB": "PCB routing", "RÉSULTAT": "RESULT", "Réalisation d'un prototype complet : schémas, soudure, assemblage, puis correction des bugs.": "Building a complete prototype: schematics, soldering, assembly, then bug fixing.", "SEPT. 2026 → AUJOURD'HUI · PROJET TUTORÉ · ÉQUIPE DE 4": "SEPT. 2026 → TODAY · TEAM PROJECT · TEAM OF 4", "SLOVÉNIE": "SLOVENIA", "SLOVÉNIE · AUTRICHE · ALLEMAGNE": "SLOVENIA · AUSTRIA · GERMANY", "STAGE": "INTERNSHIP", "STM32 · programmation embarquée": "STM32 · embedded programming", "Schémas": "Schematics", "Schémas et routage PCB": "Schematics and PCB routing", "Schémas et routage PCB sous KiCad (voiture et manette)": "Schematics and PCB routing in KiCad (car and controller)", "Schémas et routage des cartes voiture et manette sous KiCad": "Schematics and routing of the car and controller boards in KiCad", "Serveur": "Waiter", "Service de qualité en forte affluence.": "Quality service at peak times.", "Soudure": "Soldering", "Soudure et implantation": "Soldering and component placement", "Spécialités : mathématiques, physique, anglais monde contemporain.": "Majors: mathematics, physics, English (contemporary world).", "Sur mon CV": "On my CV", "Système motorisé qui s'oriente vers la lumière. Étude du fonctionnement global et de la commande du moteur pas à pas, analyse des deux cartes, code de commande écrit en équipe.": "Motorised system that turns towards the light. Study of the overall operation and of the stepper motor control, analysis of both boards, control code written as a team.", "Sélectionnez une destination : le globe se tourne vers elle et zoome sur l'itinéraire.": "Select a destination: the globe turns towards it and zooms in on the route.", "TERMINÉ": "COMPLETED", "Technologies utilisées": "Technologies used", "Tests : chaque carte, liaison radio, voiture complète": "Tests: each board, radio link, complete car", "Tests : chaque carte, puis la liaison radio, puis la voiture complète": "Tests: each board, then the radio link, then the complete car", "Tests et débogage": "Testing and debugging", "Toute l'électronique de la voiture et de sa manette : cartes conçues sous KiCad, microcontrôleur STM32, liaison radio HC-12, programme embarqué et tests.": "All the electronics of the car and its controller: boards designed in KiCad, STM32 microcontroller, HC-12 radio link, embedded software and testing.", "Tracker de lumière": "Light tracker", "Travail en équipe": "Teamwork", "Travail en équipe (2 à 5 personnes)": "Teamwork (2 to 5 people)", "TÉLÉPHONE": "PHONE", "Télécharger (PDF)": "Download (PDF)", "Télécharger le CV": "Download my CV", "Un stage, une alternance ou une question sur un projet ? Le plus simple : LinkedIn ou un e-mail.": "An internship, a work-study position or a question about a project? The easiest way: LinkedIn or e-mail.", "Vendeur": "Sales assistant", "Vice-président": "Vice-president", "Voir mes projets": "See my projects", "Voiture + manette, KiCad": "Car + controller, KiCad", "Voiture RC": "RC car", "Voiture RC, Dé": "RC car, Dice", "Voiture RC, Robot suiveur": "RC car, Line follower", "Voiture RC, Robot suiveur, Dé": "RC car, Line follower, Dice", "Voiture radiocommandée": "Radio-controlled car", "Voiture télécommandée": "Remote-controlled car", "Voyages": "Travel", "[ANNÉE]": "[YEAR]", "[MISSIONS À PRÉCISER]": "[TASKS TO BE SPECIFIED]", "[TON SOUVENIR EN UNE PHRASE]": "[A MEMORY IN ONE SENTENCE]", "[Un vrai problème rencontré, comment tu l'as trouvé, ce que tu as changé et le résultat.]": "[A real problem, how it was found, what was changed and the result.]", "[oscilloscope, multimètre…]": "[oscilloscope, multimeter…]", "[À COMPLÉTER]": "[TO COMPLETE]", "[À PRÉCISER — ma part exacte dans l'équipe]": "[TO BE SPECIFIED — my exact part in the team]", "[À ÉCRIRE PAR TOI : ce que tu as fait toi-même, en 3 ou 4 lignes.]": "[WHAT I DID MYSELF, IN 3 OR 4 LINES]", "Étudiant en deuxième année de BUT GEII, parcours Électronique et Systèmes Embarqués, à l'IUT de Montpellier. Originaire des Alpes-Maritimes, je suis titulaire d'un bac général spécialités mathématiques et physique. Curieux, déterminé et attentif, j'aime l'innovation, les voyages et les nouvelles aventures.": "Second-year student in electrical engineering (BUT GEII), Electronics and Embedded Systems track, at IUT Montpellier. Originally from the Alpes-Maritimes, I hold a French general baccalaureate with mathematics and physics majors. Curious, determined and attentive, I love innovation, travel and new adventures.", "contacter": "contact", "depuis sept. 2026": "since Sept. 2026", "et engagement": "and involvement", "Me": "Get in", "← Vue globale": "← Global view", "CE QUE J'AI FAIT": "WHAT I DID", "Disponibilités": "Availability", "DISPONIBILITÉS": "AVAILABILITY", "✦ DISPONIBLE · STAGE MAI — JUIN 2027 · ALTERNANCE SEPT. 2027": "✦ AVAILABLE · INTERNSHIP MAY — JUNE 2027 · WORK-STUDY SEPT. 2027", "@Fermer le détail": "Close details", "@Logo Darty": "Darty logo", "@Logo La Tavola des Gones": "La Tavola des Gones logo", "@Logo L’Ondine": "L’Ondine logo", "@Logo Nachos Mexican Good Food": "Nachos Mexican Good Food logo", "Aider au-delà de son poste et transmettre des messages clairs pour une exécution immédiate.": "Helping beyond my own role and passing on clear messages for immediate action.", "Apporter les commandes aux clients en salle.": "Bringing orders to customers in the dining room.", "Apporter les plats aux clients et assurer la liaison permanente entre la cuisine et la salle : transmettre les demandes des chefs de rang et gérer les retours de plats.": "Bringing dishes to guests and keeping a constant link between the kitchen and the dining room: relaying head waiters’ requests and handling returned dishes.", "Assister le chef au poste chaud lors des grosses commandes.": "Assisting the chef on the hot station during large orders.", "CANNES · 2 ANS": "CANNES · 2 YEARS", "CANNES · PLAGE PRIVÉE": "CANNES · PRIVATE BEACH", "CANNES · SAISON": "CANNES · SEASONAL", "CE QUE J'EN RETIENS POUR L'INGÉNIERIE": "WHAT I TAKE FROM IT FOR ENGINEERING", "COMPÉTENCES DÉVELOPPÉES": "SKILLS DEVELOPED", "Caisse": "Checkout", "Commis de cuisine": "Kitchen assistant", "Communication et écoute": "Communication and listening", "Coordination constante avec le chef.": "Constant coordination with the chef.", "Dans ce restaurant mexicain, le client compose son plat au comptoir et l’équipe le prépare devant lui. En poste polyvalent, je passais d’une tâche à l’autre selon les besoins du service.": "In this Mexican restaurant, customers build their dish at the counter and the team prepares it in front of them. As an all-round crew member, I switched between tasks as the service required.", "Darty": "Darty", "De la plonge au poste de commis en un an.": "From dishwasher to kitchen assistant in one year.", "Des jobs en parallèle de mes études depuis 2023, surtout en restauration sur la Côte d'Azur. Cliquez sur une expérience pour voir le détail de mes missions.": "Jobs alongside my studies since 2023, mostly in restaurants on the French Riviera. Click on an experience to see my tasks in detail.", "Débarrasser, redresser les tables et veiller au bon déroulement du repas.": "Clearing and resetting tables, and making sure each meal ran smoothly.", "En poste polyvalent, savoir quelle tâche passe en premier.": "In an all-round role, knowing which task comes first.", "Endurance": "Stamina", "Entraide et communication rapide et claire.": "Helping each other and communicating quickly and clearly.", "Esprit d’équipe": "Teamwork", "Exigence": "High standards", "Fermer le détail ↑": "Hide details ↑", "Gestion de la pression": "Working under pressure", "Gestion du stress": "Stress management", "Gros services (jusqu’à 300 couverts en même temps lors du Festival pyrotechnique), clientèle exigeante, privatisations.": "Big services (up to 300 covers at once during the fireworks festival), demanding guests, private events.", "JUIL. 2023 – JUIN 2025": "JUL. 2023 – JUNE 2025", "JUIL. – AOÛT 2026": "JUL. – AUG. 2026", "Journées longues, tôt le matin et tard le soir, pendant deux mois et dans la chaleur.": "Long days, early mornings and late nights, for two months and in the heat.", "Jusqu’à 300 couverts": "Up to 300 covers", "La Tavola des Gones": "La Tavola des Gones", "Laver la vaisselle de la salle et de la cuisine pour que le chef et le commis aient toujours de quoi dresser.": "Washing the dining-room and kitchen dishes so the chef and assistant always had what they needed to plate.", "Le matin : nettoyer la terrasse, dresser les tables, préparer les huiles et les couverts, installer le poste de travail.": "In the morning: cleaning the terrace, setting the tables, preparing oils and cutlery, setting up the workstation.", "Le matin, faire la mise en place : réceptionner les livraisons, précuire viandes et brioches, préparer les crèmes brûlées, éplucher les légumes et vérifier les stocks pour anticiper le service.": "In the morning, doing the prep: receiving deliveries, pre-cooking meat and brioche, making crèmes brûlées, peeling vegetables and checking stock to plan ahead for service.", "Le soir : débarrasser les tables, nettoyer le poste et aider les autres équipes à terminer.": "In the evening: clearing the tables, cleaning the workstation and helping the other teams finish.", "L’Ondine · Vilebrequin": "L’Ondine · Vilebrequin", "Me coordonner avec le chef pour envoyer les plats d’une même table en même temps.": "Coordinating with the chef so that dishes for the same table went out together.", "Mise en place et fermeture": "Set-up and closing", "Missions": "Tasks", "Monter la plage (transats, parasols, tablettes) et aider le sommelier à ranger les bouteilles.": "Setting up the beach (sun loungers, parasols, side tables) and helping the sommelier store the bottles.", "Montée en responsabilités": "Growing responsibility", "Nachos Mexican Good Food": "Nachos Mexican Good Food", "Nettoyer la cuisine en fin de service en respectant les règles d’hygiène.": "Cleaning the kitchen after service in line with hygiene rules.", "Pendant le service": "During service", "Plage privée prestigieuse : liaison entre la cuisine et la salle au sein d’une équipe de 30 personnes.": "Prestigious private beach: the link between kitchen and dining room in a team of 30.", "Plongeur": "Dishwasher", "Plongeur, puis commis de cuisine": "Dishwasher, then kitchen assistant", "Plus à l’aise dans les échanges avec les clients.": "More at ease when talking with customers.", "Poste polyvalent": "All-round role", "Préparer les commandes à la demande : le client choisit au comptoir et nous réalisons sa recette selon les options incluses.": "Preparing orders on demand: customers choose at the counter and we make their recipe with the included options.", "Préparer les desserts en respectant le rythme du repas.": "Preparing desserts in step with the pace of the meal.", "Présenter le poisson et le caviar en salle, puis dresser le poisson (bar, sole) découpé devant le client.": "Presenting fish and caviar at the table, then plating the fish (sea bass, sole) carved in front of the guest.", "Rapidité et précision": "Speed and precision", "Relation client": "Customer relations", "Respecter les temps d’envoi.": "Meeting service times.", "Restauration rapide : préparation des commandes, service en salle, caisse et réassort, en équipe sur des services très chargés.": "Fast food: preparing orders, serving, checkout and restocking, as a team during very busy services.", "Rigueur": "Rigour", "Runner plats": "Food runner", "Règles d’hygiène, mise en place et anticipation des stocks.": "Hygiene rules, prep and stock planning.", "Réaliser les plats froids et les desserts selon les commandes.": "Making cold dishes and desserts to order.", "Réapprovisionner la ligne de service (crudités, viandes, boissons) ainsi que les assiettes et les couverts, en passant par la plonge.": "Restocking the service line (vegetables, meat, drinks) as well as plates and cutlery, including dishwashing.", "Réceptionner et ranger les livraisons (boissons, fournitures, produits frais) dans les réserves.": "Receiving deliveries (drinks, supplies, fresh produce) and storing them.", "Sens des priorités": "Setting priorities", "Sur les gros services, comme le Festival d’art pyrotechnique de Cannes : rester rapide et réactif sans baisser la qualité.": "During big services, such as the Cannes fireworks festival: staying fast and responsive without lowering quality.", "Tenir la caisse à plusieurs reprises.": "Running the till on several occasions.", "Travailler en équipe sous contrainte de temps, respecter des procédures strictes, anticiper et communiquer vite et clairement : des réflexes que je retrouve en projet d'électronique.": "Working as a team against the clock, following strict procedures, planning ahead and communicating quickly and clearly: habits I use again in electronics projects.", "Travailler selon les standards élevés d’un établissement prestigieux.": "Working to the high standards of a prestigious venue.", "Travailler vite et bien, dans un temps imparti.": "Working fast and well, within a set time.", "Voir le détail ↓": "See details ↓", "Établissement haut de gamme sur la plage à Cannes. J’ai intégré une équipe de 30 personnes (plagistes, runners plats et boissons, barmen, cuisiniers, chefs de rang, managers et direction), avec des standards de service très élevés.": "A high-end beach venue in Cannes. I joined a team of 30 people (beach attendants, food and drink runners, bartenders, cooks, head waiters, managers and directors), with very high service standards.", "PÉGOMAS · 2 ANS": "PÉGOMAS · 2 YEARS", "Lettre de recommandation": "Letter of recommendation", "LETTRE DE RECOMMANDATION": "LETTER OF RECOMMENDATION", "« Sérieux, efficace et particulièrement impliqué dans les missions qui lui ont été confiées. »": "“Serious, efficient and particularly committed to the tasks entrusted to him.” (translated from French)", "Présidente, Nachos Cannes (EO IPSO SAS)": "President, Nachos Cannes (EO IPSO SAS)", "Lire la lettre (PDF) ↗": "Read the letter (PDF, in French) ↗", "✉ LETTRE DE RECOMMANDATION": "✉ LETTER OF RECOMMENDATION", "Assurer la propreté du restaurant : tables, sol, comptoir et cuisine.": "Keeping the restaurant clean: tables, floor, counter and kitchen.", "Réactivité": "Responsiveness", "30–40 couverts / service": "30–40 covers per service", "Vendredis et samedis": "Fridays and Saturdays", "Commis dès 2024": "Kitchen assistant from 2024", "Commis de cuisine (dès 2024)": "Kitchen assistant (from 2024)", "PÉGOMAS · SAISON PUIS EXTRA": "PÉGOMAS · SEASONAL, THEN PART-TIME", "Saison → extra": "Seasonal → part-time", "Ma première expérience : embauché pour la saison, on m’a ensuite proposé de rester en extra à côté des cours. Entré à la plonge, je suis devenu commis du chef.": "My first job: hired for the season, I was then offered to stay on part-time alongside school. I started as a dishwasher and became the chef’s kitchen assistant.", "C’est dans ce petit restaurant (30 à 40 couverts par service) que j’ai débuté, en bas de l’échelle. Embauché d’abord pour la saison, on m’a ensuite proposé un poste d’extra, le vendredi et le samedi, en parallèle de mes cours. On m’a confié de plus en plus de responsabilités : les desserts en plus de la plonge, puis, en 2024, le poste de commis du chef (plats froids, desserts et aide au poste chaud).": "This small restaurant (30 to 40 covers per service) is where I started, at the bottom of the ladder. First hired for the season, I was then offered a part-time role on Fridays and Saturdays alongside school. I was given more and more responsibility: desserts on top of dishwashing, then, in 2024, the role of the chef’s kitchen assistant (cold dishes, desserts and help on the hot station).", "Découpe et présentation en salle": "Tableside carving and presentation", "Clientèle haut de gamme": "High-end clientele", "Analyse des deux cartes électroniques": "Analysis of both electronic boards", "Appliquer une procédure de fabrication pour implanter les composants matériels et/ou logiciels dans un système": "Apply a manufacturing procedure to implement hardware and/or software components in a system", "Appliquer une procédure d’essais": "Apply a test procedure", "COMPÉTENCES DU RÉFÉRENTIEL BUT GEII": "BUT GEII CURRICULUM SKILLS", "Concevoir": "Design", "Vérifier": "Verify", "Maintenir": "Maintain", "Implanter": "Implement", "Diagnostiquer un dysfonctionnement dans un système": "Diagnose a malfunction in a system", "Décrire un dysfonctionnement": "Describe a malfunction", "Dérisquer les solutions techniques retenues": "De-risk the selected technical solutions", "En équipe de 4, nous concevons toute l’électronique d’une voiture télécommandée et de sa manette, à partir du châssis et de la mécanique d’une voiture RC existante (FTX Comet 1/12).": "In a team of 4, we are designing all the electronics of a remote-controlled car and its controller, based on the chassis and mechanics of an existing RC car (1/12 FTX Comet).", "Identifier les tests et mesures à mettre en place pour valider le fonctionnement d’un système": "Identify the tests and measurements needed to validate how a system works", "Identifier un dysfonctionnement": "Identify a malfunction", "Mise en œuvre du capteur infrarouge et du moteur à courant continu": "Implementing the infrared sensor and the DC motor", "Produire une analyse fonctionnelle d’un système simple": "Produce a functional analysis of a simple system", "Programmation de la STM32 : traitement des signaux du capteur et commande du moteur": "Programming the STM32: processing sensor signals and driving the motor", "Proposer des solutions techniques liées à l’analyse fonctionnelle": "Propose technical solutions based on the functional analysis", "Prototype complet d'un dé électronique à afficheur 7 segments, de la soudure au débogage.": "A complete electronic dice prototype with a 7-segment display, from soldering to debugging.", "Recherche et correction des bugs": "Finding and fixing bugs", "Robot autonome qui suit une ligne : carte de commande conçue sous KiCad et soudée, puis pilotée par une STM32.": "Autonomous line-following robot: control board designed in KiCad and soldered, then driven by an STM32.", "Réalisation et soudure de la carte": "Making and soldering the board", "Réaliser un prototype pour des solutions techniques matériel et/ou logiciel": "Build a prototype for hardware and/or software technical solutions", "Rédiger un dossier de fabrication à partir d’un dossier de conception": "Write a manufacturing file from a design file", "SEPT. 2026 → AUJOURD’HUI · PROJET TUTORÉ · ÉQUIPE DE 4": "SEPT. 2026 → TODAY · TEAM PROJECT · TEAM OF 4", "Schéma et routage du PCB de la commande analogique sous KiCad": "Schematic and PCB routing of the analog control board in KiCad", "Soudure des composants": "Soldering the components", "Système motorisé qui s'oriente vers la lumière : analyse des cartes et commande d'un moteur pas à pas.": "Motorised system that turns towards the light: board analysis and stepper motor control.", "Système motorisé qui s’oriente vers la lumière. Étude du fonctionnement global et de la commande du moteur pas à pas, analyse des deux cartes, code de commande écrit en équipe.": "Motorised system that turns towards the light. Study of the overall operation and of the stepper motor control, analysis of both boards, control code written as a team.", "[À PRÉCISER — ma part exacte dans l’équipe]": "[TO BE SPECIFIED — my exact part in the team]", "ÉTAPES": "STEPS", "Écriture du code de commande en équipe": "Writing the control code as a team", "Étude de la commande du moteur pas à pas": "Studying the stepper motor control", "Étude du fonctionnement global du système": "Studying how the whole system works", "NOV. – DÉC. 2025 · BINÔME": "NOV. – DEC. 2025 · PAIR PROJECT", "Travail en binôme sur les deux commandes, analogique et numérique.": "Pair work on both the analog and digital control.", "Robot fonctionnel avec les deux commandes : il suit la ligne en autonomie.": "Working robot with both control types: it follows the line autonomously.", "Fonctionnel en simulation : en remplaçant les deux capteurs de lumière (gauche et droite) par des boutons-poussoirs, le tracker s’orientait du bon côté et s’arrêtait quand les deux étaient activés en même temps. Avec une vraie source de lumière, en revanche, le système ne réagissait pas.": "Working in simulation: with the two light sensors (left and right) replaced by push buttons, the tracker turned to the correct side and stopped when both were pressed at the same time. With a real light source, however, the system did not react.", "Travail en binôme sur l’ensemble des étapes.": "Pair work on every step.", "Dé fonctionnel : prototype assemblé, débogué et opérationnel.": "Working dice: prototype assembled, debugged and fully operational.", "Schémas électriques": "Electrical diagrams", "SIMULATION": "SIMULATION", "Simulation de circuits": "Circuit simulation", "Électronique de puissance": "Power electronics", "Programmation": "Programming", "Microcontrôleurs": "Microcontrollers", "Automatisme": "Industrial automation", "BUREAUTIQUE": "OFFICE", "Word, Excel, PowerPoint": "Word, Excel, PowerPoint", "Ladder / Grafcet": "Ladder / Grafcet", "PCB et schémas électriques": "PCB and electrical schematics", "Programmation STM32": "STM32 programming", "Configuration STM32": "STM32 configuration", "Circuits logiques et VHDL": "Logic circuits and VHDL", "AUTOMATISME": "AUTOMATION", "Ladder et Grafcet (Schneider)": "Ladder and Grafcet (Schneider)", "Modélisation 3D (en apprentissage)": "3D modelling (learning)", "AUTRES OUTILS": "OTHER TOOLS", "Automatisme : Ladder et Grafcet": "Automation: Ladder and Grafcet", "CONCEPTION ET SIMULATION": "DESIGN AND SIMULATION", "Simulation d'électronique de puissance": "Power electronics simulation", "MES MISSIONS": "MY ROLE", "Communication : gestion du compte Instagram et de l'identité visuelle du BDE.": "Communication: running the student union’s Instagram account and visual identity.", "Recherche de partenaires avec le secrétaire, et rendez-vous avec eux (Red Bull, WeCheers, la Pozo).": "Finding partners with the secretary and meeting them (Red Bull, WeCheers, la Pozo).", "Réflexion en cours pour élargir nos partenariats.": "Currently working on expanding our partnerships.", "Soirées organisées avec la Pozo": "Parties organised with la Pozo", "Sponsoring Red Bull : canettes distribuées aux 1re année pour lancer notre Instagram": "Red Bull sponsorship: cans handed out to first-years to launch our Instagram", "Salle du BDE récupérée, aménagement en cours": "Student union room recovered, fitting-out in progress", "MEMBRES DU BUREAU": "BOARD MEMBERS", "ÉTUDIANTS DANS LA FILIÈRE": "STUDENTS IN THE PROGRAMME", "PARTICIPANTS PAR SOIRÉE": "ATTENDEES PER PARTY", "ABONNÉS INSTAGRAM": "INSTAGRAM FOLLOWERS", "Étudiant en BUT GEII · Électronique et Systèmes Embarqués": "BUT GEII student · Electronics and Embedded Systems", "PAGES": "PAGES", "CONTACT DIRECT": "DIRECT CONTACT", "M'écrire": "Email me", "Voir mon CV": "View my résumé", "PDF · téléphone indiqué dessus": "PDF · phone number inside", "@Me contacter": "Contact me", "@Mode sombre": "Dark mode", "EXPLORER": "EXPLORE", "Ouvrir": "Open", "Étude de cas": "Case study", "Disponible · stage mai – juin 2027 · alternance sept. 2027": "Available · internship May – June 2027 · work-study Sept. 2027", "STAGE · ALTERNANCE": "INTERNSHIP · WORK-STUDY", "Un projet en électronique embarquée ? Parlons-en.": "An embedded electronics project? Let's talk.", "Disponible pour un stage de 8 semaines en mai – juin 2027, puis une alternance à partir de septembre 2027.": "Available for an 8-week internship in May – June 2027, then a work-study position from September 2027.", "Accueil": "Home", "LinkedIn ↗": "LinkedIn ↗", "CV (PDF) ↓": "Résumé (PDF) ↓", "© 2026 Gabin Lochard · Mis à jour en décembre 2026": "© 2026 Gabin Lochard · Updated December 2026", "PROJETS TECHNIQUES": "TECHNICAL PROJECTS", "EXPÉRIENCES PROFESSIONNELLES": "WORK EXPERIENCES", "LOGICIELS ET OUTILS": "SOFTWARE AND TOOLS", "BOÎTE À OUTILS": "TOOLBOX", "PROCHAINES ÉTAPES": "NEXT STEPS", "AUJOURD’HUI": "TODAY", "BUT2 GEII · ESE": "BUT2 GEII · ESE", "IUT de Montpellier-Sète": "IUT de Montpellier-Sète", "MAI – JUIN 2027": "MAY – JUNE 2027", "Stage de 8 semaines": "8-week internship", "En France ou à l’étranger": "In France or abroad", "SEPT. 2027": "SEPT. 2027", "Alternance en BUT3": "Work-study in BUT3", "Côte d’Azur, Montpellier ou Île-de-France": "French Riviera, Montpellier or Paris area", "Mobile en France, à l'aise pour bouger.": "Mobile across France, happy to relocate.", "Basé à Montpellier, je cherche en priorité sur trois zones : la Côte d'Azur, Montpellier et l'Île-de-France. Je suis aussi ouvert à l'étranger pour mon stage.": "Based in Montpellier, I'm mainly looking in three areas: the French Riviera, Montpellier and the Paris area. I'm also open to going abroad for my internship.", "ZONES DE MOBILITÉ": "MOBILITY AREAS", "Île-de-France": "Paris area", "Côte d'Azur": "French Riviera", "@Carte de France : Côte d'Azur, Montpellier et Île-de-France": "Map of France: French Riviera, Montpellier and Paris area", "PARCOURS": "JOURNEY", "Mon parcours": "My journey", "JUIL. 2023": "JULY 2023", "JUIN 2025": "JUNE 2025", "Lycée Amiral de Grasse · mathématiques et physique": "Lycée Amiral de Grasse · maths and physics", "JUIL. 2025": "JULY 2025", "SEPT. 2025": "SEPT. 2025", "Entrée en BUT GEII": "Started the BUT GEII", "JUIL. 2026": "JULY 2026", "SEPT. 2026": "SEPT. 2026", "BUT2, parcours ESE": "BUT2, ESE track", "Projet tutoré voiture RC · vice-président du BDE GEII": "RC car team project · vice-president of the GEII student union", "À venir": "Upcoming", "MAI 2027": "MAY 2027", "Mode clair": "Light mode"};
+const GL_EN_WORDS = ["Electrical engineering student", "Electronics & embedded systems", "Looking for an internship"];
+function glI18n() {
+  if (typeof window === 'undefined' || window.__glI18n) return;
+  window.__glI18n = true;
+  window.GL_EN_WORDS = GL_EN_WORDS;
+
+  var D = GL_EN;
+  var ATTRS = ['alt', 'aria-label', 'title'];
+  var orig = new WeakMap();
+  function getLang() { try { return window.sessionStorage.getItem('gl-lang') === 'en' ? 'en' : 'fr'; } catch (e) { return 'fr'; } }
+  var lang = getLang();
+  function tr(text, prefix) {
+    var k = text.trim();
+    var v = D[(prefix || '') + k];
+    return v === undefined ? null : text.replace(k, v);
+  }
+  function fix(fr, cur, prefix) {
+    var en = tr(fr, prefix);
+    return lang === 'en' && en !== null ? en : fr;
+  }
+  function doText(n) {
+    var cur = n.nodeValue, fr = orig.get(n);
+    if (fr === undefined || (cur !== fr && cur !== tr(fr))) { fr = cur; orig.set(n, fr); }
+    var want = fix(fr, cur);
+    if (cur !== want) n.nodeValue = want;
+  }
+  function doAttrs(el) {
+    var store = orig.get(el);
+    for (var i = 0; i < ATTRS.length; i++) {
+      var a = ATTRS[i], cur = el.getAttribute(a);
+      if (cur === null) continue;
+      if (!store) { store = {}; orig.set(el, store); }
+      var fr = store[a];
+      if (fr === undefined || (cur !== fr && cur !== tr(fr, '@'))) { fr = cur; store[a] = fr; }
+      var want = fix(fr, cur, '@');
+      if (cur !== want) el.setAttribute(a, want);
+    }
+  }
+  function walk(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT), n;
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 3) {
+        var p = n.parentNode && n.parentNode.nodeName;
+        if (p !== 'SCRIPT' && p !== 'STYLE' && /[A-Za-zÀ-ÿ]/.test(n.nodeValue)) doText(n);
+      } else {
+        doAttrs(n);
+        if (n.shadowRoot) walk(n.shadowRoot);
+      }
+    }
+  }
+  var titleFr = null;
+  function apply() {
+    document.documentElement.lang = lang;
+    if (titleFr === null || (document.title !== titleFr && document.title !== tr(titleFr))) titleFr = document.title;
+    var t = fix(titleFr, document.title);
+    if (document.title !== t) document.title = t;
+    if (document.body) walk(document.body);
+  }
+  var queued = false;
+  function schedule() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; apply(); }); } }
+  function start() {
+    apply();
+    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    setInterval(function () { var l = getLang(); if (l !== lang) { lang = l; apply(); } }, 150);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+}
+
+function glAnim() {
+  if (typeof window === 'undefined' || window.__glAnim) return;
+  window.__glAnim = true;
+  const d = document; d.documentElement.classList.add('js-rv');
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const count = (el) => {
+    if (reduce || el.__counted) return; el.__counted = true;
+    const tn = el.firstChild; if (!tn || tn.nodeType !== 3) return; const tpl = tn.nodeValue; const nums = (tpl.match(/\d+/g) || []).map(Number); if (!nums.length) return;
+    const t0 = performance.now(), dur = 1300;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); let i = 0;
+      tn.nodeValue = tpl.replace(/\d+/g, () => String(Math.round(nums[i++] * e)));
+      if (k < 1) requestAnimationFrame(step); else tn.nodeValue = tpl; };
+    requestAnimationFrame(step);
+  };
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); e.target.querySelectorAll('[data-count]').forEach(count); if (e.target.hasAttribute('data-count')) count(e.target); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }) : null;
+  const scan = () => { d.querySelectorAll('.rv:not([data-rvo])').forEach((el) => { el.setAttribute('data-rvo', '1'); if (reduce || !io) { el.classList.add('in'); } else io.observe(el); }); };
+  scan(); new MutationObserver(scan).observe(d.body, { childList: true, subtree: true });
+  // Transitions entre les pages : la page arrive du côté d'où l'on vient.
+  const pageParts = () => { const w = d.querySelector('.gl-rail-wrap'); return w && w.parentElement ? Array.prototype.filter.call(w.parentElement.children, (c) => c !== w) : []; };
+  const curIdx = () => Array.prototype.findIndex.call(d.querySelectorAll('a[aria-current]'), (a) => a.getAttribute('aria-current') === 'page');
+  if (!reduce) {
+    let prev = null; try { const v = window.sessionStorage.getItem('gl-nav'); if (v !== null) prev = parseInt(v, 10); } catch (e) {}
+    const ci = curIdx(); const dir = prev === null || ci < 0 ? 0 : Math.sign(ci - prev);
+    if (dir) pageParts().forEach((el) => { try { el.animate([{ opacity: 0, transform: 'translateX(' + (dir * 28) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' }); } catch (e) {} });
+  }
+  let leaving = false;
+  const glGo = (link, dir) => {
+    if (!link || leaving) return; leaving = true;
+    if (reduce) { link.click(); leaving = false; return; }
+    const anims = pageParts().map((el) => { try { return el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (-dir * 28) + 'px)' }], { duration: 130, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }); } catch (e) { return null; } });
+    setTimeout(() => { link.__glSkip = true; link.click(); link.__glSkip = false; }, 120);
+    setTimeout(() => { anims.forEach((a) => { try { a && a.cancel(); } catch (e) {} }); leaving = false; }, 1600);
+  };
+  d.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.__glSkip || e.metaKey || e.ctrlKey || e.shiftKey || e.button || a.target === '_blank') return;
+    const href = a.getAttribute('href') || ''; if (!/\.html(#.*)?$/.test(href) || href.charAt(0) === '#' || /^https?:/.test(href)) return;
+    if (href.indexOf('#') > 0) return;
+    const links = Array.prototype.slice.call(d.querySelectorAll('a[aria-current]')); const from = curIdx();
+    let to = links.findIndex((l) => l.getAttribute('href') === href);
+    if (to === from && to >= 0) return;
+    const dir = to >= 0 ? Math.sign(to - from) : ((a.textContent || '').trim().charAt(0) === '←' ? -1 : 1);
+    if (reduce || !dir) return;
+    e.preventDefault(); e.stopPropagation(); glGo(a, dir);
+  }, true);
+  // Frises qui se dessinent au défilement.
+  const draw = () => { d.querySelectorAll('[data-draw]').forEach((el) => {
+    const r = el.getBoundingClientRect(); const p = reduce ? 1 : Math.max(0, Math.min(1, (window.innerHeight * 0.72 - r.top) / Math.max(1, r.height)));
+    el.style.setProperty('--p', p.toFixed(3));
+    el.querySelectorAll('.tl-item').forEach((it) => { const at = (it.offsetTop + 10) / Math.max(1, el.offsetHeight); it.classList.toggle('on', p >= at); });
+  }); };
+  window.addEventListener('scroll', draw, { passive: true }); window.addEventListener('resize', draw); draw(); setTimeout(draw, 400);
+  // Navigation rapide : balayer vers la gauche = page suivante, vers la droite = page précédente.
+  const navLinks = () => Array.prototype.filter.call(d.querySelectorAll('a[aria-current]'), (a) => a.offsetParent !== null || a.getClientRects().length);
+  const hint = d.createElement('div'); hint.setAttribute('aria-hidden', 'true');
+  hint.style.cssText = 'position:fixed;top:50%;z-index:70;padding:10px 16px;border-radius:999px;background:#222222;color:#F5F5F5;font:500 13px Inter,system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;transform:translateY(-50%)';
+  d.body.appendChild(hint);
+  let sx = 0, sy = 0, st = 0, track = false, target = null;
+  const skip = (el) => !!(el && el.closest && el.closest('input,textarea,select,button,svg,.tmarq,[data-noswipe]'));
+  d.addEventListener('touchstart', (e) => { if (e.touches.length !== 1 || skip(e.target)) { track = false; return; } const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); track = true; target = null; }, { passive: true });
+  d.addEventListener('touchmove', (e) => {
+    if (!track) return; const t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dy) > Math.abs(dx) * 0.8 && Math.abs(dy) > 12) { track = false; hint.style.opacity = '0'; return; }
+    const links = navLinks(), cur = links.findIndex((a) => a.getAttribute('aria-current') === 'page');
+    const next = dx < 0 ? links[cur + 1] : links[cur - 1];
+    target = next || null;
+    if (!next || Math.abs(dx) < 30) { hint.style.opacity = '0'; return; }
+    hint.textContent = dx < 0 ? (next.textContent.trim() + ' →') : ('← ' + next.textContent.trim());
+    hint.style.left = dx < 0 ? 'auto' : '16px'; hint.style.right = dx < 0 ? '16px' : 'auto';
+    hint.style.opacity = String(Math.min(1, (Math.abs(dx) - 30) / 60));
+  }, { passive: true });
+  d.addEventListener('touchend', (e) => {
+    hint.style.opacity = '0'; if (!track) return; track = false;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy, fast = Date.now() - st < 350;
+    if (target && Math.abs(dx) > Math.abs(dy) * 1.5 && (Math.abs(dx) > 90 || (fast && Math.abs(dx) > 50))) glGo(target, dx < 0 ? 1 : -1);
+  }, { passive: true });
+  // Sur PC : glisser à deux doigts vers la gauche ou la droite sur le pavé tactile.
+  const show = (next, dir, k) => { hint.textContent = dir > 0 ? (next.textContent.trim() + ' →') : ('← ' + next.textContent.trim()); hint.style.left = dir > 0 ? 'auto' : '16px'; hint.style.right = dir > 0 ? '16px' : 'auto'; hint.style.opacity = String(k); };
+  const go = (dir) => { const links = navLinks(), cur = links.findIndex((a) => a.getAttribute('aria-current') === 'page'); return dir > 0 ? links[cur + 1] : links[cur - 1]; };
+  let acc = 0, lock = 0, wt = null;
+  window.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.2 || skip(e.target) || Date.now() < lock) return;
+    acc += e.deltaX; clearTimeout(wt); wt = setTimeout(() => { acc = 0; hint.style.opacity = '0'; }, 250);
+    const next = go(acc > 0 ? 1 : -1); if (!next) { hint.style.opacity = '0'; return; }
+    show(next, acc > 0 ? 1 : -1, Math.min(1, Math.abs(acc) / 120));
+    if (Math.abs(acc) > 120) { const dd = acc > 0 ? 1 : -1; lock = Date.now() + 1200; acc = 0; setTimeout(() => { hint.style.opacity = '0'; }, 150); glGo(next, dd); }
+  }, { passive: true });
+}
+
+function glGetTheme() { try { return (window.localStorage.getItem('gl-theme') || window.sessionStorage.getItem('gl-theme')) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } }
+function glSetTheme(t, animate) {
+  try { window.localStorage.setItem('gl-theme', t); } catch (e) {} try { window.sessionStorage.setItem('gl-theme', t); } catch (e) {}
+  glApplyTheme(t, animate);
+}
+function glApplyTheme(t, animate) {
+  const h = document.documentElement; if (h.getAttribute('data-theme') === t) return;
+  if (animate) { h.classList.add('gl-theming'); setTimeout(() => h.classList.remove('gl-theming'), 450); }
+  h.setAttribute('data-theme', t);
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let lang = 'fr';
+    try { if (window.sessionStorage.getItem('gl-lang') === 'en') lang = 'en'; } catch (e) {}
+    this.state = { l: 0, w: 0, hover: null, anim: false, shown: false, lang, theme: glGetTheme() };
+    this.box = null;
+    this.setBox = (node) => { this.box = node; };
+  }
+  cur() { const c = parseInt(this.props.current ?? '0', 10); return isNaN(c) ? 0 : c; }
+  pos(i) { if (!this.box) return null; const a = this.box.querySelectorAll('a')[i]; return a ? { l: a.offsetTop, w: a.offsetHeight, x: a.offsetLeft, xw: a.offsetWidth } : null; }
+  componentDidMount() {
+    glApplyTheme(glGetTheme(), false);
+    if (this.props.layout !== 'top' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) && !(window.matchMedia && window.matchMedia('(max-width: 760px)').matches)) { let pv = null; try { pv = window.sessionStorage.getItem('gl-nav'); } catch (e) {} if (pv === '0') { this.setState({ hidden: true }); setTimeout(() => { try { const rail = document.querySelector('.gl-rail'); const r = rail.getBoundingClientRect(); const g = document.createElement('div'); g.className = 'gl-ghost'; document.body.appendChild(g); const W = Math.min(1180, window.innerWidth - 40); const L = (window.innerWidth - W) / 2; const a = g.animate([{ left: L + 'px', top: '12px', width: W + 'px', height: '54px', borderRadius: '12px', opacity: 1 }, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: '22px', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }); a.onfinish = () => { this.setState({ hidden: false, intro: true }); g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }).onfinish = () => g.remove(); setTimeout(() => this.setState({ intro: false }), 1300); }; } catch (e) { this.setState({ hidden: false }); } }, 40); } }
+    this.themePoll = setInterval(() => { const t = glGetTheme(); if (t !== this.state.theme) { glApplyTheme(t, true); this.setState({ theme: t }); } }, 300);
+    glI18n();
+    glAnim();
+    const cur = this.cur();
+    let prev = cur;
+    try { const v = window.sessionStorage.getItem('gl-nav'); if (v !== null) prev = parseInt(v, 10); window.sessionStorage.setItem('gl-nav', String(cur)); } catch (e) {}
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.reduce = reduce;
+    setTimeout(() => {
+      const p0 = this.pos(reduce ? cur : prev) || this.pos(cur);
+      if (p0) this.setState({ ...p0, anim: false, shown: true });
+      setTimeout(() => { const p = this.pos(cur); if (p) this.setState({ ...p, anim: !reduce }); }, 80);
+    }, 30);
+    this.onResize = () => { const p = this.pos(this.state.hover ?? this.cur()); if (p) this.setState({ ...p, anim: false }); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = (typeof ResizeObserver !== 'undefined' && this.box) ? new ResizeObserver(() => { const p = this.pos(this.cur()); if (p) this.setState({ ...p, anim: false }); }) : null;
+    if (this.ro) this.ro.observe(this.box);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); clearInterval(this.themePoll); }
+  renderVals() {
+    const cur = this.cur();
+    const lit = this.state.hover ?? cur;
+    return {
+      setBox: this.setBox,
+      navClass: 'gl-rail' + (this.props.layout === 'top' ? ' gl-top' : '') + (this.state.intro ? ' gl-intro' : '') + (this.state.hidden ? ' gl-hidden' : ''),
+      isDark: this.state.theme === 'dark', isLight: this.state.theme !== 'dark', darkPressed: this.state.theme === 'dark' ? 'true' : 'false',
+      toggleTheme: () => { const t = this.state.theme === 'dark' ? 'light' : 'dark'; glSetTheme(t, true); this.setState({ theme: t }); },
+      items: NAV.map(([href, fr, en], i) => ({
+        href, label: this.state.lang === 'en' ? en : fr, icon: GL_ICONS[i],
+        current: i === cur ? 'page' : 'false',
+        color: i === lit ? '#222222' : '#4A4D53',
+        enter: () => { this.setState({ hover: i }); }
+      })),
+      langs: [['fr', 'FR', 'Français'], ['en', 'EN', 'English']].map(([id, code, aria]) => ({
+        code, aria, pressed: this.state.lang === id ? 'true' : 'false',
+        bg: this.state.lang === id ? '#222222' : 'transparent', fg: this.state.lang === id ? '#FFFFFF' : '#4A4D53',
+        pick: () => {
+          try { window.sessionStorage.setItem('gl-lang', id); } catch (e) {}
+          this.setState({ lang: id });
+          setTimeout(() => { const p = this.pos(this.state.hover ?? this.cur()); if (p) this.setState({ ...p, anim: false }); }, 0);
+        }
+      })),
+      leave: () => { this.setState({ hover: null }); },
+      themeLabel: this.state.theme === 'dark' ? (this.state.lang === 'en' ? 'Light mode' : 'Mode clair') : (this.state.lang === 'en' ? 'Dark mode' : 'Mode sombre'),
+      iy: this.state.l + 'px', ih: this.state.w + 'px', ix: (this.state.x || 0) + 'px', iw: this.state.xw ? this.state.xw + 'px' : '100%', op: this.state.shown ? '1' : '0',
+      trans: this.state.anim ? 'top 0.45s cubic-bezier(.4,0,.2,1), height 0.45s cubic-bezier(.4,0,.2,1), left 0.45s cubic-bezier(.4,0,.2,1), width 0.45s cubic-bezier(.4,0,.2,1)' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

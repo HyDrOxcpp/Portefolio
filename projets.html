@@ -10,35 +10,205 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#E9E9E6}
-a{color:#1E2023}a:hover{color:#1E2023}
+a{color:#222222}a:hover{color:#222222}
 @keyframes pulse{50%{opacity:0.25}}
 @media (prefers-reduced-motion: reduce){.pulse{animation:none!important}}
+
+:root{--acc:#45484D;--acc-hi:#6B6F73;--acc-soft:#FFFFFF}
+.js-rv .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js-rv .rv.in{opacity:1;transform:none}
+.lift{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(30,32,35,.10);border-color:var(--acc-hi)!important}
+.btn-acc{transition:background .2s,color .2s,border-color .2s}
+.btn-acc:hover{background:var(--acc)!important;border-color:var(--acc)!important;color:#FFFFFF!important}
+.flink{color:#3A3D42;text-decoration:none}.flink:hover{color:var(--acc)}
+@keyframes ping{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.js-rv .rv{opacity:1;transform:none;transition:none}.lift,.lift:hover{transform:none;transition:none}.ping{animation:none}}
+
+.tmarq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tmarq-t{display:flex;gap:16px;width:max-content;animation:tmarq 60s linear infinite}
+.tmarq-t.rev{animation-direction:reverse;animation-duration:52s}
+.tmarq:hover .tmarq-t{animation-play-state:paused}
+@keyframes tmarq{to{transform:translateX(calc(-50% - 8px))}}
+.ttile{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.ttile:hover{transform:translateY(-4px);border-color:var(--acc)!important;box-shadow:0 16px 36px rgba(30,32,35,.10)}
+@media (prefers-reduced-motion: reduce){.tmarq-t{animation:none;flex-wrap:wrap;width:auto}}
+
+html,body{overscroll-behavior-x:none}
+html[data-theme="dark"]{--acc:#C9C9C5;--acc-soft:#3A3A3A;color-scheme:dark}
+html[data-theme="dark"] body{background:#222222!important}
+html[data-theme="dark"] a{color:#E9E9E6}
+html.gl-theming *{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
+html[data-theme="dark"] [style^="color: rgb(34, 34, 34)"],
+html[data-theme="dark"] [style*="; color: rgb(34, 34, 34)"]{color:#E9E9E6!important}
+html[data-theme="dark"] [style^="color: rgb(58, 61, 66)"],
+html[data-theme="dark"] [style*="; color: rgb(58, 61, 66)"]{color:#C9C9C5!important}
+html[data-theme="dark"] [style^="color: rgb(74, 77, 83)"],
+html[data-theme="dark"] [style*="; color: rgb(74, 77, 83)"]{color:#B0B0AB!important}
+html[data-theme="dark"] [style^="color: rgb(94, 97, 102)"],
+html[data-theme="dark"] [style*="; color: rgb(94, 97, 102)"]{color:#8F8F8A!important}
+html[data-theme="dark"] [style^="color: rgb(122, 125, 130)"],
+html[data-theme="dark"] [style*="; color: rgb(122, 125, 130)"]{color:#8A8A86!important}
+html[data-theme="dark"] [style*="solid rgb(218, 218, 214)"],
+html[data-theme="dark"] [style*="dashed rgb(218, 218, 214)"],
+html[data-theme="dark"] [style*="solid rgb(228, 228, 225)"],
+html[data-theme="dark"] [style*="dashed rgb(228, 228, 225)"],
+html[data-theme="dark"] [style*="solid rgb(214, 214, 210)"],
+html[data-theme="dark"] [style*="dashed rgb(214, 214, 210)"],
+html[data-theme="dark"] [style*="solid rgb(208, 208, 204)"],
+html[data-theme="dark"] [style*="dashed rgb(208, 208, 204)"],
+html[data-theme="dark"] [style*="solid rgb(207, 207, 203)"],
+html[data-theme="dark"] [style*="dashed rgb(207, 207, 203)"]{border-color:#383838!important}
+html[data-theme="dark"] [style*="solid rgb(198, 198, 194)"],
+html[data-theme="dark"] [style*="dashed rgb(198, 198, 194)"],
+html[data-theme="dark"] [style*="solid rgb(174, 174, 170)"],
+html[data-theme="dark"] [style*="dashed rgb(174, 174, 170)"],
+html[data-theme="dark"] [style*="solid rgb(74, 77, 83)"],
+html[data-theme="dark"] [style*="dashed rgb(74, 77, 83)"],
+html[data-theme="dark"] [style*="solid rgb(58, 61, 66)"],
+html[data-theme="dark"] [style*="dashed rgb(58, 61, 66)"]{border-color:#4A4A4A!important}
+html[data-theme="dark"] [style*="solid rgb(34, 34, 34)"],
+html[data-theme="dark"] [style*="dashed rgb(34, 34, 34)"]{border-color:#E9E9E6!important}
+html[data-theme="dark"] [style*="solid rgb(255, 255, 255)"],
+html[data-theme="dark"] [style*="dashed rgb(255, 255, 255)"]{border-color:#2C2C2C!important}
+html[data-theme="dark"] [style*="background: rgb(255, 255, 255)"],
+html[data-theme="dark"] [style*="background-color: rgb(255, 255, 255)"]{background-color:#2C2C2C!important;}
+html[data-theme="dark"] [style*="background: rgb(241, 241, 238)"],
+html[data-theme="dark"] [style*="background-color: rgb(241, 241, 238)"],
+html[data-theme="dark"] [style*="background: rgb(247, 247, 245)"],
+html[data-theme="dark"] [style*="background-color: rgb(247, 247, 245)"],
+html[data-theme="dark"] [style*="background: rgb(245, 245, 243)"],
+html[data-theme="dark"] [style*="background-color: rgb(245, 245, 243)"],
+html[data-theme="dark"] [style*="background: rgb(231, 231, 228)"],
+html[data-theme="dark"] [style*="background-color: rgb(231, 231, 228)"],
+html[data-theme="dark"] [style*="background: rgb(218, 218, 214)"],
+html[data-theme="dark"] [style*="background-color: rgb(218, 218, 214)"]{background-color:#333333!important;}
+html[data-theme="dark"] [style*="background: rgb(233, 233, 230)"],
+html[data-theme="dark"] [style*="background-color: rgb(233, 233, 230)"]{background-color:#222222!important;}
+html[data-theme="dark"] [style*="background: rgb(34, 34, 34)"],
+html[data-theme="dark"] [style*="background-color: rgb(34, 34, 34)"]{background-color:#E9E9E6!important;color:#222222!important}
+html[data-theme="dark"] nav [style*="background: rgb(69, 72, 77)"]{background-color:#C9C9C5!important}
+html[data-theme="dark"] [stroke="#222222"],
+html[data-theme="dark"] [stroke="#222222"]{stroke:#E9E9E6}
+html[data-theme="dark"] [fill="#222222"],
+html[data-theme="dark"] [fill="#222222"]{fill:#E9E9E6}
+html[data-theme="dark"] [fill="#E9E9E6"],
+html[data-theme="dark"] [fill="#e9e9e6"]{fill:#222222}
+html[data-theme="dark"] [stroke="#E9E9E6"],
+html[data-theme="dark"] [stroke="#e9e9e6"]{stroke:#222222}
+html[data-theme="dark"] [fill="#F7F7F5"],
+html[data-theme="dark"] [fill="#f7f7f5"]{fill:#2C2C2C}
+html[data-theme="dark"] [stroke="#DADAD6"],
+html[data-theme="dark"] [stroke="#dadad6"],
+html[data-theme="dark"] [stroke="#D0D0CC"],
+html[data-theme="dark"] [stroke="#d0d0cc"],
+html[data-theme="dark"] [stroke="#C9C9C5"],
+html[data-theme="dark"] [stroke="#c9c9c5"],
+html[data-theme="dark"] [stroke="#AEAEAA"],
+html[data-theme="dark"] [stroke="#aeaeaa"]{stroke:#444444}
+html[data-theme="dark"] [fill="#5E6166"],
+html[data-theme="dark"] [fill="#5e6166"],
+html[data-theme="dark"] [fill="#4A4D53"],
+html[data-theme="dark"] [fill="#4a4d53"]{fill:#B0B0AB}
+html[data-theme="dark"] [fill="#45484D"],
+html[data-theme="dark"] [fill="#45484d"]{fill:#C9C9C5}
+html[data-theme="dark"] [stroke="#45484D"],
+html[data-theme="dark"] [stroke="#45484d"]{stroke:#C9C9C5}
+html[data-theme="dark"] .ttile svg path{fill:#E9E9E6}
+html[data-theme="dark"] [style*="background: rgba(233, 233, 230"]{background-color:transparent!important;border-color:#4A4A4A!important}
+html[data-theme="dark"] [style*="background: var(--acc)"]{color:#222222!important}
+html[data-theme="dark"] [style*="box-shadow: rgb(255, 255, 255) 0px 0px 0px 10px"],html[data-theme="dark"] [style*="box-shadow: 0px 0px 0px 10px rgb(255, 255, 255)"]{box-shadow:0 0 0 10px #2C2C2C,0 0 0 11px #383838!important}
+
+.gl-rail-wrap{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:40}
+.gl-rail{width:64px;box-sizing:border-box;padding:10px 8px;display:flex;flex-direction:column;align-items:stretch;gap:14px;border:1px solid #DADAD6;border-radius:22px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 36px rgba(30,32,35,.08);font-family:'JetBrains Mono',monospace;overflow:hidden;transition:width .35s cubic-bezier(.4,0,.2,1),box-shadow .35s}
+.gl-rail:hover,.gl-rail:focus-within{width:196px;box-shadow:0 18px 48px rgba(30,32,35,.14)}
+.gl-logo{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 4px;text-decoration:none;color:#222222;white-space:nowrap}
+.gl-mono{flex:none;width:38px;height:38px;border-radius:12px;background:#222222;color:#F5F5F5;display:inline-flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;position:relative;overflow:hidden}
+.gl-mono::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:glShine 5s ease-in-out infinite}
+@keyframes glShine{0%,70%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.gl-items{position:relative;display:flex;flex-direction:column;gap:8px;border-top:1px solid #E4E4E1;border-bottom:1px solid #E4E4E1;padding:10px 0}
+.gl-item{position:relative;z-index:1;display:flex;align-items:center;gap:14px;min-height:46px;padding:0 13px;border-radius:14px;text-decoration:none;white-space:nowrap;font-size:13px;transition:color .25s}
+.gl-item svg{flex:none}
+.gl-lbl,.gl-txt{opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.gl-rail:hover .gl-lbl,.gl-rail:focus-within .gl-lbl,.gl-rail:hover .gl-txt,.gl-rail:focus-within .gl-txt{opacity:1;transform:none;transition-delay:.08s}
+.gl-ind{position:absolute;left:0;right:0;border-radius:14px;background:rgba(34,34,34,.04);border:1px solid #CFCFCB;box-sizing:border-box;z-index:0;pointer-events:none}
+.gl-tools{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.gl-langs{display:flex;flex-direction:column;gap:2px;padding:3px;border:1px solid #DADAD6;border-radius:999px;font-size:11px}
+.gl-langs button{flex:1;min-width:0;min-height:30px;padding:0 6px;border:0;border-radius:999px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em}
+.gl-rail:hover .gl-langs,.gl-rail:focus-within .gl-langs{flex-direction:row}
+.gl-langs button{min-height:26px}
+.gl-theme{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 11px;border:1px solid #DADAD6;border-radius:14px;background:transparent;color:#222222;cursor:pointer;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:12px}
+.gl-theme svg{flex:none}
+html[data-theme="dark"] .gl-rail{background:rgba(44,44,44,.86);border-color:#383838;box-shadow:0 12px 36px rgba(0,0,0,.35)}
+html[data-theme="dark"] .gl-logo,html[data-theme="dark"] .gl-theme{color:#E9E9E6}
+html[data-theme="dark"] .gl-mono{background:#E9E9E6;color:#222222}
+html[data-theme="dark"] .gl-ind{background:rgba(255,255,255,.05);border-color:#4A4A4A}
+html[data-theme="dark"] .gl-items{border-color:#383838}
+html[data-theme="dark"] .gl-langs,html[data-theme="dark"] .gl-theme{border-color:#383838}
+
+.gl-top-wrap{position:sticky!important;top:0!important;left:auto!important;transform:none!important;padding:12px 20px 0}
+.gl-rail.gl-top,.gl-rail.gl-top:hover,.gl-rail.gl-top:focus-within{width:auto;max-width:1180px;margin:0 auto;flex-direction:row;align-items:center;justify-content:space-between;gap:18px;padding:6px 8px 6px 10px;border-radius:12px;box-shadow:0 6px 20px rgba(30,32,35,.05)}
+.gl-top .gl-item svg{display:none}
+.gl-top .gl-ind{border-radius:9px}
+.gl-top .gl-lbl,.gl-top .gl-txt{opacity:1;transform:none}
+.gl-top .gl-items{flex:1;flex-direction:row;justify-content:space-around;border:0;padding:0;gap:8px;margin:0 32px}
+.gl-top .gl-item{min-height:38px;padding:0 18px;gap:10px;border-radius:9px}
+.gl-top .gl-item svg{width:17px;height:17px}
+.gl-top .gl-logo{min-height:40px}
+.gl-top .gl-mono{width:32px;height:32px;font-size:12px;border-radius:9px}
+.gl-top .gl-tools{flex-direction:row;align-items:center}
+.gl-top .gl-langs{flex-direction:row}
+.gl-top .gl-theme{min-height:38px;padding:0 10px}
+.gl-top .gl-theme .gl-txt{display:none}
+.gl-rail.gl-intro{width:196px}
+.gl-rail.gl-hidden{opacity:0}
+.gl-ghost{position:fixed;z-index:39;box-sizing:border-box;border:1px solid #DADAD6;background:rgba(255,255,255,.86);box-shadow:0 6px 20px rgba(30,32,35,.05);pointer-events:none}
+html[data-theme="dark"] .gl-ghost{background:rgba(44,44,44,.86);border-color:#383838}
+.gl-intro .gl-lbl,.gl-intro .gl-txt{opacity:1;transform:none}
+.gl-intro .gl-langs{flex-direction:row}
+@keyframes glArrive{from{opacity:0;transform:translate(40vw,-42vh) scale(.92)}60%{opacity:1}to{opacity:1;transform:none}}
+@media (min-width:761px) and (max-width:1380px){body:not(:has(.gl-top)){padding-left:84px}}
+@media (max-width:760px){
+.gl-top-wrap{position:fixed!important;top:auto!important;bottom:12px;left:50%!important;transform:translateX(-50%)!important;padding:0}
+.gl-rail.gl-top,.gl-rail.gl-top:hover{gap:6px;padding:6px}
+.gl-top .gl-tools{display:none}
+.gl-rail.gl-intro{width:auto;animation:none}
+.gl-rail-wrap{left:50%;top:auto;bottom:12px;transform:translateX(-50%)}
+.gl-rail,.gl-rail:hover,.gl-rail:focus-within{width:auto;flex-direction:row;align-items:center;gap:6px;padding:6px}
+.gl-logo,.gl-langs,.gl-lbl,.gl-txt{display:none}
+.gl-items{flex-direction:row;border:0;padding:0}
+.gl-item{padding:0 12px}
+.gl-theme{padding:0 12px}
+body{padding-bottom:84px}
+}
+@media (prefers-reduced-motion: reduce){.gl-rail,.gl-lbl,.gl-txt{transition:none}.gl-mono::after,.gl-rail.gl-intro{animation:none}}
 </style>
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #1E2023; background-color: #E9E9E6; min-height: 100vh">
+<div style="font-family: Inter, system-ui, sans-serif; color: #222222; background-color: #E9E9E6; min-height: 100vh">
 
-<div style="position: sticky; top: 0; z-index: 10; padding: 12px 20px 0">
-<dc-import name="V2-Nav" current="2" hint-size="100%,54px"></dc-import>
+<div class="gl-rail-wrap">
+<dc-import name="Anim-Nav" current="2" hint-size="64px,440px"></dc-import>
 </div>
 
-<header style="max-width: 1180px; margin: 0 auto; padding: 80px 32px 40px; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #5E6166">PROJETS UNIVERSITAIRES</p>
-<h1 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(38px, 7.4vw, 104px); line-height: 0.98; letter-spacing: -0.02em; overflow-wrap: anywhere"><span style="display: block; color: #1E2023">Projets</span><span style="display: block; color: #7A7D82">et engagement</span></h1>
+<header class="rv" style="max-width: 1180px; margin: 0 auto; padding: 80px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: var(--acc)">PROJETS UNIVERSITAIRES</p>
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(38px, 7.4vw, 104px); line-height: 0.98; letter-spacing: -0.02em; overflow-wrap: anywhere"><span style="display: block; color: #222222">Projets</span><span style="display: block; color: #7A7D82">et engagement</span></h1>
 <svg aria-hidden="true" viewBox="0 0 600 40" style="width: 100%; max-width: 600px; height: auto" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="1.5"><path d="M0 20H180L200 6H360L380 20H560"></path><circle cx="180" cy="20" r="4" fill="#E9E9E6"></circle><circle cx="560" cy="20" r="5" fill="#E9E9E6"></circle><circle cx="560" cy="20" r="1.5" fill="rgba(0,0,0,0.3)"></circle></svg>
 </header>
 
 <main style="max-width: 1180px; margin: 0 auto; padding: 0 32px">
 
-<h2 style="margin: 24px 0 24px; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.18em; color: #3A3D42"><span style="white-space: nowrap">BUT2 · 2026–2027</span><span aria-hidden="true" style="flex: 1; height: 1px; background: #DADAD6"></span></h2>
+<h2 class="rv" style="margin: 24px 0 24px; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.18em; color: #3A3D42"><span style="white-space: nowrap">BUT2 · 2026–2027</span><span aria-hidden="true" style="flex: 1; height: 1px; background: #DADAD6"></span></h2>
 
-<article style="border: 1px solid {{rcRing}}; border-radius: 18px; background: #FFFFFF; padding: 14px; display: flex; flex-wrap: wrap; gap: 24px; transition: border-color 0.2s">
+<article class="rv lift" style="border: 1px solid {{rcRing}}; border-radius: 18px; background: #FFFFFF; padding: 14px; display: flex; flex-wrap: wrap; gap: 24px; transition: border-color 0.2s">
 <div style="flex: 1 1 420px; min-width: 0; align-self: stretch; display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px"><div style="border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E4E1; display: flex; align-items: center; justify-content: center; padding: 12px; min-height: 260px"><img src="img/chassis.jpg" alt="Châssis FTX Comet démonté" style="width: 100%; max-height: 380px; object-fit: contain; display: block"></div></div>
 <div style="flex: 1 1 440px; min-width: 0; padding: 14px 10px 10px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center">
-<span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid #1E2023; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #1E2023"><span class="pulse" aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #1E2023; animation: pulse 1.6s ease-in-out infinite"></span>EN COURS</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid #222222; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #222222"><span class="pulse" aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #222222; animation: pulse 1.6s ease-in-out infinite"></span>EN COURS</span>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #5E6166">SEPT. 2026 → AUJOURD'HUI · PROJET TUTORÉ · ÉQUIPE DE 4</span>
 </div>
 <h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(24px, 3vw, 34px); line-height: 1.1">Voiture télécommandée</h3>
@@ -53,11 +223,11 @@ a{color:#1E2023}a:hover{color:#1E2023}
 <span style="padding: 5px 10px; border: 1px solid #DADAD6; border-radius: 8px; background: #F7F7F5; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3A3D42">{{t}}</span>
 </sc-for>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" aria-expanded="{{rcExpanded}}" aria-controls="rc-detail" onClick="{{toggleRc}}" style="min-height: 46px; padding: 0 18px; border-radius: 10px; border: 1px solid #1E2023; background: #FFFFFF; color: #1E2023; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">{{rcBtn}}</button><a href="projet-voiture-rc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 10px; background: #1E2023; color: #F5F5F5; text-decoration: none; font-weight: 600; font-size: 14px">Étude de cas →</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" aria-expanded="{{rcExpanded}}" aria-controls="rc-detail" onClick="{{toggleRc}}" style="min-height: 46px; padding: 0 18px; border-radius: 10px; border: 1px solid #222222; background: #FFFFFF; color: #222222; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">{{rcBtn}}</button><a href="projet-voiture-rc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 10px; background: #222222; color: #F5F5F5; text-decoration: none; font-weight: 600; font-size: 14px">Étude de cas →</a></div>
 </div>
 </article>
 <sc-if value="{{rcOpen}}" hint-placeholder-val="{{ false }}">
-<div id="rc-detail" ref="{{setRcPanel}}" style="margin-top: 18px; scroll-margin-top: 170px; border: 1px solid #1E2023; border-radius: 20px; background: #FFFFFF; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 24px">
+<div id="rc-detail" ref="{{setRcPanel}}" style="margin-top: 18px; scroll-margin-top: 170px; border: 1px solid #222222; border-radius: 20px; background: #FFFFFF; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5E6166">{{xp.meta}}</span><h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 30px)">{{xp.title}}</h3></div>
 <button type="button" onClick="{{closeDetail}}" aria-label="Fermer le détail" style="flex: none; min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid #DADAD6; background: #FFFFFF; font-size: 18px; cursor: pointer">✕</button>
@@ -72,7 +242,7 @@ a{color:#1E2023}a:hover{color:#1E2023}
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 1px solid #DADAD6">
-<div style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #5E6166">COMPÉTENCES DU RÉFÉRENTIEL BUT GEII</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #1E2023; color: #FFFFFF">{{xp.level}}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #5E6166">COMPÉTENCES DU RÉFÉRENTIEL BUT GEII</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #222222; color: #FFFFFF">{{xp.level}}</span></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px">
 <sc-for list="{{xp.acs}}" as="g" hint-placeholder-count="2">
 <div style="border-radius: 14px; background: #F1F1EE; padding: 16px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 16px">{{g.comp}}</span>
@@ -83,11 +253,11 @@ a{color:#1E2023}a:hover{color:#1E2023}
 </div>
 </sc-if>
 
-<h2 style="margin: 64px 0 24px; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.18em; color: #3A3D42"><span style="white-space: nowrap">BUT1 · 2025–2026</span><span aria-hidden="true" style="flex: 1; height: 1px; background: #DADAD6"></span></h2>
+<h2 class="rv" style="margin: 64px 0 24px; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.18em; color: #3A3D42"><span style="white-space: nowrap">BUT1 · 2025–2026</span><span aria-hidden="true" style="flex: 1; height: 1px; background: #DADAD6"></span></h2>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px">
 <sc-for list="{{but1}}" as="p" hint-placeholder-count="3">
-<article style="border: 1px solid {{p.ring}}; border-radius: 16px; background: #FFFFFF; padding: 12px; display: flex; flex-direction: column; gap: 14px; transition: border-color 0.2s">
+<article class="rv lift" style="border: 1px solid {{p.ring}}; border-radius: 16px; background: #FFFFFF; padding: 12px; display: flex; flex-direction: column; gap: 14px; transition: border-color 0.2s">
 <div style="position: relative; height: 340px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E4E4E1; overflow: hidden"><img src="{{p.img}}" alt="{{p.alt}}" style="width: 100%; height: 100%; object-fit: {{p.fit}}; object-position: 50% 45%; display: block"><sc-if value="{{p.hasImg2}}" hint-placeholder-val="{{ false }}"><img src="{{p.img2}}" alt="{{p.alt2}}" style="position: absolute; right: 10px; bottom: 10px; width: 72px; height: 96px; object-fit: cover; border-radius: 8px; border: 2px solid #FFFFFF; box-shadow: 0 4px 14px rgba(0,0,0,0.18)"></sc-if></div>
 <div style="padding: 0 6px; display: flex; flex-direction: column; gap: 10px; flex: 1">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #5E6166">{{p.meta}}</span>
@@ -101,14 +271,14 @@ a{color:#1E2023}a:hover{color:#1E2023}
 </div>
 <div style="display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 8px 6px 0; border-top: 1px solid #E4E4E1">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #4A4D53">{{p.status}}</span>
-<button type="button" aria-expanded="{{p.expanded}}" aria-controls="b1-detail" onClick="{{p.toggle}}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #1E2023; background: #FFFFFF; color: #1E2023; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer">{{p.btn}}</button>
+<button type="button" aria-expanded="{{p.expanded}}" aria-controls="b1-detail" onClick="{{p.toggle}}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #222222; background: #FFFFFF; color: #222222; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer">{{p.btn}}</button>
 </div>
 </article>
 </sc-for>
 </div>
 
 <sc-if value="{{b1Open}}" hint-placeholder-val="{{ false }}">
-<div id="b1-detail" ref="{{setB1Panel}}" style="margin-top: 18px; scroll-margin-top: 170px; border: 1px solid #1E2023; border-radius: 20px; background: #FFFFFF; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 24px">
+<div id="b1-detail" ref="{{setB1Panel}}" style="margin-top: 18px; scroll-margin-top: 170px; border: 1px solid #222222; border-radius: 20px; background: #FFFFFF; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5E6166">{{xp.meta}}</span><h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 30px)">{{xp.title}}</h3></div>
 <button type="button" onClick="{{closeDetail}}" aria-label="Fermer le détail" style="flex: none; min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid #DADAD6; background: #FFFFFF; font-size: 18px; cursor: pointer">✕</button>
@@ -123,7 +293,7 @@ a{color:#1E2023}a:hover{color:#1E2023}
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 1px solid #DADAD6">
-<div style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #5E6166">COMPÉTENCES DU RÉFÉRENTIEL BUT GEII</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #1E2023; color: #FFFFFF">{{xp.level}}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #5E6166">COMPÉTENCES DU RÉFÉRENTIEL BUT GEII</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #222222; color: #FFFFFF">{{xp.level}}</span></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px">
 <sc-for list="{{xp.acs}}" as="g" hint-placeholder-count="2">
 <div style="border-radius: 14px; background: #F1F1EE; padding: 16px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 16px">{{g.comp}}</span>
@@ -137,8 +307,8 @@ a{color:#1E2023}a:hover{color:#1E2023}
 </main>
 
 <section aria-labelledby="bde-titre" style="max-width: 1180px; margin: 0 auto; padding: 112px 32px 0; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #5E6166">ENGAGEMENT ASSOCIATIF</p>
-<h2 id="bde-titre" style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(30px, 4.4vw, 56px); line-height: 1">Engagement — BDE GEII</h2>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: var(--acc)">ENGAGEMENT ASSOCIATIF</p>
+<h2 id="bde-titre" class="rv" style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(30px, 4.4vw, 56px); line-height: 1">Engagement — BDE GEII</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 12px">
 <div style="flex: 1 1 340px; min-width: 0; border: 1px solid #DADAD6; border-radius: 18px; background: #FFFFFF; padding: 24px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
@@ -147,7 +317,7 @@ a{color:#1E2023}a:hover{color:#1E2023}
 </div>
 <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4A4D53">L'association était à l'abandon depuis plusieurs années. Avec des amis, nous l'avons reprise de zéro : structure et financement à remonter.</p>
 <div style="border-top: 1px solid #E4E4E1; padding-top: 14px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166">MES MISSIONS</span>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{bdeMissions}}" as="mi" hint-placeholder-count="3"><li style="font-size: 14px; line-height: 1.55; color: #3A3D42; padding-left: 16px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 10px; width: 8px; height: 1px; background: #1E2023"></span>{{mi}}</li></sc-for></ul></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{bdeMissions}}" as="mi" hint-placeholder-count="3"><li style="font-size: 14px; line-height: 1.55; color: #3A3D42; padding-left: 16px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 10px; width: 8px; height: 1px; background: #222222"></span>{{mi}}</li></sc-for></ul></div>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; border: 1px solid #DADAD6; border-radius: 18px; background: #FFFFFF; padding: 24px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166">ACTIONS</span>
@@ -160,8 +330,8 @@ a{color:#1E2023}a:hover{color:#1E2023}
 </div>
 <sc-if value="{{showBdeStats}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px">
 <sc-for list="{{bdeStats}}" as="s" hint-placeholder-count="4">
-<div style="border: 1px solid #DADAD6; border-radius: 14px; background: #FFFFFF; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 30px">{{s.v}}</span>
+<div class="rv lift" style="border: 1px solid #DADAD6; border-radius: 14px; background: #FFFFFF; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span data-count="" style="font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 30px; color: var(--acc)">{{s.v}}</span>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #4A4D53">{{s.l}}</span>
 </div>
 </sc-for>
@@ -177,27 +347,32 @@ a{color:#1E2023}a:hover{color:#1E2023}
 </section>
 
 <section aria-labelledby="outils-titre" style="max-width: 1180px; margin: 0 auto; padding: 112px 32px 0; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #5E6166">TECH STACK</p>
-<h2 id="outils-titre" style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(30px, 4.4vw, 56px); line-height: 1">Logiciels et outils</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 16px; margin-top: 12px">
-<sc-for list="{{toolCats}}" as="g" hint-placeholder-count="4">
-<div style="border: 1px solid #DADAD6; border-radius: 16px; background: #FFFFFF; padding: 18px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #5E6166">{{g.cat}}</span>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px">
-<sc-for list="{{g.tools}}" as="o" hint-placeholder-count="2">
-<div style="border: {{o.border}}; border-radius: 12px; background: #F7F7F5; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
-<sc-if value="{{o.hasImg}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 10px; background: #FFFFFF; border: 1px solid #D0D0CC; display: inline-flex; align-items: center; justify-content: center; overflow: hidden"><img src="{{o.img}}" alt="" style="width: 34px; height: 34px; object-fit: contain; display: block"></span></sc-if><sc-if value="{{o.hasLogo}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 10px; background: #FFFFFF; border: 1px solid #D0D0CC; display: inline-flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="26" height="26"><path d="{{o.path}}" fill="{{o.color}}"></path></svg></span></sc-if><sc-if value="{{o.noLogo}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 10px; background: #E7E7E4; border: {{o.border}}; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; color: {{o.fg}}">{{o.mono}}</span></sc-if>
-<span style="font-size: 13px; font-weight: 600; color: {{o.fg}}">{{o.name}}</span>
-<span style="font-size: 11px; line-height: 1.4; color: #4A4D53">{{o.what}}</span>
-</div>
-</sc-for>
-</div>
-</div>
-</sc-for>
-</div>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: var(--acc)">TECH STACK</p>
+<h2 id="outils-titre" class="rv" style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(30px, 4.4vw, 56px); line-height: 1">Logiciels et outils</h2>
 </section>
+<div class="rv" style="padding: 32px 0 0">
+<div class="tmarq">
+<div class="tmarq-t">
+<sc-for list="{{toolRow}}" as="o" hint-placeholder-count="10">
+<div class="ttile" aria-hidden="{{o.hid}}" title="{{o.name}}" style="flex: none; width: 260px; height: 230px; box-sizing: border-box; border: 1px solid #DADAD6; border-radius: 18px; background: #FFFFFF; padding: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center">
+<sc-if value="{{o.full}}" hint-placeholder-val="{{ true }}"><sc-if value="{{o.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{o.img}}" alt="" style="width: 80px; height: 80px; object-fit: contain; display: block"></sc-if><sc-if value="{{o.hasLogo}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="76" height="76"><path d="{{o.path}}" fill="{{o.color}}"></path></svg></sc-if><sc-if value="{{o.noLogo}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 500">{{o.mono}}</span></sc-if>
+<span style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px; color: #222222">{{o.name}}</span>
+<span style="font-size: 12px; line-height: 1.4; color: #4A4D53">{{o.what}}</span></sc-if>
+<sc-if value="{{o.bare}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{o.name}}" style="display: inline-flex"><sc-if value="{{o.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{o.img}}" alt="" style="width: 116px; height: 116px; object-fit: contain; display: block"></sc-if><sc-if value="{{o.hasLogo}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="112" height="112"><path d="{{o.path}}" fill="{{o.color}}"></path></svg></sc-if><sc-if value="{{o.noLogo}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 500">{{o.mono}}</span></sc-if></span></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
 
-<p style="margin: 0; padding: 80px 32px 40px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E6166">© 2026 Gabin Lochard</p>
+<footer class="rv" style="width: 100%; max-width: 1180px; margin: 0 auto; padding: 56px 32px 40px; box-sizing: border-box">
+<div style="border-top: 1px solid #D6D6D2; padding-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #222222">gabin<span style="color: var(--acc)">.</span>lochard</span><span style="font-size: 13px; line-height: 1.6; color: #4A4D53">Étudiant en BUT GEII · Électronique et Systèmes Embarqués</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--acc)">PAGES</span><a class="flink" href="index.html">Accueil</a><a class="flink" href="profil.html">Profil</a><a class="flink" href="projets.html">Projets</a><a class="flink" href="contact.html">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--acc)">CONTACT</span><a class="flink" href="mailto:gabin.lochard@gmail.com">gabin.lochard@gmail.com</a><a class="flink" href="https://www.linkedin.com/in/gabin-lochard">LinkedIn ↗</a><a class="flink" href="cv/CV_Gabin_Lochard.pdf" target="_blank" rel="noopener" download="CV_Gabin_Lochard.pdf">CV (PDF) ↓</a></div>
+</div>
+<p style="margin: 32px 0 0; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E6166">© 2026 Gabin Lochard · Mis à jour en décembre 2026</p>
+</footer>
 
 </div>
 </x-dc>
@@ -385,13 +560,20 @@ const BUT1 = [
   { id: 'de', title: 'Dé électronique', meta: 'NOV. – DÉC. 2025 · BINÔME', media: '', img: 'img/de.jpg', fit: 'contain', alt: 'Carte du dé électronique avec afficheur 7 segments', hasImg2: false, img2: '', alt2: '', desc: 'Prototype complet d\'un dé électronique à afficheur 7 segments, de la soudure au débogage.', role: 'Travail en binôme sur toutes les étapes. Ma part exacte : [À PRÉCISER]', result: 'Prototype complet assemblé et débogué.', status: 'TERMINÉ', tags: ['Schémas', 'Soudure', 'Assemblage', 'Débogage'] }
 ];
 const LOGOS = {"kicad": {"path": "M7.4668 7.3039c-.472.0238-.8477.4142-.8477.8906 0 .4918.3994.8906.8926.8906.4933 0 .8926-.3988.8926-.8906 0-.4918-.3993-.8906-.8926-.8906-.0154 0-.0297-.0008-.0449 0zM.25 8.0109c-.1394 0-.25.1214-.25.254v8.1777c0 .1325.1106.2539.25.2539h8.5215c.1394 0 .248-.1214.248-.254V8.2649c0-.1327-.1083-.2539-.248-.2539h-.2598c.011.0595.0176.121.0176.1836 0 .0605-.0054.1201-.0156.1777h.1445v7.963H.3613v-7.963h6.1485a1.0179 1.0179 0 0 1-.0157-.1777c0-.0628.0066-.1238.0176-.1836zm.2617.5117v7.664h7.9961v-7.664h-.0332a1.025 1.025 0 0 1-.4883.5703.8482.8482 0 0 1-.4746.1426.8483.8483 0 0 1-.4746-.1426 1.025 1.025 0 0 1-.4883-.5703zm21.5606.252c.0966.1084.1562.2266.1797.3555.0116.0615.0175.1992.0175.4101v1.664c-.2753-.2606-.6554-.3906-1.1386-.3906-.3662 0-.6896.1007-.9707.3028-.5946.4276-.8926 1.2249-.8926 2.3906 0 .3515.0469.67.1406.957.1347.41.3487.7335.6387.9707.3075.252.669.379 1.0879.379.495 0 .9034-.1574 1.2226-.4708v.373H24c-.1347-.1492-.2012-.4072-.2012-.7733v-6.168Zm-9.6328.2988c-.785 0-1.463.2873-2.0372.8613-.6209.621-.9316 1.4593-.9316 2.5137 0 .9402.253 1.7238.7598 2.3535.5447.6795 1.2746 1.0196 2.1914 1.0196.577 0 1.0987-.131 1.5644-.3946.2636-.1494.414-.22.4492-.211l-.7304-1.1952c-.3456.3807-.7404.5703-1.1856.5703-.249 0-.4834-.0782-.703-.2363-.4717-.3398-.7071-.9749-.7071-1.9063 0-.328.0322-.628.0996-.9004.205-.8318.6447-1.248 1.3183-1.248.4306 0 .7755.1641 1.0332.4922l.7872-1.1426c-.085-.009-.1964-.0508-.334-.127-.536-.2987-1.0617-.4492-1.5742-.4492zM.5605 9.175H2.625c-.164.164-.2461.4474-.246.8515v1.6133l1.2616-1.5957c.2578-.325.3867-.5674.3867-.7285 0-.0585-.0088-.1054-.0234-.1406h2.2012c-.167.0937-.375.2901-.627.5918-.0673.079-.1856.2247-.3554.4355L3.5703 12.259l1.9727 2.7148c.12.164.2725.3497.457.5547.0498.0527.1211.1144.2148.1875H3.957a.7156.7156 0 0 0 .0254-.1797c0-.1611-.1114-.3946-.334-.6992L2.379 13.1066v1.754c0 .407.082.6914.2461.8554H.5605c.1143-.1142.1866-.2442.2188-.3906.0175-.082.0273-.2355.0273-.461v-4.8379c0-.2255-.0098-.3789-.0273-.4609-.0322-.1464-.1045-.2764-.2188-.3906zm16.2032 1.6386c-.2373 0-.4561.0195-.6582.0605l-.5977.1504c-.2812.0703-.4717.1055-.5683.1055l.4355 1.0488c.41-.2167.8019-.3242 1.1738-.3242.4364 0 .6543.2511.6543.752-.2167-.0116-.3691-.0176-.457-.0176-.618 0-1.0987.083-1.4414.25-.5946.29-.8906.7384-.8906 1.3476 0 .2666.0469.506.1406.7168.1318.2959.3409.5244.6308.6856.2754.1522.5831.2276.92.2246.4745-.006.8623-.1632 1.164-.4707v.373h1.6387c-.0996-.1083-.1621-.2276-.1855-.3594-.0117-.0644-.0176-.2031-.0176-.414V12.794c0-.4305-.0587-.791-.1758-1.084-.2402-.5974-.8284-.8964-1.7656-.8964zm-10.211.0957h1.7266v4.0332c0 .211.0059.3497.0176.4141.0234.1318.086.251.1855.3594H6.5488c.0996-.1083.1602-.2276.1836-.3594.0117-.0644.0176-.2032.0176-.414V11.675c0-.2109-.0059-.3467-.0176-.4082-.0234-.1289-.083-.249-.1797-.3574zM21.623 11.929c.2373 0 .4532.082.6465.246v2.1934c-.2284.1845-.4668.2754-.7129.2754-.4715 0-.707-.4025-.707-1.211 0-1.0016.258-1.5038.7734-1.5038zm-4.793 1.6484c.123 0 .2403.009.3516.0293v.7617c-.1464.252-.38.377-.6992.377-.1728 0-.3154-.046-.4297-.1367-.126-.0996-.1894-.2315-.1894-.3985 0-.2226.1114-.3906.334-.502.1757-.0878.3867-.1308.6328-.1308z", "hex": "#314CB0"}, "cpp": {"path": "M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z", "hex": "#00599C"}, "st": {"path": "M 23.818 5.61 L 6.402 5.61 C 5.125 5.609 3.968 6.362 3.452 7.529 L 0.014 15.811 C -0.036 15.931 0.052 16.063 0.182 16.061 L 8.046 16.061 C 8.601 16.061 8.848 15.523 8.412 15.093 L 5.524 12.388 C 4.008 10.9 4.658 7.45 7.81 7.45 L 23.206 7.45 C 23.283 7.451 23.352 7.402 23.378 7.329 L 23.987 5.857 C 23.996 5.835 24.001 5.811 24 5.787 C 23.997 5.689 23.917 5.61 23.818 5.61 M 22.082 9.826 L 19.126 9.826 C 18.932 9.825 18.756 9.94 18.681 10.118 L 15.369 18.118 C 15.355 18.144 15.347 18.173 15.347 18.202 C 15.348 18.302 15.429 18.383 15.529 18.381 L 16.632 18.381 C 17.93 18.387 19.105 17.613 19.612 16.418 L 22.244 10.063 C 22.252 10.042 22.257 10.019 22.257 9.996 C 22.253 9.902 22.176 9.828 22.082 9.826 M 16.271 10.005 C 16.271 9.905 16.189 9.825 16.089 9.825 L 7.706 9.825 C 7.251 9.825 6.853 10.38 7.335 10.825 L 10.104 13.404 C 10.104 13.404 11.224 14.437 10.984 15.916 C 10.778 17.219 9.889 18.016 9.241 18.302 C 9.208 18.31 9.196 18.351 9.219 18.376 C 9.23 18.387 9.246 18.392 9.261 18.388 L 12.489 18.388 C 12.683 18.39 12.859 18.275 12.934 18.095 L 16.256 10.068 C 16.266 10.049 16.271 10.027 16.271 10.005", "hex": "#03234B"}, "intel": {"path": "M20.42 7.345v9.18h1.651v-9.18zM0 7.475v1.737h1.737V7.474zm9.78.352v6.053c0 .513.044.945.13 1.292.087.34.235.618.44.828.203.21.475.359.803.451.334.093.754.136 1.255.136h.216v-1.533c-.24 0-.445-.012-.593-.037a.672.672 0 0 1-.39-.173.693.693 0 0 1-.173-.377 4.002 4.002 0 0 1-.037-.606v-2.182h1.193v-1.416h-1.193V7.827zm-3.505 2.312c-.396 0-.76.08-1.082.241-.327.161-.6.384-.822.668l-.087.117v-.902H2.658v6.256h1.639v-3.214c.018-.588.16-1.02.433-1.299.29-.297.642-.445 1.044-.445.476 0 .841.149 1.082.433.235.284.359.686.359 1.2v3.324h1.663V12.97c.006-.89-.229-1.595-.686-2.09-.458-.495-1.1-.742-1.917-.742zm10.065.006a3.252 3.252 0 0 0-2.306.946c-.29.29-.525.637-.692 1.033a3.145 3.145 0 0 0-.254 1.273c0 .452.08.878.241 1.274.161.395.39.742.674 1.032.284.29.637.526 1.045.693.408.173.86.26 1.342.26 1.397 0 2.262-.637 2.782-1.23l-1.187-.904c-.248.297-.841.699-1.583.699-.464 0-.847-.105-1.138-.321a1.588 1.588 0 0 1-.593-.872l-.019-.056h4.915v-.587c0-.451-.08-.872-.235-1.267a3.393 3.393 0 0 0-.661-1.033 3.013 3.013 0 0 0-1.02-.692 3.345 3.345 0 0 0-1.311-.248zm-16.297.118v6.256h1.651v-6.256zm16.278 1.286c1.132 0 1.664.797 1.664 1.255l-3.32.006c0-.458.525-1.255 1.656-1.261zm7.073 3.814a.606.606 0 0 0-.606.606.606.606 0 0 0 .606.606.606.606 0 0 0 .606-.606.606.606 0 0 0-.606-.606zm-.008.105a.5.5 0 0 1 .002 0 .5.5 0 0 1 .5.501.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .498-.5zm-.233.155v.699h.13v-.285h.093l.173.285h.136l-.18-.297a.191.191 0 0 0 .118-.056c.03-.03.05-.074.05-.136 0-.068-.02-.117-.063-.154-.037-.038-.105-.056-.185-.056zm.13.099h.154c.019 0 .037.006.056.012a.064.064 0 0 1 .037.031c.013.013.012.031.012.056a.124.124 0 0 1-.012.055.164.164 0 0 1-.037.031c-.019.006-.037.013-.056.013h-.154Z", "hex": "#0071C5"}, "schneider": {"path": "M16.73.313c-3.56-.049-7.797 1.68-11.288 5.02-.87.83-1.607 1.725-2.28 2.642h3.042L5.497 9.99H1.864c-.346.636-.672 1.266-.922 1.906h4.307l-.687 2.016H.327c-.724 3.079-.262 5.953 1.559 7.777 3.54 3.538 11.01 2.292 16.591-3.048.977-.93 1.783-1.931 2.511-2.96h-3.906l.596-2.013h4.568c.334-.64.643-1.274.883-1.914h-4.992l.554-2.01h5.051c.623-2.917.132-5.62-1.638-7.39C20.76 1.01 18.867.34 16.73.312Zm-1.044 4.714h4.968l-.634 2.938h-3.002c-.323 0-.46.054-.592.201-.05.058-.07.115-.09.23l-1.639 6.22c-.385 2.179-3.065 4.359-6.555 4.359H3.288l.842-3.198h3.119a.984.984 0 0 0 .775-.347c.076-.09.177-.232.19-.377L9.509 9.62c.381-2.182 2.686-4.592 6.177-4.592Z", "hex": "#3DCD58"}, "autodesk": {"path": "m.129 20.202 14.7-9.136h7.625c.235 0 .445.188.445.445 0 .21-.092.305-.21.375l-7.222 4.323c-.47.283-.633.845-.633 1.265l-.008 2.725H24V4.362a.561.561 0 0 0-.585-.562h-8.752L0 12.893V20.2h.129z", "hex": "#000000"}};
-const TOOL = (mono, name, what, logo, img) => ({ mono, name, what, border: '1px solid #D0D0CC', fg: '#1E2023', hasLogo: !!logo && !img, hasImg: !!img, noLogo: !logo && !img, img: img || '', path: logo ? LOGOS[logo].path : '', color: logo ? LOGOS[logo].hex : '#1E2023' });
+const TOOL = (mono, name, what, logo, img) => ({ mono, name, what, border: '1px solid #D0D0CC', fg: '#222222', hasLogo: !!logo && !img, hasImg: !!img, noLogo: !logo && !img, img: img || '', path: logo ? LOGOS[logo].path : '', color: logo ? LOGOS[logo].hex : '#222222' });
+const ANIM_CATS = [
+        { cat: 'CONCEPTION ET SIMULATION', tools: [TOOL('Ki', 'KiCad', 'PCB et schémas électriques', 'kicad'), TOOL('QET', 'QElectroTech', 'Schémas électriques', null, 'img/logo-qelectrotech.png'), TOOL('PS', 'PSIM', 'Simulation d\'électronique de puissance', null, 'img/logo-psim.png'), TOOL('F', 'Fusion 360', 'Modélisation 3D (en apprentissage)', 'autodesk')] },
+        { cat: 'PROGRAMMATION', tools: [TOOL('C++', 'C / C++', 'Programmation embarquée', 'cpp'), TOOL('ST', 'STM32CubeIDE', 'Programmation STM32', 'st'), TOOL('ST', 'STM32CubeMX', 'Configuration STM32', 'st'), TOOL('Q', 'Quartus', 'Circuits logiques et VHDL', null, 'img/logo-quartus.png')] },
+        { cat: 'AUTRES OUTILS', tools: [TOOL('CE', 'Control Expert', 'Automatisme : Ladder et Grafcet', 'schneider'), TOOL('365', 'Microsoft 365', 'Word, Excel, PowerPoint', null, 'img/logo-office365.png')] }
+      ];
+const ANIM_FLAT = ANIM_CATS.flatMap((g) => g.tools.map((t) => ({ ...t, cat: g.cat })));
+const ANIM_ROW = (a) => { const b = a.map((t, i) => ({ ...t, full: true, bare: false })); return b.map((t) => ({ ...t, hid: 'false' })).concat(b.map((t) => ({ ...t, hid: 'true' }))); };
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { open: null }; this.panels = {}; }
   toggle(id) {
     const next = this.state.open === id ? null : id;
     this.setState({ open: next });
-    if (next) setTimeout(() => { try { const el = this.panels[next === 'rc' ? 'rc' : 'b1']; el && el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 60);
+    if (next) setTimeout(() => { try { const el = this.panels[next === 'rc' ? 'rc' : 'b1']; if (!el) return; const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (!rm && el.animate) { el.animate([{ opacity: 0, transform: 'translateY(16px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' }); Array.prototype.forEach.call(el.children, (c, i) => { try { c.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 60 + i * 50, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); } catch (e) {} }); } el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 30);
   }
   renderVals() {
     const o = this.state.open;
@@ -400,7 +582,7 @@ class Component extends DCLogic {
     return {
       rcOpen: o === 'rc', b1Open: !!o && o !== 'rc', xp: { ...d, steps: d.steps.map((t, i) => ({ n: String(i + 1).padStart(2, '0'), t })) },
       setRcPanel: (el) => { this.panels.rc = el; }, setB1Panel: (el) => { this.panels.b1 = el; },
-      rcBtn: btn('rc'), rcExpanded: o === 'rc' ? 'true' : 'false', rcRing: o === 'rc' ? '#1E2023' : '#DADAD6', toggleRc: () => this.toggle('rc'),
+      rcBtn: btn('rc'), rcExpanded: o === 'rc' ? 'true' : 'false', rcRing: o === 'rc' ? '#222222' : '#DADAD6', toggleRc: () => this.toggle('rc'),
       closeDetail: () => this.setState({ open: null }),
       rcChoices: [
         { k: 'MICROCONTRÔLEUR', v: 'STM32 Nucleo-L432KC' },
@@ -416,7 +598,7 @@ class Component extends DCLogic {
         { n: '05', t: 'Tests : chaque carte, liaison radio, voiture complète' }
       ],
       rcTags: ['KiCad', 'Routage PCB', 'Soudure', 'STM32', 'Programmation embarquée', 'Liaison radio HC-12', 'Tests'],
-      but1: BUT1.map((p) => ({ ...p, btn: btn(p.id), expanded: o === p.id ? 'true' : 'false', ring: o === p.id ? '#1E2023' : '#DADAD6', toggle: () => this.toggle(p.id) })),
+      but1: BUT1.map((p) => ({ ...p, btn: btn(p.id), expanded: o === p.id ? 'true' : 'false', ring: o === p.id ? '#222222' : '#DADAD6', toggle: () => this.toggle(p.id) })),
       bdeMissions: [
         'Communication : gestion du compte Instagram et de l\'identité visuelle du BDE.',
         'Recherche de partenaires avec le secrétaire, et rendez-vous avec eux (Red Bull, WeCheers, la Pozo).',
@@ -441,6 +623,7 @@ class Component extends DCLogic {
         { t: 'Négociation', d: 'Démarcher des partenaires et défendre le projet du BDE.' },
         { t: 'Communication', d: 'Construire une identité visuelle et animer un compte Instagram.' }
       ],
+      toolRow: ANIM_ROW(ANIM_FLAT),
       toolCats: [
         { cat: 'CONCEPTION ET SIMULATION', tools: [TOOL('Ki', 'KiCad', 'PCB et schémas électriques', 'kicad'), TOOL('QET', 'QElectroTech', 'Schémas électriques', null, 'img/logo-qelectrotech.png'), TOOL('PS', 'PSIM', 'Simulation d\'électronique de puissance', null, 'img/logo-psim.png'), TOOL('F', 'Fusion 360', 'Modélisation 3D (en apprentissage)', 'autodesk')] },
         { cat: 'PROGRAMMATION', tools: [TOOL('C++', 'C / C++', 'Programmation embarquée', 'cpp'), TOOL('ST', 'STM32CubeIDE', 'Programmation STM32', 'st'), TOOL('ST', 'STM32CubeMX', 'Configuration STM32', 'st'), TOOL('Q', 'Quartus', 'Circuits logiques et VHDL', null, 'img/logo-quartus.png')] },

@@ -10,51 +10,229 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#E9E9E6}
-a{color:#1E2023}a:hover{color:#1E2023}
-a:focus-visible{outline:2px solid #1E2023;outline-offset:3px}
+a{color:#222222}a:hover{color:#222222}
+a:focus-visible{outline:2px solid #222222;outline-offset:3px}
+
+:root{--acc:#45484D;--acc-hi:#6B6F73;--acc-soft:#FFFFFF}
+.js-rv .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js-rv .rv.in{opacity:1;transform:none}
+.lift{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(30,32,35,.10);border-color:var(--acc-hi)!important}
+.btn-acc{transition:background .2s,color .2s,border-color .2s}
+.btn-acc:hover{background:var(--acc)!important;border-color:var(--acc)!important;color:#FFFFFF!important}
+.flink{color:#3A3D42;text-decoration:none}.flink:hover{color:var(--acc)}
+@keyframes ping{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.js-rv .rv{opacity:1;transform:none;transition:none}.lift,.lift:hover{transform:none;transition:none}.ping{animation:none}}
+
+.cbtn{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 16px;box-sizing:border-box;border:1px solid #DADAD6;border-radius:14px;background:#F7F7F5;color:#222222;text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.cbtn:hover{transform:translateY(-2px);border-color:#222222;box-shadow:0 10px 24px rgba(30,32,35,.08)}
+.cbtn .arw{margin-left:auto;transition:transform .2s ease}.cbtn:hover .arw{transform:translateX(3px)}
+html[data-theme="dark"] .cbtn{background:#333333;border-color:#3A3A3A;color:#E9E9E6}
+html[data-theme="dark"] .cbtn:hover{border-color:#E9E9E6}
+html[data-theme="dark"] .cbtn.prim{background:#E9E9E6;color:#222222}
+.cbtn.prim{background:#222222;border-color:#222222;color:#F5F5F5}
+
+html,body{overscroll-behavior-x:none}
+html[data-theme="dark"]{--acc:#C9C9C5;--acc-soft:#3A3A3A;color-scheme:dark}
+html[data-theme="dark"] body{background:#222222!important}
+html[data-theme="dark"] a{color:#E9E9E6}
+html.gl-theming *{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
+html[data-theme="dark"] [style^="color: rgb(34, 34, 34)"],
+html[data-theme="dark"] [style*="; color: rgb(34, 34, 34)"]{color:#E9E9E6!important}
+html[data-theme="dark"] [style^="color: rgb(58, 61, 66)"],
+html[data-theme="dark"] [style*="; color: rgb(58, 61, 66)"]{color:#C9C9C5!important}
+html[data-theme="dark"] [style^="color: rgb(74, 77, 83)"],
+html[data-theme="dark"] [style*="; color: rgb(74, 77, 83)"]{color:#B0B0AB!important}
+html[data-theme="dark"] [style^="color: rgb(94, 97, 102)"],
+html[data-theme="dark"] [style*="; color: rgb(94, 97, 102)"]{color:#8F8F8A!important}
+html[data-theme="dark"] [style^="color: rgb(122, 125, 130)"],
+html[data-theme="dark"] [style*="; color: rgb(122, 125, 130)"]{color:#8A8A86!important}
+html[data-theme="dark"] [style*="solid rgb(218, 218, 214)"],
+html[data-theme="dark"] [style*="dashed rgb(218, 218, 214)"],
+html[data-theme="dark"] [style*="solid rgb(228, 228, 225)"],
+html[data-theme="dark"] [style*="dashed rgb(228, 228, 225)"],
+html[data-theme="dark"] [style*="solid rgb(214, 214, 210)"],
+html[data-theme="dark"] [style*="dashed rgb(214, 214, 210)"],
+html[data-theme="dark"] [style*="solid rgb(208, 208, 204)"],
+html[data-theme="dark"] [style*="dashed rgb(208, 208, 204)"],
+html[data-theme="dark"] [style*="solid rgb(207, 207, 203)"],
+html[data-theme="dark"] [style*="dashed rgb(207, 207, 203)"]{border-color:#383838!important}
+html[data-theme="dark"] [style*="solid rgb(198, 198, 194)"],
+html[data-theme="dark"] [style*="dashed rgb(198, 198, 194)"],
+html[data-theme="dark"] [style*="solid rgb(174, 174, 170)"],
+html[data-theme="dark"] [style*="dashed rgb(174, 174, 170)"],
+html[data-theme="dark"] [style*="solid rgb(74, 77, 83)"],
+html[data-theme="dark"] [style*="dashed rgb(74, 77, 83)"],
+html[data-theme="dark"] [style*="solid rgb(58, 61, 66)"],
+html[data-theme="dark"] [style*="dashed rgb(58, 61, 66)"]{border-color:#4A4A4A!important}
+html[data-theme="dark"] [style*="solid rgb(34, 34, 34)"],
+html[data-theme="dark"] [style*="dashed rgb(34, 34, 34)"]{border-color:#E9E9E6!important}
+html[data-theme="dark"] [style*="solid rgb(255, 255, 255)"],
+html[data-theme="dark"] [style*="dashed rgb(255, 255, 255)"]{border-color:#2C2C2C!important}
+html[data-theme="dark"] [style*="background: rgb(255, 255, 255)"],
+html[data-theme="dark"] [style*="background-color: rgb(255, 255, 255)"]{background-color:#2C2C2C!important;}
+html[data-theme="dark"] [style*="background: rgb(241, 241, 238)"],
+html[data-theme="dark"] [style*="background-color: rgb(241, 241, 238)"],
+html[data-theme="dark"] [style*="background: rgb(247, 247, 245)"],
+html[data-theme="dark"] [style*="background-color: rgb(247, 247, 245)"],
+html[data-theme="dark"] [style*="background: rgb(245, 245, 243)"],
+html[data-theme="dark"] [style*="background-color: rgb(245, 245, 243)"],
+html[data-theme="dark"] [style*="background: rgb(231, 231, 228)"],
+html[data-theme="dark"] [style*="background-color: rgb(231, 231, 228)"],
+html[data-theme="dark"] [style*="background: rgb(218, 218, 214)"],
+html[data-theme="dark"] [style*="background-color: rgb(218, 218, 214)"]{background-color:#333333!important;}
+html[data-theme="dark"] [style*="background: rgb(233, 233, 230)"],
+html[data-theme="dark"] [style*="background-color: rgb(233, 233, 230)"]{background-color:#222222!important;}
+html[data-theme="dark"] [style*="background: rgb(34, 34, 34)"],
+html[data-theme="dark"] [style*="background-color: rgb(34, 34, 34)"]{background-color:#E9E9E6!important;color:#222222!important}
+html[data-theme="dark"] nav [style*="background: rgb(69, 72, 77)"]{background-color:#C9C9C5!important}
+html[data-theme="dark"] [stroke="#222222"],
+html[data-theme="dark"] [stroke="#222222"]{stroke:#E9E9E6}
+html[data-theme="dark"] [fill="#222222"],
+html[data-theme="dark"] [fill="#222222"]{fill:#E9E9E6}
+html[data-theme="dark"] [fill="#E9E9E6"],
+html[data-theme="dark"] [fill="#e9e9e6"]{fill:#222222}
+html[data-theme="dark"] [stroke="#E9E9E6"],
+html[data-theme="dark"] [stroke="#e9e9e6"]{stroke:#222222}
+html[data-theme="dark"] [fill="#F7F7F5"],
+html[data-theme="dark"] [fill="#f7f7f5"]{fill:#2C2C2C}
+html[data-theme="dark"] [stroke="#DADAD6"],
+html[data-theme="dark"] [stroke="#dadad6"],
+html[data-theme="dark"] [stroke="#D0D0CC"],
+html[data-theme="dark"] [stroke="#d0d0cc"],
+html[data-theme="dark"] [stroke="#C9C9C5"],
+html[data-theme="dark"] [stroke="#c9c9c5"],
+html[data-theme="dark"] [stroke="#AEAEAA"],
+html[data-theme="dark"] [stroke="#aeaeaa"]{stroke:#444444}
+html[data-theme="dark"] [fill="#5E6166"],
+html[data-theme="dark"] [fill="#5e6166"],
+html[data-theme="dark"] [fill="#4A4D53"],
+html[data-theme="dark"] [fill="#4a4d53"]{fill:#B0B0AB}
+html[data-theme="dark"] [fill="#45484D"],
+html[data-theme="dark"] [fill="#45484d"]{fill:#C9C9C5}
+html[data-theme="dark"] [stroke="#45484D"],
+html[data-theme="dark"] [stroke="#45484d"]{stroke:#C9C9C5}
+html[data-theme="dark"] .ttile svg path{fill:#E9E9E6}
+html[data-theme="dark"] [style*="background: rgba(233, 233, 230"]{background-color:transparent!important;border-color:#4A4A4A!important}
+html[data-theme="dark"] [style*="background: var(--acc)"]{color:#222222!important}
+html[data-theme="dark"] [style*="box-shadow: rgb(255, 255, 255) 0px 0px 0px 10px"],html[data-theme="dark"] [style*="box-shadow: 0px 0px 0px 10px rgb(255, 255, 255)"]{box-shadow:0 0 0 10px #2C2C2C,0 0 0 11px #383838!important}
+
+.gl-rail-wrap{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:40}
+.gl-rail{width:64px;box-sizing:border-box;padding:10px 8px;display:flex;flex-direction:column;align-items:stretch;gap:14px;border:1px solid #DADAD6;border-radius:22px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 36px rgba(30,32,35,.08);font-family:'JetBrains Mono',monospace;overflow:hidden;transition:width .35s cubic-bezier(.4,0,.2,1),box-shadow .35s}
+.gl-rail:hover,.gl-rail:focus-within{width:196px;box-shadow:0 18px 48px rgba(30,32,35,.14)}
+.gl-logo{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 4px;text-decoration:none;color:#222222;white-space:nowrap}
+.gl-mono{flex:none;width:38px;height:38px;border-radius:12px;background:#222222;color:#F5F5F5;display:inline-flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;position:relative;overflow:hidden}
+.gl-mono::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:glShine 5s ease-in-out infinite}
+@keyframes glShine{0%,70%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.gl-items{position:relative;display:flex;flex-direction:column;gap:8px;border-top:1px solid #E4E4E1;border-bottom:1px solid #E4E4E1;padding:10px 0}
+.gl-item{position:relative;z-index:1;display:flex;align-items:center;gap:14px;min-height:46px;padding:0 13px;border-radius:14px;text-decoration:none;white-space:nowrap;font-size:13px;transition:color .25s}
+.gl-item svg{flex:none}
+.gl-lbl,.gl-txt{opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.gl-rail:hover .gl-lbl,.gl-rail:focus-within .gl-lbl,.gl-rail:hover .gl-txt,.gl-rail:focus-within .gl-txt{opacity:1;transform:none;transition-delay:.08s}
+.gl-ind{position:absolute;left:0;right:0;border-radius:14px;background:rgba(34,34,34,.04);border:1px solid #CFCFCB;box-sizing:border-box;z-index:0;pointer-events:none}
+.gl-tools{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.gl-langs{display:flex;flex-direction:column;gap:2px;padding:3px;border:1px solid #DADAD6;border-radius:999px;font-size:11px}
+.gl-langs button{flex:1;min-width:0;min-height:30px;padding:0 6px;border:0;border-radius:999px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em}
+.gl-rail:hover .gl-langs,.gl-rail:focus-within .gl-langs{flex-direction:row}
+.gl-langs button{min-height:26px}
+.gl-theme{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 11px;border:1px solid #DADAD6;border-radius:14px;background:transparent;color:#222222;cursor:pointer;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:12px}
+.gl-theme svg{flex:none}
+html[data-theme="dark"] .gl-rail{background:rgba(44,44,44,.86);border-color:#383838;box-shadow:0 12px 36px rgba(0,0,0,.35)}
+html[data-theme="dark"] .gl-logo,html[data-theme="dark"] .gl-theme{color:#E9E9E6}
+html[data-theme="dark"] .gl-mono{background:#E9E9E6;color:#222222}
+html[data-theme="dark"] .gl-ind{background:rgba(255,255,255,.05);border-color:#4A4A4A}
+html[data-theme="dark"] .gl-items{border-color:#383838}
+html[data-theme="dark"] .gl-langs,html[data-theme="dark"] .gl-theme{border-color:#383838}
+
+.gl-top-wrap{position:sticky!important;top:0!important;left:auto!important;transform:none!important;padding:12px 20px 0}
+.gl-rail.gl-top,.gl-rail.gl-top:hover,.gl-rail.gl-top:focus-within{width:auto;max-width:1180px;margin:0 auto;flex-direction:row;align-items:center;justify-content:space-between;gap:18px;padding:6px 8px 6px 10px;border-radius:12px;box-shadow:0 6px 20px rgba(30,32,35,.05)}
+.gl-top .gl-item svg{display:none}
+.gl-top .gl-ind{border-radius:9px}
+.gl-top .gl-lbl,.gl-top .gl-txt{opacity:1;transform:none}
+.gl-top .gl-items{flex:1;flex-direction:row;justify-content:space-around;border:0;padding:0;gap:8px;margin:0 32px}
+.gl-top .gl-item{min-height:38px;padding:0 18px;gap:10px;border-radius:9px}
+.gl-top .gl-item svg{width:17px;height:17px}
+.gl-top .gl-logo{min-height:40px}
+.gl-top .gl-mono{width:32px;height:32px;font-size:12px;border-radius:9px}
+.gl-top .gl-tools{flex-direction:row;align-items:center}
+.gl-top .gl-langs{flex-direction:row}
+.gl-top .gl-theme{min-height:38px;padding:0 10px}
+.gl-top .gl-theme .gl-txt{display:none}
+.gl-rail.gl-intro{width:196px}
+.gl-rail.gl-hidden{opacity:0}
+.gl-ghost{position:fixed;z-index:39;box-sizing:border-box;border:1px solid #DADAD6;background:rgba(255,255,255,.86);box-shadow:0 6px 20px rgba(30,32,35,.05);pointer-events:none}
+html[data-theme="dark"] .gl-ghost{background:rgba(44,44,44,.86);border-color:#383838}
+.gl-intro .gl-lbl,.gl-intro .gl-txt{opacity:1;transform:none}
+.gl-intro .gl-langs{flex-direction:row}
+@keyframes glArrive{from{opacity:0;transform:translate(40vw,-42vh) scale(.92)}60%{opacity:1}to{opacity:1;transform:none}}
+@media (min-width:761px) and (max-width:1380px){body:not(:has(.gl-top)){padding-left:84px}}
+@media (max-width:760px){
+.gl-top-wrap{position:fixed!important;top:auto!important;bottom:12px;left:50%!important;transform:translateX(-50%)!important;padding:0}
+.gl-rail.gl-top,.gl-rail.gl-top:hover{gap:6px;padding:6px}
+.gl-top .gl-tools{display:none}
+.gl-rail.gl-intro{width:auto;animation:none}
+.gl-rail-wrap{left:50%;top:auto;bottom:12px;transform:translateX(-50%)}
+.gl-rail,.gl-rail:hover,.gl-rail:focus-within{width:auto;flex-direction:row;align-items:center;gap:6px;padding:6px}
+.gl-logo,.gl-langs,.gl-lbl,.gl-txt{display:none}
+.gl-items{flex-direction:row;border:0;padding:0}
+.gl-item{padding:0 12px}
+.gl-theme{padding:0 12px}
+body{padding-bottom:84px}
+}
+@media (prefers-reduced-motion: reduce){.gl-rail,.gl-lbl,.gl-txt{transition:none}.gl-mono::after,.gl-rail.gl-intro{animation:none}}
 </style>
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #1E2023; background-color: #E9E9E6; min-height: 100vh; display: flex; flex-direction: column">
+<div style="font-family: Inter, system-ui, sans-serif; color: #222222; background-color: #E9E9E6; min-height: 100vh; display: flex; flex-direction: column">
 
-<div style="position: sticky; top: 0; z-index: 10; padding: 12px 20px 0">
-<dc-import name="V2-Nav" current="3" hint-size="100%,54px"></dc-import>
+<div class="gl-rail-wrap">
+<dc-import name="Anim-Nav" current="3" hint-size="64px,440px"></dc-import>
 </div>
 
 <main style="flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 96px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #5E6166">CONTACT</p>
-<h1 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(32px, 6vw, 80px); line-height: 1; letter-spacing: -0.02em; overflow-wrap: anywhere"><span style="display: block; color: #1E2023">Me</span><span style="display: block; color: #7A7D82">contacter</span></h1>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: var(--acc)">CONTACT</p>
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(32px, 6vw, 80px); line-height: 1; letter-spacing: -0.02em; overflow-wrap: anywhere"><span style="display: block; color: #222222">Me</span><span style="display: block; color: #7A7D82">contacter</span></h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4A4D53; max-width: 560px">Un stage, une alternance ou une question sur un projet ? Le plus simple : LinkedIn ou un e-mail.</p>
-
-<div style="margin-top: 36px; border: 1px solid #DADAD6; border-radius: 18px; background: #FFFFFF; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); overflow: hidden">
-<a href="https://www.linkedin.com/in/gabin-lochard" style="text-decoration: none; color: #1E2023; padding: 24px; min-height: 120px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; border-right: 1px solid #E4E4E1; border-bottom: 1px solid #E4E4E1">
-<span style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #5E6166">LINKEDIN<span aria-hidden="true" style="color: #3A3D42">↗</span></span>
-<span style="font-size: 16px; font-weight: 600">/in/gabin-lochard</span>
-</a>
-<a href="mailto:gabin.lochard@gmail.com" style="text-decoration: none; color: #1E2023; padding: 24px; min-height: 120px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; border-right: 1px solid #E4E4E1; border-bottom: 1px solid #E4E4E1">
-<span style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #5E6166">E-MAIL<span aria-hidden="true" style="color: #3A3D42">↗</span></span>
-<span style="font-size: 16px; font-weight: 600">gabin.lochard@gmail.com</span>
-</a>
-<div style="padding: 24px; min-height: 120px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; border-right: 1px solid #E4E4E1; border-bottom: 1px solid #E4E4E1">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #5E6166">TÉLÉPHONE</span>
-<span style="font-size: 16px; font-weight: 600">Sur mon CV</span>
-</div>
-<a href="cv/CV_Gabin_Lochard.pdf" target="_blank" rel="noopener" download="CV_Gabin_Lochard.pdf" style="text-decoration: none; color: #1E2023; padding: 24px; min-height: 120px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; border-bottom: 1px solid #E4E4E1">
-<span style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #5E6166">CV<span aria-hidden="true" style="color: #3A3D42">↓</span></span>
-<span style="font-size: 16px; font-weight: 600">Télécharger (PDF)</span>
-</a>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 4px 4px 0; font-size: 14px; color: #3A3D42">
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 8px; font-size: 14px; color: #3A3D42">
 <span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166; margin-right: 8px">STAGE</span>8 semaines, mai – juin 2027</span>
 <span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166; margin-right: 8px">ALTERNANCE</span>BUT3, à partir de septembre 2027</span>
 <span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166; margin-right: 8px">BASÉ À</span>Montpellier · mobile en France et à l'étranger</span>
 </div>
+</div>
+<aside class="rv" aria-label="Me contacter" style="flex: 0 1 380px; min-width: min(100%, 320px); border: 1px solid #DADAD6; border-radius: 20px; background: #FFFFFF; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #5E6166; padding: 2px 4px 6px">CONTACT DIRECT</span>
+<a class="cbtn" href="https://www.linkedin.com/in/gabin-lochard" target="_blank" rel="noopener"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #FFFFFF; border: 1px solid #E4E4E1; display: inline-flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="1" y="1" width="22" height="22" rx="4" fill="#0A66C2"></rect><rect x="5.2" y="9.4" width="3" height="9.4" fill="#FFFFFF"></rect><circle cx="6.7" cy="6.4" r="1.8" fill="#FFFFFF"></circle><path d="M10.6 9.4h2.9v1.3c.5-.9 1.6-1.6 3.1-1.6 2.8 0 3.4 1.8 3.4 4.3v5.4h-3v-4.8c0-1.2-.1-2.5-1.6-2.5s-1.8 1.1-1.8 2.4v4.9h-3z" fill="#FFFFFF"></path></svg></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 600">LinkedIn</span><span style="font-size: 12px; opacity: 0.7; overflow-wrap: anywhere">/in/gabin-lochard</span></span><span class="arw" aria-hidden="true">↗</span></a>
+<a class="cbtn" href="mailto:gabin.lochard@gmail.com"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #FFFFFF; border: 1px solid #E4E4E1; display: inline-flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"></path></svg></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 600">M'écrire</span><span style="font-size: 12px; opacity: 0.7; overflow-wrap: anywhere">gabin.lochard@gmail.com</span></span><span class="arw" aria-hidden="true">→</span></a>
+<a class="cbtn prim" href="cv/CV_Gabin_Lochard.pdf" target="_blank" rel="noopener"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #FFFFFF; border: 1px solid #E4E4E1; display: inline-flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#222222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 600">Voir mon CV</span><span style="font-size: 12px; opacity: 0.7; overflow-wrap: anywhere">PDF · téléphone indiqué dessus</span></span><span class="arw" aria-hidden="true">↗</span></a>
+</aside>
+</div>
+
+<section class="rv" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="flex: 1 1 320px; min-width: 0; border: 1px solid #DADAD6; border-radius: 18px; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 18px; justify-content: center">
+<img src="img/portrait.jpg" alt="Portrait de Gabin Lochard" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px var(--acc); display: block">
+<p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.3">Mobile en France, à l'aise pour bouger.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4A4D53">Basé à Montpellier, je cherche en priorité sur trois zones : la Côte d'Azur, Montpellier et l'Île-de-France. Je suis aussi ouvert à l'étranger pour mon stage.</p>
+</div>
+<figure style="flex: 1 1 360px; min-width: 0; margin: 0; border: 1px solid #DADAD6; border-radius: 18px; background: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--acc)">ZONES DE MOBILITÉ</span>
+<svg viewBox="-10 -10 440 440" role="img" aria-label="Carte de France : Côte d'Azur, Montpellier et Île-de-France" style="width: 100%; max-width: 440px; height: auto; align-self: center"><path d="M402.7 388.9h0 M393.8 379.9h0 M402.7 379.9h0 M393.8 371h0 M402.7 371h0 M411.6 371h0 M393.8 362h0 M402.7 362h0 M411.6 362h0 M196.9 353.1h0 M205.8 353.1h0 M214.8 353.1h0 M223.7 353.1h0 M232.7 353.1h0 M393.8 353.1h0 M402.7 353.1h0 M411.6 353.1h0 M152.1 344.1h0 M161.1 344.1h0 M187.9 344.1h0 M196.9 344.1h0 M205.8 344.1h0 M214.8 344.1h0 M223.7 344.1h0 M232.7 344.1h0 M411.6 344.1h0 M125.3 335.2h0 M134.2 335.2h0 M143.2 335.2h0 M152.1 335.2h0 M161.1 335.2h0 M170 335.2h0 M179 335.2h0 M187.9 335.2h0 M196.9 335.2h0 M205.8 335.2h0 M214.8 335.2h0 M223.7 335.2h0 M232.7 335.2h0 M411.6 335.2h0 M116.3 326.2h0 M125.3 326.2h0 M134.2 326.2h0 M143.2 326.2h0 M152.1 326.2h0 M161.1 326.2h0 M170 326.2h0 M179 326.2h0 M187.9 326.2h0 M196.9 326.2h0 M205.8 326.2h0 M214.8 326.2h0 M223.7 326.2h0 M232.7 326.2h0 M313.2 326.2h0 M322.2 326.2h0 M98.4 317.3h0 M107.4 317.3h0 M116.3 317.3h0 M125.3 317.3h0 M134.2 317.3h0 M143.2 317.3h0 M152.1 317.3h0 M161.1 317.3h0 M170 317.3h0 M179 317.3h0 M187.9 317.3h0 M196.9 317.3h0 M205.8 317.3h0 M214.8 317.3h0 M223.7 317.3h0 M232.7 317.3h0 M241.6 317.3h0 M250.6 317.3h0 M277.4 317.3h0 M295.3 317.3h0 M304.3 317.3h0 M313.2 317.3h0 M322.2 317.3h0 M331.1 317.3h0 M107.4 308.3h0 M116.3 308.3h0 M125.3 308.3h0 M134.2 308.3h0 M143.2 308.3h0 M152.1 308.3h0 M161.1 308.3h0 M170 308.3h0 M179 308.3h0 M187.9 308.3h0 M196.9 308.3h0 M205.8 308.3h0 M214.8 308.3h0 M223.7 308.3h0 M232.7 308.3h0 M241.6 308.3h0 M250.6 308.3h0 M259.5 308.3h0 M268.5 308.3h0 M277.4 308.3h0 M286.4 308.3h0 M295.3 308.3h0 M304.3 308.3h0 M313.2 308.3h0 M322.2 308.3h0 M331.1 308.3h0 M340.1 308.3h0 M116.3 299.4h0 M125.3 299.4h0 M134.2 299.4h0 M143.2 299.4h0 M152.1 299.4h0 M161.1 299.4h0 M170 299.4h0 M179 299.4h0 M187.9 299.4h0 M196.9 299.4h0 M205.8 299.4h0 M214.8 299.4h0 M223.7 299.4h0 M232.7 299.4h0 M241.6 299.4h0 M250.6 299.4h0 M259.5 299.4h0 M268.5 299.4h0 M277.4 299.4h0 M286.4 299.4h0 M295.3 299.4h0 M304.3 299.4h0 M313.2 299.4h0 M322.2 299.4h0 M331.1 299.4h0 M340.1 299.4h0 M349 299.4h0 M358 299.4h0 M116.3 290.4h0 M125.3 290.4h0 M134.2 290.4h0 M143.2 290.4h0 M152.1 290.4h0 M161.1 290.4h0 M170 290.4h0 M179 290.4h0 M187.9 290.4h0 M196.9 290.4h0 M205.8 290.4h0 M214.8 290.4h0 M223.7 290.4h0 M232.7 290.4h0 M241.6 290.4h0 M250.6 290.4h0 M259.5 290.4h0 M268.5 290.4h0 M277.4 290.4h0 M286.4 290.4h0 M295.3 290.4h0 M304.3 290.4h0 M313.2 290.4h0 M322.2 290.4h0 M331.1 290.4h0 M340.1 290.4h0 M349 290.4h0 M358 290.4h0 M116.3 281.5h0 M125.3 281.5h0 M134.2 281.5h0 M143.2 281.5h0 M152.1 281.5h0 M161.1 281.5h0 M170 281.5h0 M179 281.5h0 M187.9 281.5h0 M196.9 281.5h0 M205.8 281.5h0 M214.8 281.5h0 M223.7 281.5h0 M232.7 281.5h0 M241.6 281.5h0 M250.6 281.5h0 M259.5 281.5h0 M268.5 281.5h0 M277.4 281.5h0 M286.4 281.5h0 M295.3 281.5h0 M304.3 281.5h0 M313.2 281.5h0 M322.2 281.5h0 M331.1 281.5h0 M340.1 281.5h0 M116.3 272.5h0 M125.3 272.5h0 M134.2 272.5h0 M143.2 272.5h0 M152.1 272.5h0 M161.1 272.5h0 M170 272.5h0 M179 272.5h0 M187.9 272.5h0 M196.9 272.5h0 M205.8 272.5h0 M214.8 272.5h0 M223.7 272.5h0 M232.7 272.5h0 M241.6 272.5h0 M250.6 272.5h0 M259.5 272.5h0 M268.5 272.5h0 M277.4 272.5h0 M286.4 272.5h0 M295.3 272.5h0 M304.3 272.5h0 M313.2 272.5h0 M322.2 272.5h0 M331.1 272.5h0 M340.1 272.5h0 M125.3 263.6h0 M134.2 263.6h0 M143.2 263.6h0 M152.1 263.6h0 M161.1 263.6h0 M170 263.6h0 M179 263.6h0 M187.9 263.6h0 M196.9 263.6h0 M205.8 263.6h0 M214.8 263.6h0 M223.7 263.6h0 M232.7 263.6h0 M241.6 263.6h0 M250.6 263.6h0 M259.5 263.6h0 M268.5 263.6h0 M277.4 263.6h0 M286.4 263.6h0 M295.3 263.6h0 M304.3 263.6h0 M313.2 263.6h0 M322.2 263.6h0 M331.1 263.6h0 M340.1 263.6h0 M116.3 254.6h0 M125.3 254.6h0 M134.2 254.6h0 M143.2 254.6h0 M152.1 254.6h0 M161.1 254.6h0 M170 254.6h0 M179 254.6h0 M187.9 254.6h0 M196.9 254.6h0 M205.8 254.6h0 M214.8 254.6h0 M223.7 254.6h0 M232.7 254.6h0 M241.6 254.6h0 M250.6 254.6h0 M259.5 254.6h0 M268.5 254.6h0 M277.4 254.6h0 M286.4 254.6h0 M295.3 254.6h0 M304.3 254.6h0 M313.2 254.6h0 M322.2 254.6h0 M331.1 254.6h0 M116.3 245.7h0 M125.3 245.7h0 M134.2 245.7h0 M143.2 245.7h0 M152.1 245.7h0 M161.1 245.7h0 M170 245.7h0 M179 245.7h0 M187.9 245.7h0 M196.9 245.7h0 M205.8 245.7h0 M214.8 245.7h0 M223.7 245.7h0 M232.7 245.7h0 M241.6 245.7h0 M250.6 245.7h0 M259.5 245.7h0 M268.5 245.7h0 M277.4 245.7h0 M286.4 245.7h0 M295.3 245.7h0 M304.3 245.7h0 M313.2 245.7h0 M322.2 245.7h0 M331.1 245.7h0 M340.1 245.7h0 M125.3 236.7h0 M134.2 236.7h0 M143.2 236.7h0 M152.1 236.7h0 M161.1 236.7h0 M170 236.7h0 M179 236.7h0 M187.9 236.7h0 M196.9 236.7h0 M205.8 236.7h0 M214.8 236.7h0 M223.7 236.7h0 M232.7 236.7h0 M241.6 236.7h0 M250.6 236.7h0 M259.5 236.7h0 M268.5 236.7h0 M277.4 236.7h0 M286.4 236.7h0 M295.3 236.7h0 M304.3 236.7h0 M313.2 236.7h0 M322.2 236.7h0 M331.1 236.7h0 M340.1 236.7h0 M125.3 227.8h0 M134.2 227.8h0 M143.2 227.8h0 M152.1 227.8h0 M161.1 227.8h0 M170 227.8h0 M179 227.8h0 M187.9 227.8h0 M196.9 227.8h0 M205.8 227.8h0 M214.8 227.8h0 M223.7 227.8h0 M232.7 227.8h0 M241.6 227.8h0 M250.6 227.8h0 M259.5 227.8h0 M268.5 227.8h0 M277.4 227.8h0 M286.4 227.8h0 M295.3 227.8h0 M304.3 227.8h0 M313.2 227.8h0 M322.2 227.8h0 M331.1 227.8h0 M340.1 227.8h0 M125.3 218.8h0 M134.2 218.8h0 M143.2 218.8h0 M152.1 218.8h0 M161.1 218.8h0 M170 218.8h0 M179 218.8h0 M187.9 218.8h0 M196.9 218.8h0 M205.8 218.8h0 M214.8 218.8h0 M223.7 218.8h0 M232.7 218.8h0 M241.6 218.8h0 M250.6 218.8h0 M259.5 218.8h0 M268.5 218.8h0 M277.4 218.8h0 M286.4 218.8h0 M295.3 218.8h0 M304.3 218.8h0 M313.2 218.8h0 M322.2 218.8h0 M331.1 218.8h0 M125.3 209.9h0 M134.2 209.9h0 M143.2 209.9h0 M152.1 209.9h0 M161.1 209.9h0 M170 209.9h0 M179 209.9h0 M187.9 209.9h0 M196.9 209.9h0 M205.8 209.9h0 M214.8 209.9h0 M223.7 209.9h0 M232.7 209.9h0 M241.6 209.9h0 M250.6 209.9h0 M259.5 209.9h0 M268.5 209.9h0 M277.4 209.9h0 M286.4 209.9h0 M295.3 209.9h0 M304.3 209.9h0 M313.2 209.9h0 M322.2 209.9h0 M331.1 209.9h0 M340.1 209.9h0 M125.3 200.9h0 M134.2 200.9h0 M143.2 200.9h0 M152.1 200.9h0 M161.1 200.9h0 M170 200.9h0 M179 200.9h0 M187.9 200.9h0 M196.9 200.9h0 M205.8 200.9h0 M214.8 200.9h0 M223.7 200.9h0 M232.7 200.9h0 M241.6 200.9h0 M250.6 200.9h0 M259.5 200.9h0 M268.5 200.9h0 M277.4 200.9h0 M286.4 200.9h0 M295.3 200.9h0 M304.3 200.9h0 M313.2 200.9h0 M331.1 200.9h0 M107.4 192h0 M116.3 192h0 M125.3 192h0 M134.2 192h0 M143.2 192h0 M152.1 192h0 M161.1 192h0 M170 192h0 M179 192h0 M187.9 192h0 M196.9 192h0 M205.8 192h0 M214.8 192h0 M223.7 192h0 M232.7 192h0 M241.6 192h0 M250.6 192h0 M259.5 192h0 M268.5 192h0 M277.4 192h0 M286.4 192h0 M295.3 192h0 M304.3 192h0 M313.2 192h0 M98.4 183h0 M107.4 183h0 M116.3 183h0 M125.3 183h0 M134.2 183h0 M143.2 183h0 M152.1 183h0 M161.1 183h0 M170 183h0 M179 183h0 M187.9 183h0 M196.9 183h0 M205.8 183h0 M214.8 183h0 M223.7 183h0 M232.7 183h0 M241.6 183h0 M250.6 183h0 M259.5 183h0 M268.5 183h0 M277.4 183h0 M286.4 183h0 M295.3 183h0 M304.3 183h0 M313.2 183h0 M322.2 183h0 M98.4 174.1h0 M107.4 174.1h0 M116.3 174.1h0 M125.3 174.1h0 M134.2 174.1h0 M143.2 174.1h0 M152.1 174.1h0 M161.1 174.1h0 M170 174.1h0 M179 174.1h0 M187.9 174.1h0 M196.9 174.1h0 M205.8 174.1h0 M214.8 174.1h0 M223.7 174.1h0 M232.7 174.1h0 M241.6 174.1h0 M250.6 174.1h0 M259.5 174.1h0 M268.5 174.1h0 M277.4 174.1h0 M286.4 174.1h0 M295.3 174.1h0 M304.3 174.1h0 M313.2 174.1h0 M322.2 174.1h0 M89.5 165.1h0 M98.4 165.1h0 M107.4 165.1h0 M116.3 165.1h0 M125.3 165.1h0 M134.2 165.1h0 M143.2 165.1h0 M152.1 165.1h0 M161.1 165.1h0 M170 165.1h0 M179 165.1h0 M187.9 165.1h0 M196.9 165.1h0 M205.8 165.1h0 M214.8 165.1h0 M223.7 165.1h0 M232.7 165.1h0 M241.6 165.1h0 M250.6 165.1h0 M259.5 165.1h0 M268.5 165.1h0 M277.4 165.1h0 M286.4 165.1h0 M295.3 165.1h0 M304.3 165.1h0 M313.2 165.1h0 M322.2 165.1h0 M331.1 165.1h0 M80.5 156.2h0 M89.5 156.2h0 M98.4 156.2h0 M107.4 156.2h0 M116.3 156.2h0 M125.3 156.2h0 M134.2 156.2h0 M143.2 156.2h0 M152.1 156.2h0 M161.1 156.2h0 M170 156.2h0 M179 156.2h0 M187.9 156.2h0 M196.9 156.2h0 M205.8 156.2h0 M214.8 156.2h0 M223.7 156.2h0 M232.7 156.2h0 M241.6 156.2h0 M250.6 156.2h0 M259.5 156.2h0 M268.5 156.2h0 M277.4 156.2h0 M286.4 156.2h0 M295.3 156.2h0 M304.3 156.2h0 M313.2 156.2h0 M322.2 156.2h0 M331.1 156.2h0 M340.1 156.2h0 M71.6 147.2h0 M80.5 147.2h0 M89.5 147.2h0 M98.4 147.2h0 M107.4 147.2h0 M116.3 147.2h0 M125.3 147.2h0 M134.2 147.2h0 M143.2 147.2h0 M152.1 147.2h0 M161.1 147.2h0 M170 147.2h0 M179 147.2h0 M187.9 147.2h0 M196.9 147.2h0 M205.8 147.2h0 M214.8 147.2h0 M223.7 147.2h0 M232.7 147.2h0 M241.6 147.2h0 M250.6 147.2h0 M259.5 147.2h0 M268.5 147.2h0 M277.4 147.2h0 M286.4 147.2h0 M295.3 147.2h0 M304.3 147.2h0 M313.2 147.2h0 M322.2 147.2h0 M331.1 147.2h0 M340.1 147.2h0 M349 147.2h0 M358 147.2h0 M44.7 138.3h0 M53.7 138.3h0 M62.6 138.3h0 M71.6 138.3h0 M80.5 138.3h0 M89.5 138.3h0 M98.4 138.3h0 M107.4 138.3h0 M116.3 138.3h0 M125.3 138.3h0 M134.2 138.3h0 M143.2 138.3h0 M152.1 138.3h0 M161.1 138.3h0 M170 138.3h0 M179 138.3h0 M187.9 138.3h0 M196.9 138.3h0 M205.8 138.3h0 M214.8 138.3h0 M223.7 138.3h0 M232.7 138.3h0 M241.6 138.3h0 M250.6 138.3h0 M259.5 138.3h0 M268.5 138.3h0 M277.4 138.3h0 M286.4 138.3h0 M295.3 138.3h0 M304.3 138.3h0 M313.2 138.3h0 M322.2 138.3h0 M331.1 138.3h0 M340.1 138.3h0 M349 138.3h0 M358 138.3h0 M26.8 129.4h0 M35.8 129.4h0 M44.7 129.4h0 M53.7 129.4h0 M62.6 129.4h0 M71.6 129.4h0 M80.5 129.4h0 M89.5 129.4h0 M98.4 129.4h0 M107.4 129.4h0 M116.3 129.4h0 M125.3 129.4h0 M134.2 129.4h0 M143.2 129.4h0 M152.1 129.4h0 M161.1 129.4h0 M170 129.4h0 M179 129.4h0 M187.9 129.4h0 M196.9 129.4h0 M205.8 129.4h0 M214.8 129.4h0 M223.7 129.4h0 M232.7 129.4h0 M241.6 129.4h0 M250.6 129.4h0 M259.5 129.4h0 M268.5 129.4h0 M277.4 129.4h0 M286.4 129.4h0 M295.3 129.4h0 M304.3 129.4h0 M313.2 129.4h0 M322.2 129.4h0 M331.1 129.4h0 M340.1 129.4h0 M349 129.4h0 M358 129.4h0 M26.8 120.4h0 M35.8 120.4h0 M44.7 120.4h0 M53.7 120.4h0 M62.6 120.4h0 M71.6 120.4h0 M80.5 120.4h0 M89.5 120.4h0 M98.4 120.4h0 M107.4 120.4h0 M116.3 120.4h0 M125.3 120.4h0 M134.2 120.4h0 M143.2 120.4h0 M152.1 120.4h0 M161.1 120.4h0 M170 120.4h0 M179 120.4h0 M187.9 120.4h0 M196.9 120.4h0 M205.8 120.4h0 M214.8 120.4h0 M223.7 120.4h0 M232.7 120.4h0 M241.6 120.4h0 M250.6 120.4h0 M259.5 120.4h0 M268.5 120.4h0 M277.4 120.4h0 M286.4 120.4h0 M295.3 120.4h0 M304.3 120.4h0 M313.2 120.4h0 M322.2 120.4h0 M331.1 120.4h0 M340.1 120.4h0 M349 120.4h0 M358 120.4h0 M17.9 111.5h0 M26.8 111.5h0 M35.8 111.5h0 M44.7 111.5h0 M53.7 111.5h0 M62.6 111.5h0 M71.6 111.5h0 M80.5 111.5h0 M89.5 111.5h0 M98.4 111.5h0 M107.4 111.5h0 M116.3 111.5h0 M125.3 111.5h0 M134.2 111.5h0 M143.2 111.5h0 M152.1 111.5h0 M161.1 111.5h0 M170 111.5h0 M179 111.5h0 M187.9 111.5h0 M196.9 111.5h0 M205.8 111.5h0 M214.8 111.5h0 M223.7 111.5h0 M232.7 111.5h0 M241.6 111.5h0 M250.6 111.5h0 M259.5 111.5h0 M268.5 111.5h0 M277.4 111.5h0 M286.4 111.5h0 M295.3 111.5h0 M304.3 111.5h0 M313.2 111.5h0 M322.2 111.5h0 M331.1 111.5h0 M340.1 111.5h0 M349 111.5h0 M358 111.5h0 M35.8 102.5h0 M44.7 102.5h0 M53.7 102.5h0 M62.6 102.5h0 M116.3 102.5h0 M125.3 102.5h0 M134.2 102.5h0 M143.2 102.5h0 M152.1 102.5h0 M161.1 102.5h0 M170 102.5h0 M179 102.5h0 M187.9 102.5h0 M196.9 102.5h0 M205.8 102.5h0 M214.8 102.5h0 M223.7 102.5h0 M232.7 102.5h0 M241.6 102.5h0 M250.6 102.5h0 M259.5 102.5h0 M268.5 102.5h0 M277.4 102.5h0 M286.4 102.5h0 M295.3 102.5h0 M304.3 102.5h0 M313.2 102.5h0 M322.2 102.5h0 M331.1 102.5h0 M340.1 102.5h0 M349 102.5h0 M358 102.5h0 M366.9 102.5h0 M107.4 93.6h0 M116.3 93.6h0 M125.3 93.6h0 M134.2 93.6h0 M143.2 93.6h0 M152.1 93.6h0 M161.1 93.6h0 M170 93.6h0 M179 93.6h0 M187.9 93.6h0 M196.9 93.6h0 M205.8 93.6h0 M214.8 93.6h0 M223.7 93.6h0 M232.7 93.6h0 M241.6 93.6h0 M250.6 93.6h0 M259.5 93.6h0 M268.5 93.6h0 M277.4 93.6h0 M286.4 93.6h0 M295.3 93.6h0 M304.3 93.6h0 M313.2 93.6h0 M322.2 93.6h0 M331.1 93.6h0 M340.1 93.6h0 M349 93.6h0 M358 93.6h0 M366.9 93.6h0 M375.9 93.6h0 M107.4 84.6h0 M116.3 84.6h0 M125.3 84.6h0 M134.2 84.6h0 M143.2 84.6h0 M152.1 84.6h0 M161.1 84.6h0 M170 84.6h0 M179 84.6h0 M187.9 84.6h0 M196.9 84.6h0 M205.8 84.6h0 M214.8 84.6h0 M223.7 84.6h0 M232.7 84.6h0 M241.6 84.6h0 M250.6 84.6h0 M259.5 84.6h0 M268.5 84.6h0 M277.4 84.6h0 M286.4 84.6h0 M295.3 84.6h0 M304.3 84.6h0 M313.2 84.6h0 M322.2 84.6h0 M331.1 84.6h0 M340.1 84.6h0 M358 84.6h0 M107.4 75.7h0 M116.3 75.7h0 M125.3 75.7h0 M134.2 75.7h0 M152.1 75.7h0 M161.1 75.7h0 M170 75.7h0 M179 75.7h0 M187.9 75.7h0 M196.9 75.7h0 M205.8 75.7h0 M214.8 75.7h0 M223.7 75.7h0 M232.7 75.7h0 M241.6 75.7h0 M250.6 75.7h0 M259.5 75.7h0 M268.5 75.7h0 M277.4 75.7h0 M286.4 75.7h0 M295.3 75.7h0 M304.3 75.7h0 M313.2 75.7h0 M322.2 75.7h0 M331.1 75.7h0 M98.4 66.7h0 M107.4 66.7h0 M152.1 66.7h0 M161.1 66.7h0 M170 66.7h0 M179 66.7h0 M187.9 66.7h0 M196.9 66.7h0 M205.8 66.7h0 M214.8 66.7h0 M223.7 66.7h0 M232.7 66.7h0 M241.6 66.7h0 M250.6 66.7h0 M259.5 66.7h0 M268.5 66.7h0 M277.4 66.7h0 M286.4 66.7h0 M295.3 66.7h0 M161.1 57.8h0 M170 57.8h0 M179 57.8h0 M187.9 57.8h0 M196.9 57.8h0 M205.8 57.8h0 M214.8 57.8h0 M223.7 57.8h0 M232.7 57.8h0 M241.6 57.8h0 M250.6 57.8h0 M259.5 57.8h0 M268.5 57.8h0 M277.4 57.8h0 M286.4 57.8h0 M187.9 48.8h0 M196.9 48.8h0 M205.8 48.8h0 M214.8 48.8h0 M223.7 48.8h0 M232.7 48.8h0 M241.6 48.8h0 M250.6 48.8h0 M259.5 48.8h0 M196.9 39.9h0 M205.8 39.9h0 M214.8 39.9h0 M223.7 39.9h0 M232.7 39.9h0 M241.6 39.9h0 M250.6 39.9h0 M259.5 39.9h0 M196.9 30.9h0 M205.8 30.9h0 M214.8 30.9h0 M223.7 30.9h0 M232.7 30.9h0 M241.6 30.9h0 M196.9 22h0 M205.8 22h0 M214.8 22h0 M223.7 22h0 M232.7 22h0 M196.9 13h0 M205.8 13h0 M214.8 13h0" stroke="#C9C9C5" stroke-width="3.4" stroke-linecap="round"></path><circle class="ping" cx="214.2" cy="95.2" r="7" fill="#45484D" opacity="0.5"></circle><circle cx="214.2" cy="95.2" r="6" fill="#45484D" stroke="#FFFFFF" stroke-width="2"></circle><text x="226.2" y="99.2" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="13" fill="#222222">Île-de-France</text><circle class="ping" cx="257.0" cy="308.7" r="7" fill="#45484D" opacity="0.5"></circle><circle cx="257.0" cy="308.7" r="6" fill="#45484D" stroke="#FFFFFF" stroke-width="2"></circle><text x="245.0" y="312.7" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#222222">Montpellier</text><circle class="ping" cx="345.0" cy="311.2" r="7" fill="#45484D" opacity="0.5"></circle><circle cx="345.0" cy="311.2" r="6" fill="#45484D" stroke="#FFFFFF" stroke-width="2"></circle><text x="341.0" y="337.2" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#222222">Côte d'Azur</text></svg>
+</figure>
+</section>
 </main>
 
-<p style="margin: 0; padding: 96px 32px 40px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E6166">© 2026 Gabin Lochard</p>
+<footer class="rv" style="width: 100%; max-width: 1180px; margin: 0 auto; padding: 56px 32px 40px; box-sizing: border-box">
+<div style="border-top: 1px solid #D6D6D2; padding-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #222222">gabin<span style="color: var(--acc)">.</span>lochard</span><span style="font-size: 13px; line-height: 1.6; color: #4A4D53">Étudiant en BUT GEII · Électronique et Systèmes Embarqués</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--acc)">PAGES</span><a class="flink" href="index.html">Accueil</a><a class="flink" href="profil.html">Profil</a><a class="flink" href="projets.html">Projets</a><a class="flink" href="contact.html">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--acc)">CONTACT</span><a class="flink" href="mailto:gabin.lochard@gmail.com">gabin.lochard@gmail.com</a><a class="flink" href="https://www.linkedin.com/in/gabin-lochard">LinkedIn ↗</a><a class="flink" href="cv/CV_Gabin_Lochard.pdf" target="_blank" rel="noopener" download="CV_Gabin_Lochard.pdf">CV (PDF) ↓</a></div>
+</div>
+<p style="margin: 32px 0 0; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E6166">© 2026 Gabin Lochard · Mis à jour en décembre 2026</p>
+</footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
