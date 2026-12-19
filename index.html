@@ -264,7 +264,7 @@ body{padding-bottom:84px}
 <footer class="rv" style="width: 100%; max-width: 1180px; margin: 0 auto; padding: 56px 32px 40px; box-sizing: border-box">
 <div style="border-top: 1px solid #D6D6D2; padding-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #222222">gabin<span style="color: var(--acc)">.</span>lochard</span><span style="font-size: 13px; line-height: 1.6; color: #4A4D53">Étudiant en BUT GEII · Électronique et Systèmes Embarqués</span></div>
-<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--acc)">PAGES</span><a class="flink" href="index.html">Accueil</a><a class="flink" href="profil.html">Profil</a><a class="flink" href="projets.html">Projets</a><a class="flink" href="contact.html">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--acc)">PAGES</span><a class="flink" href="index.html">Accueil</a><a class="flink" href="projets.html">Projets</a><a class="flink" href="profil.html">Profil</a><a class="flink" href="contact.html">Contact</a></div>
 <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--acc)">CONTACT</span><a class="flink" href="mailto:gabin.lochard@gmail.com">gabin.lochard@gmail.com</a><a class="flink" href="https://www.linkedin.com/in/gabin-lochard">LinkedIn ↗</a><a class="flink" href="cv/CV_Gabin_Lochard.pdf" target="_blank" rel="noopener" download="CV_Gabin_Lochard.pdf">CV (PDF) ↓</a></div>
 </div>
 <p style="margin: 32px 0 0; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E6166">© 2026 Gabin Lochard · Mis à jour en décembre 2026</p>
@@ -317,8 +317,8 @@ class Component extends DCLogic {
       typed: word.slice(0, Math.min(this.state.c, word.length)),
       traces: PCB.traces, vias: PCB.vias,
       pages: [
-        { num: '01', title: 'Profil', desc: 'Mon parcours, mes expériences, la montagne et les voyages.', href: 'profil.html' },
-        { num: '02', title: 'Projets', desc: 'Projets de BUT1 et BUT2, engagement au BDE, logiciels.', href: 'projets.html' },
+        { num: '01', title: 'Projets', desc: 'Projets de BUT1 et BUT2, engagement au BDE, logiciels.', href: 'projets.html' },
+        { num: '02', title: 'Profil', desc: 'Mon parcours, mes expériences, la montagne et les voyages.', href: 'profil.html' },
         { num: '03', title: 'Contact', desc: 'LinkedIn, e-mail, CV et disponibilités.', href: 'contact.html' }
       ]
     };

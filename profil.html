@@ -186,7 +186,7 @@ body{padding-bottom:84px}
 <div style="font-family: Inter, system-ui, sans-serif; color: #222222; background-color: #E9E9E6; min-height: 100vh">
 
 <div class="gl-rail-wrap">
-<dc-import name="Anim-Nav" current="1" hint-size="64px,440px"></dc-import>
+<dc-import name="Anim-Nav" current="2" hint-size="64px,440px"></dc-import>
 </div>
 
 <header class="rv" style="max-width: 1180px; margin: 0 auto; padding: 72px 32px 40px; box-sizing: border-box">
@@ -296,8 +296,8 @@ body{padding-bottom:84px}
 <aside aria-live="polite" style="flex: 1 1 300px; min-width: 0; border: 1px solid #DADAD6; border-radius: 18px; background: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 14px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #5E6166">{{trek.step}}</span>
 <h4 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px">{{trek.name}}</h4>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: auto">
-<sc-for list="{{trek.photos}}" as="ph" hint-placeholder-count="3"><sc-if value="{{ph.has}}" hint-placeholder-val="{{ true }}"><img src="{{ph.src}}" alt="{{ph.alt}}" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; border: 1px solid #E4E4E1; display: block"></sc-if><sc-if value="{{ph.none}}" hint-placeholder-val="{{ false }}"><div style="aspect-ratio: 3 / 4; border-radius: 10px; background: #E7E7E4; border: 1px solid #E4E4E1; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5E6166">[PHOTO]</div></sc-if></sc-for>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px">
+<sc-for list="{{trek.photos}}" as="ph" hint-placeholder-count="3"><sc-if value="{{ph.has}}" hint-placeholder-val="{{ true }}"><img src="{{ph.src}}" alt="{{ph.alt}}" style="width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; border: 1px solid #E4E4E1; display: block"></sc-if><sc-if value="{{ph.none}}" hint-placeholder-val="{{ false }}"><div style="aspect-ratio: 9 / 16; border-radius: 10px; background: #E7E7E4; border: 1px solid #E4E4E1; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5E6166">[PHOTO]</div></sc-if></sc-for>
 </div>
 </aside>
 </div>
@@ -339,7 +339,7 @@ body{padding-bottom:84px}
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline"><h4 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px">{{dest.name}}</h4><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3A3D42">{{dest.year}}</span></div>
 <p style="margin: 0; font-size: 13px; color: #4A4D53">{{dest.note}}</p>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-<sc-for list="{{dest.photos}}" as="ph" hint-placeholder-count="3"><sc-if value="{{ph.has}}" hint-placeholder-val="{{ true }}"><img src="{{ph.src}}" alt="{{ph.alt}}" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid #E4E4E1; display: block"></sc-if><sc-if value="{{ph.none}}" hint-placeholder-val="{{ false }}"><div style="aspect-ratio: 1; border-radius: 10px; background: #E7E7E4; border: 1px solid #E4E4E1; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5E6166">[PHOTO]</div></sc-if></sc-for>
+<sc-for list="{{dest.photos}}" as="ph" hint-placeholder-count="3"><sc-if value="{{ph.has}}" hint-placeholder-val="{{ true }}"><img src="{{ph.src}}" alt="{{ph.alt}}" style="width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; border: 1px solid #E4E4E1; display: block"></sc-if><sc-if value="{{ph.none}}" hint-placeholder-val="{{ false }}"><div style="aspect-ratio: 1; border-radius: 10px; background: #E7E7E4; border: 1px solid #E4E4E1; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5E6166">[PHOTO]</div></sc-if></sc-for>
 </div>
 </div>
 </sc-if>
@@ -351,7 +351,7 @@ body{padding-bottom:84px}
 <footer class="rv" style="width: 100%; max-width: 1180px; margin: 0 auto; padding: 56px 32px 40px; box-sizing: border-box">
 <div style="border-top: 1px solid #D6D6D2; padding-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #222222">gabin<span style="color: var(--acc)">.</span>lochard</span><span style="font-size: 13px; line-height: 1.6; color: #4A4D53">Étudiant en BUT GEII · Électronique et Systèmes Embarqués</span></div>
-<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--acc)">PAGES</span><a class="flink" href="index.html">Accueil</a><a class="flink" href="profil.html">Profil</a><a class="flink" href="projets.html">Projets</a><a class="flink" href="contact.html">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--acc)">PAGES</span><a class="flink" href="index.html">Accueil</a><a class="flink" href="projets.html">Projets</a><a class="flink" href="profil.html">Profil</a><a class="flink" href="contact.html">Contact</a></div>
 <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--acc)">CONTACT</span><a class="flink" href="mailto:gabin.lochard@gmail.com">gabin.lochard@gmail.com</a><a class="flink" href="https://www.linkedin.com/in/gabin-lochard">LinkedIn ↗</a><a class="flink" href="cv/CV_Gabin_Lochard.pdf" target="_blank" rel="noopener" download="CV_Gabin_Lochard.pdf">CV (PDF) ↓</a></div>
 </div>
 <p style="margin: 32px 0 0; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E6166">© 2026 Gabin Lochard · Mis à jour en décembre 2026</p>
@@ -552,13 +552,13 @@ const TREKS = [
 ];
 
 const DESTS = [
-  { id: 'ldn', name: 'Londres', hint: 'ROYAUME-UNI', lon: -0.13, lat: 51.5, flon: 1.1, flat: 50.2, z: 3.6, year: '[ANNÉE]', note: '[TON SOUVENIR EN UNE PHRASE]' },
-  { id: 'irl', name: 'Interrail', hint: 'SLOVÉNIE · AUTRICHE · ALLEMAGNE', lon: 13, lat: 48.2, flon: 9, flat: 48.6, z: 3, year: '[ANNÉE]', note: '[TON SOUVENIR EN UNE PHRASE]',
+  { id: 'ldn', name: 'Londres', hint: 'ROYAUME-UNI', lon: -0.13, lat: 51.5, flon: 1.1, flat: 50.2, z: 3.6, year: '', note: '' },
+  { id: 'irl', name: 'Interrail', hint: 'SLOVÉNIE · AUTRICHE · ALLEMAGNE', lon: 13, lat: 48.2, flon: 9, flat: 48.6, z: 3, year: '', note: '',
     stops: [{ n: 'SLOVÉNIE', lon: 14.8, lat: 46.1 }, { n: 'AUTRICHE', lon: 14.5, lat: 47.6 }, { n: 'ALLEMAGNE', lon: 10.4, lat: 51.2 }],
     photos: [{ src: 'img/irl1.jpg', alt: 'Dôme d\'un musée à Vienne', has: true }, { src: 'img/irl2.jpg', alt: 'Voitures anciennes devant la Hofburg, Vienne', has: true }, { src: 'img/irl3.jpg', alt: 'Grande roue illuminée à Munich', has: true }] },
-  { id: 'ma', name: 'Maroc', hint: 'AFRIQUE DU NORD', lon: -8, lat: 31.6, flon: -3, flat: 40, z: 2.1, year: '[ANNÉE]', note: '[TON SOUVENIR EN UNE PHRASE]',
+  { id: 'ma', name: 'Maroc', hint: 'AFRIQUE DU NORD', lon: -8, lat: 31.6, flon: -3, flat: 40, z: 2.1, year: '', note: '',
     photos: [{ src: 'img/maroc1.jpg', alt: 'Village en pisé au pied des montagnes', has: true }, { src: 'img/maroc2.jpg', alt: 'Ksar en terre sous un ciel bleu', has: true }, { src: 'img/maroc3.jpg', alt: 'Dunes au coucher du soleil', has: true }] },
-  { id: 'bali', name: 'Bali', hint: 'INDONÉSIE', lon: 115.2, lat: -8.4, flon: 70, flat: 22, z: 1, year: '[ANNÉE]', note: '[TON SOUVENIR EN UNE PHRASE]' }
+  { id: 'bali', name: 'Bali', hint: 'INDONÉSIE', lon: 115.2, lat: -8.4, flon: 70, flat: 22, z: 1, year: '', note: '' }
 ];
 const pointsOf = (d) => d.stops ? d.stops.map((x) => ({ n: x.n, lon: x.lon, lat: x.lat })) : [{ n: d.name.toUpperCase(), lon: d.lon, lat: d.lat }];
 
