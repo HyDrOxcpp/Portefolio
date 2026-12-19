@@ -71,6 +71,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #1E2023;outline-offset:3p
 <p style="margin: 0; font-size: 14px; color: #3A3D42">{{e.where}}</p>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #5E6166">{{e.meta}}</span>
 <sc-if value="{{e.hasSummary}}" hint-placeholder-val="{{ true }}"><p style="margin: 4px 0 0; padding-top: 12px; border-top: 1px solid #DADAD6; font-size: 13px; line-height: 1.6; color: #4A4D53">{{e.summary}}</p></sc-if>
+<sc-if value="{{e.hasLetter}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 5px 10px; border-radius: 999px; background: #1E2023; color: #FFFFFF"><span aria-hidden="true">✉</span><span>Lettre de recommandation</span></span></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{e.figures}}" as="f" hint-placeholder-count="2"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 4px 8px; border-radius: 999px; background: #F1F1EE; color: #3A3D42">{{f}}</span></sc-for></div>
 <sc-if value="{{e.hasDetail}}" hint-placeholder-val="{{ true }}"><button type="button" aria-expanded="{{e.open}}" aria-controls="exp-detail" onClick="{{e.toggle}}" style="margin-top: auto; align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #1E2023; background: #FFFFFF; color: #1E2023; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer">{{e.btn}}</button></sc-if>
 </article>
@@ -90,6 +91,14 @@ button:focus-visible,a:focus-visible{outline:2px solid #1E2023;outline-offset:3p
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px"><sc-for list="{{g.items}}" as="it" hint-placeholder-count="3"><li style="font-size: 14px; line-height: 1.6; color: #3A3D42; padding-left: 16px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 10px; width: 8px; height: 1px; background: #1E2023"></span>{{it}}</li></sc-for></ul></div>
 </sc-for>
 </div>
+<sc-if value="{{xl.has}}" hint-placeholder-val="{{ false }}">
+<figure style="margin: 0; border-radius: 16px; background: #1E2023; color: #FFFFFF; padding: clamp(18px, 2.4vw, 28px); display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #B9BBBF">LETTRE DE RECOMMANDATION</span>
+<blockquote style="margin: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(17px, 1.8vw, 21px); line-height: 1.45">{{xl.quote}}</blockquote>
+<figcaption style="font-size: 13px; color: #D5D6D8"><span style="font-weight: 600; color: #FFFFFF">{{xl.author}}</span> — <span>{{xl.role}}</span></figcaption></div>
+<a href="{{xl.href}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #FFFFFF; color: #1E2023; text-decoration: none; font-weight: 600; font-size: 14px">Lire la lettre (PDF) ↗</a>
+</figure>
+</sc-if>
 <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid #DADAD6"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #5E6166">COMPÉTENCES DÉVELOPPÉES</span>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px"><sc-for list="{{xd.skills}}" as="k" hint-placeholder-count="4"><div style="border-radius: 12px; background: #F1F1EE; padding: 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 15px">{{k.n}}</span><span style="font-size: 13px; line-height: 1.55; color: #4A4D53">{{k.d}}</span></div></sc-for></div></div>
 </div>
@@ -235,7 +244,13 @@ const EXPERIENCES = [
     "n": "Esprit d’équipe",
     "d": "Entraide et communication rapide et claire."
    }
-  ]
+  ],
+  "letter": {
+   "quote": "« Sérieux, efficace et particulièrement impliqué dans les missions qui lui ont été confiées. »",
+   "author": "Virginie Chevallier",
+   "role": "Présidente, Nachos Cannes (EO IPSO SAS)",
+   "href": "docs/Lettre_recommandation_Nachos.pdf"
+  }
  },
  {
   "id": "ondine",
@@ -288,7 +303,8 @@ const EXPERIENCES = [
     "n": "Endurance",
     "d": "Journées longues, tôt le matin et tard le soir, pendant deux mois et dans la chaleur."
    }
-  ]
+  ],
+  "letter": null
  },
  {
   "id": "tavola",
@@ -342,7 +358,8 @@ const EXPERIENCES = [
     "n": "Communication et écoute",
     "d": "Coordination constante avec le chef."
    }
-  ]
+  ],
+  "letter": null
  }
 ];
 
@@ -501,12 +518,13 @@ class Component extends DCLogic {
         { when: '2025 → 2028', badge: 'EN COURS', title: 'BUT GEII · Électronique et Systèmes Embarqués', where: 'IUT de Montpellier-Sète', logo: 'img/logo-iut.png', logoAlt: 'Logo de l\'IUT de Montpellier-Sète', detail: 'BUT1 en 2025-2026, BUT2 en 2026-2027.' },
         { when: '2025', badge: 'MENTION ASSEZ BIEN', title: 'Baccalauréat général', where: 'Lycée Amiral de Grasse', logo: 'img/logo-amiral.png', logoAlt: 'Logo du lycée Amiral de Grasse', detail: 'Spécialités : mathématiques, physique, anglais monde contemporain.' }
       ],
-      experiences: EXPERIENCES.map((e, i) => ({ ...e, hasDetail: e.groups.length > 0, noDetail: e.groups.length === 0, hasSummary: !!e.summary,
+      experiences: EXPERIENCES.map((e, i) => ({ ...e, hasDetail: e.groups.length > 0, noDetail: e.groups.length === 0, hasSummary: !!e.summary, hasLetter: !!e.letter,
         open: this.state.exp === i ? 'true' : 'false', ring: this.state.exp === i ? '#1E2023' : '#DADAD6', btn: this.state.exp === i ? 'Fermer le détail ↑' : 'Voir le détail ↓',
         toggle: () => { const next = this.state.exp === i ? null : i; this.setState({ exp: next }); if (next !== null) setTimeout(() => { try { this.detailEl && this.detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {} }, 60); } })),
       expOpen: this.state.exp !== null, setDetail: (el) => { this.detailEl = el; },
       xd: this.state.exp !== null ? EXPERIENCES[this.state.exp] : { role: '', where: '', when: '', meta: '', logo: '', logoAlt: '', logoFit: 'cover', logoBg: '#FFFFFF', intro: '', groups: [], skills: [], figures: [] },
       closeExp: () => this.setState({ exp: null }),
+      xl: (this.state.exp !== null && EXPERIENCES[this.state.exp].letter) ? { has: true, ...EXPERIENCES[this.state.exp].letter } : { has: false, quote: '', author: '', role: '', href: '' },
       skills: [
         { num: '01', title: 'Travail d\'équipe', proof: 'Projets en binôme, en équipe de 4 et de 5 ; BDE GEII repris de zéro avec des amis.' },
         { num: '02', title: 'Relation client', proof: 'Accueil, service et encaissement en restauration ; stage de vente chez Darty.' },
