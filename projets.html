@@ -34,7 +34,7 @@ a{color:#1E2023}a:hover{color:#1E2023}
 
 <h2 style="margin: 24px 0 24px; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.18em; color: #3A3D42"><span style="white-space: nowrap">BUT2 · 2026–2027</span><span aria-hidden="true" style="flex: 1; height: 1px; background: #DADAD6"></span></h2>
 
-<article style="border: 1px solid #DADAD6; border-radius: 18px; background: #FFFFFF; padding: 14px; display: flex; flex-wrap: wrap; gap: 24px">
+<article style="border: 1px solid {{rcRing}}; border-radius: 18px; background: #FFFFFF; padding: 14px; display: flex; flex-wrap: wrap; gap: 24px; transition: border-color 0.2s">
 <div style="flex: 1 1 420px; min-width: 0; align-self: stretch; display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px"><div style="border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E4E1; display: flex; align-items: center; justify-content: center; padding: 12px; min-height: 260px"><img src="img/chassis.jpg" alt="Châssis FTX Comet démonté" style="width: 100%; max-height: 380px; object-fit: contain; display: block"></div></div>
 <div style="flex: 1 1 440px; min-width: 0; padding: 14px 10px 10px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center">
@@ -48,61 +48,92 @@ a{color:#1E2023}a:hover{color:#1E2023}
 <div style="border: 1px solid #DADAD6; border-radius: 10px; background: #F7F7F5; padding: 10px 12px"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #5E6166">{{c.k}}</span><span style="font-size: 14px; color: #3A3D42">{{c.v}}</span></div>
 </sc-for>
 </div>
-<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; border-left: 1px solid #C6C6C2; padding-left: 16px">
-<sc-for list="{{rcSteps}}" as="s" hint-placeholder-count="5">
-<li style="font-size: 14px; line-height: 1.5; color: #3A3D42"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E6166; margin-right: 10px">{{s.n}}</span>{{s.t}}</li>
-</sc-for>
-</ol>
-<div style="border: 1px dashed #C6C6C2; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.6; color: #3A3D42"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166">MON RÔLE</span>[À PRÉCISER — ma part exacte dans l'équipe]</div>
-<p style="margin: 0; font-size: 14px; color: #4A4D53"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166; margin-right: 8px">RÉSULTAT</span>Projet en cours — [RÉSULTAT À VENIR]</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 <sc-for list="{{rcTags}}" as="t" hint-placeholder-count="6">
 <span style="padding: 5px 10px; border: 1px solid #DADAD6; border-radius: 8px; background: #F7F7F5; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3A3D42">{{t}}</span>
 </sc-for>
 </div>
-<a href="projet-voiture-rc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 10px; background: #1E2023; color: #F5F5F5; text-decoration: none; font-weight: 600; font-size: 14px">Étude de cas →</a>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" aria-expanded="{{rcExpanded}}" aria-controls="rc-detail" onClick="{{toggleRc}}" style="min-height: 46px; padding: 0 18px; border-radius: 10px; border: 1px solid #1E2023; background: #FFFFFF; color: #1E2023; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">{{rcBtn}}</button><a href="projet-voiture-rc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 10px; background: #1E2023; color: #F5F5F5; text-decoration: none; font-weight: 600; font-size: 14px">Étude de cas →</a></div>
 </div>
 </article>
+<sc-if value="{{rcOpen}}" hint-placeholder-val="{{ false }}">
+<div id="rc-detail" ref="{{setRcPanel}}" style="margin-top: 18px; scroll-margin-top: 170px; border: 1px solid #1E2023; border-radius: 20px; background: #FFFFFF; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5E6166">{{xp.meta}}</span><h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 30px)">{{xp.title}}</h3></div>
+<button type="button" onClick="{{closeDetail}}" aria-label="Fermer le détail" style="flex: none; min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid #DADAD6; background: #FFFFFF; font-size: 18px; cursor: pointer">✕</button>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.75; color: #3A3D42; max-width: 860px">{{xp.intro}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #5E6166">ÉTAPES</span>
+<ol style="margin: 0; padding: 0 0 0 16px; list-style: none; display: flex; flex-direction: column; gap: 8px; border-left: 1px solid #C6C6C2"><sc-for list="{{xp.steps}}" as="s" hint-placeholder-count="4"><li style="font-size: 14px; line-height: 1.55; color: #3A3D42"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E6166; margin-right: 10px">{{s.n}}</span>{{s.t}}</li></sc-for></ol></div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="border: 1px dashed #C6C6C2; border-radius: 12px; padding: 12px 14px"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166; margin-bottom: 4px">MON RÔLE</span><span style="font-size: 14px; line-height: 1.6; color: #3A3D42">{{xp.role}}</span></div>
+<div style="border-radius: 12px; background: #F1F1EE; padding: 12px 14px"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166; margin-bottom: 4px">RÉSULTAT</span><span style="font-size: 14px; line-height: 1.6; color: #3A3D42">{{xp.result}}</span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 1px solid #DADAD6">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #5E6166">COMPÉTENCES DU RÉFÉRENTIEL BUT GEII</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #1E2023; color: #FFFFFF">{{xp.level}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px">
+<sc-for list="{{xp.acs}}" as="g" hint-placeholder-count="2">
+<div style="border-radius: 14px; background: #F1F1EE; padding: 16px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 16px">{{g.comp}}</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{g.items}}" as="a" hint-placeholder-count="2"><li style="display: flex; gap: 10px; align-items: baseline"><span style="flex: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 2px 6px; border-radius: 6px; background: #FFFFFF; border: 1px solid #DADAD6; color: #3A3D42">{{a.code}}</span><span style="font-size: 13px; line-height: 1.5; color: #3A3D42">{{a.label}}</span></li></sc-for></ul></div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
 
 <h2 style="margin: 64px 0 24px; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.18em; color: #3A3D42"><span style="white-space: nowrap">BUT1 · 2025–2026</span><span aria-hidden="true" style="flex: 1; height: 1px; background: #DADAD6"></span></h2>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px">
 <sc-for list="{{but1}}" as="p" hint-placeholder-count="3">
-<article style="border: 1px solid #DADAD6; border-radius: 16px; background: #FFFFFF; padding: 12px; display: flex; flex-direction: column; gap: 14px">
+<article style="border: 1px solid {{p.ring}}; border-radius: 16px; background: #FFFFFF; padding: 12px; display: flex; flex-direction: column; gap: 14px; transition: border-color 0.2s">
 <div style="position: relative; height: 340px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E4E4E1; overflow: hidden"><img src="{{p.img}}" alt="{{p.alt}}" style="width: 100%; height: 100%; object-fit: {{p.fit}}; object-position: 50% 45%; display: block"><sc-if value="{{p.hasImg2}}" hint-placeholder-val="{{ false }}"><img src="{{p.img2}}" alt="{{p.alt2}}" style="position: absolute; right: 10px; bottom: 10px; width: 72px; height: 96px; object-fit: cover; border-radius: 8px; border: 2px solid #FFFFFF; box-shadow: 0 4px 14px rgba(0,0,0,0.18)"></sc-if></div>
 <div style="padding: 0 6px; display: flex; flex-direction: column; gap: 10px; flex: 1">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #5E6166">{{p.meta}}</span>
 <h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px">{{p.title}}</h3>
 <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A4D53">{{p.desc}}</p>
-<div style="border: 1px dashed #C6C6C2; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.55; color: #3A3D42"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166">MON RÔLE</span>{{p.role}}</div>
-<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #4A4D53; flex: 1"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166; margin-right: 8px">RÉSULTAT</span>{{p.result}}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 <sc-for list="{{p.tags}}" as="t" hint-placeholder-count="4">
 <span style="padding: 5px 10px; border: 1px solid #DADAD6; border-radius: 8px; background: #F7F7F5; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3A3D42">{{t}}</span>
 </sc-for>
 </div>
 </div>
-<div style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 6px; border-top: 1px solid #E4E4E1">
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 8px 6px 0; border-top: 1px solid #E4E4E1">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #4A4D53">{{p.status}}</span>
-<span style="font-size: 12px; color: #5E6166">Fiche bientôt</span>
+<button type="button" aria-expanded="{{p.expanded}}" aria-controls="b1-detail" onClick="{{p.toggle}}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #1E2023; background: #FFFFFF; color: #1E2023; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer">{{p.btn}}</button>
 </div>
 </article>
 </sc-for>
 </div>
 
-<aside aria-labelledby="comp-titre" style="margin-top: 56px; border: 1px solid #DADAD6; border-radius: 16px; background: #FFFFFF; padding: 24px 28px">
-<h2 id="comp-titre" style="margin: 0 0 6px; font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px">Compétences développées</h2>
-<p style="margin: 0 0 18px; font-size: 14px; color: #4A4D53">Chaque compétence, et les projets qui la prouvent.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 0 40px">
-<sc-for list="{{skills}}" as="k" hint-placeholder-count="8">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 11px 0; border-bottom: 1px solid #E4E4E1">
-<span style="font-size: 14px; font-weight: 600; color: #1E2023">{{k.skill}}</span>
-<span aria-hidden="true" style="flex: 1 1 24px; border-top: 1px dashed #C6C6C2"></span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A4D53">→ {{k.proof}}</span>
+<sc-if value="{{b1Open}}" hint-placeholder-val="{{ false }}">
+<div id="b1-detail" ref="{{setB1Panel}}" style="margin-top: 18px; scroll-margin-top: 170px; border: 1px solid #1E2023; border-radius: 20px; background: #FFFFFF; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5E6166">{{xp.meta}}</span><h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 30px)">{{xp.title}}</h3></div>
+<button type="button" onClick="{{closeDetail}}" aria-label="Fermer le détail" style="flex: none; min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid #DADAD6; background: #FFFFFF; font-size: 18px; cursor: pointer">✕</button>
 </div>
+<p style="margin: 0; font-size: 15px; line-height: 1.75; color: #3A3D42; max-width: 860px">{{xp.intro}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #5E6166">ÉTAPES</span>
+<ol style="margin: 0; padding: 0 0 0 16px; list-style: none; display: flex; flex-direction: column; gap: 8px; border-left: 1px solid #C6C6C2"><sc-for list="{{xp.steps}}" as="s" hint-placeholder-count="4"><li style="font-size: 14px; line-height: 1.55; color: #3A3D42"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E6166; margin-right: 10px">{{s.n}}</span>{{s.t}}</li></sc-for></ol></div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="border: 1px dashed #C6C6C2; border-radius: 12px; padding: 12px 14px"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166; margin-bottom: 4px">MON RÔLE</span><span style="font-size: 14px; line-height: 1.6; color: #3A3D42">{{xp.role}}</span></div>
+<div style="border-radius: 12px; background: #F1F1EE; padding: 12px 14px"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #5E6166; margin-bottom: 4px">RÉSULTAT</span><span style="font-size: 14px; line-height: 1.6; color: #3A3D42">{{xp.result}}</span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 1px solid #DADAD6">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #5E6166">COMPÉTENCES DU RÉFÉRENTIEL BUT GEII</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #1E2023; color: #FFFFFF">{{xp.level}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px">
+<sc-for list="{{xp.acs}}" as="g" hint-placeholder-count="2">
+<div style="border-radius: 14px; background: #F1F1EE; padding: 16px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 16px">{{g.comp}}</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{g.items}}" as="a" hint-placeholder-count="2"><li style="display: flex; gap: 10px; align-items: baseline"><span style="flex: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 2px 6px; border-radius: 6px; background: #FFFFFF; border: 1px solid #DADAD6; color: #3A3D42">{{a.code}}</span><span style="font-size: 13px; line-height: 1.5; color: #3A3D42">{{a.label}}</span></li></sc-for></ul></div>
 </sc-for>
 </div>
-</aside>
+</div>
+</div>
+</sc-if>
+
 </main>
 
 <section aria-labelledby="bde-titre" style="max-width: 1180px; margin: 0 auto; padding: 112px 32px 0; display: flex; flex-direction: column; gap: 20px">
@@ -169,16 +200,202 @@ a{color:#1E2023}a:hover{color:#1E2023}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+const DETAILS = {
+ "rc": {
+  "title": "Voiture télécommandée",
+  "meta": "SEPT. 2026 → AUJOURD’HUI · PROJET TUTORÉ · ÉQUIPE DE 4",
+  "level": "BUT2",
+  "intro": "En équipe de 4, nous concevons toute l’électronique d’une voiture télécommandée et de sa manette, à partir du châssis et de la mécanique d’une voiture RC existante (FTX Comet 1/12).",
+  "steps": [
+   "Architecture et choix des composants",
+   "Schémas et routage PCB sous KiCad (voiture et manette)",
+   "Fabrication, implantation et soudure",
+   "Programmation embarquée : joysticks, radio, propulsion, direction",
+   "Tests : chaque carte, liaison radio, voiture complète"
+  ],
+  "role": "[À PRÉCISER — ma part exacte dans l’équipe]",
+  "result": "Projet en cours — [RÉSULTAT À VENIR]",
+  "acs": [
+   {
+    "comp": "Concevoir",
+    "items": [
+     {
+      "code": "AC21.01",
+      "label": "Proposer des solutions techniques liées à l’analyse fonctionnelle"
+     },
+     {
+      "code": "AC21.02",
+      "label": "Dérisquer les solutions techniques retenues"
+     }
+    ]
+   },
+   {
+    "comp": "Vérifier",
+    "items": [
+     {
+      "code": "AC22.01",
+      "label": "Identifier les tests et mesures à mettre en place pour valider le fonctionnement d’un système"
+     }
+    ]
+   },
+   {
+    "comp": "Maintenir",
+    "items": [
+     {
+      "code": "AC23.03",
+      "label": "Diagnostiquer un dysfonctionnement dans un système"
+     }
+    ]
+   },
+   {
+    "comp": "Implanter",
+    "items": [
+     {
+      "code": "AC24.01ESE",
+      "label": "Appliquer une procédure de fabrication pour implanter les composants matériels et/ou logiciels dans un système"
+     }
+    ]
+   }
+  ]
+ },
+ "robot": {
+  "title": "Robot suiveur de ligne",
+  "meta": "MARS – AVR. 2026 · BINÔME",
+  "level": "BUT1",
+  "intro": "Commande analogique : schéma et routage du PCB sous KiCad, réalisation et soudure de la carte, capteur infrarouge, moteur à courant continu. Commande numérique : STM32 programmé pour traiter les signaux du capteur et commander le moteur.",
+  "steps": [
+   "Schéma et routage du PCB de la commande analogique sous KiCad",
+   "Réalisation et soudure de la carte",
+   "Mise en œuvre du capteur infrarouge et du moteur à courant continu",
+   "Programmation de la STM32 : traitement des signaux du capteur et commande du moteur"
+  ],
+  "role": "Travail en binôme sur les deux commandes. Répartition détaillée : [À PRÉCISER]",
+  "result": "Robot fonctionnel : il suit la ligne en autonomie.",
+  "acs": [
+   {
+    "comp": "Concevoir",
+    "items": [
+     {
+      "code": "AC11.02",
+      "label": "Réaliser un prototype pour des solutions techniques matériel et/ou logiciel"
+     },
+     {
+      "code": "AC11.03",
+      "label": "Rédiger un dossier de fabrication à partir d’un dossier de conception"
+     }
+    ]
+   },
+   {
+    "comp": "Vérifier",
+    "items": [
+     {
+      "code": "AC12.01",
+      "label": "Appliquer une procédure d’essais"
+     },
+     {
+      "code": "AC12.02",
+      "label": "Identifier un dysfonctionnement"
+     }
+    ]
+   }
+  ]
+ },
+ "tracker": {
+  "title": "Tracker de lumière",
+  "meta": "MAI – JUIN 2026 · BUREAU D'ÉTUDES DE 5",
+  "level": "BUT1",
+  "intro": "Système motorisé qui s’oriente vers la lumière. Étude du fonctionnement global et de la commande du moteur pas à pas, analyse des deux cartes, code de commande écrit en équipe.",
+  "steps": [
+   "Étude du fonctionnement global du système",
+   "Analyse des deux cartes électroniques",
+   "Étude de la commande du moteur pas à pas",
+   "Écriture du code de commande en équipe"
+  ],
+  "role": "Comprendre le fonctionnement de la carte de commande.",
+  "result": "[RÉSULTAT À PRÉCISER]",
+  "acs": [
+   {
+    "comp": "Concevoir",
+    "items": [
+     {
+      "code": "AC11.01",
+      "label": "Produire une analyse fonctionnelle d’un système simple"
+     }
+    ]
+   },
+   {
+    "comp": "Vérifier",
+    "items": [
+     {
+      "code": "AC12.01",
+      "label": "Appliquer une procédure d’essais"
+     }
+    ]
+   }
+  ]
+ },
+ "de": {
+  "title": "Dé électronique",
+  "meta": "[DATE] · BINÔME",
+  "level": "BUT1",
+  "intro": "Réalisation d'un prototype complet : schémas, soudure, assemblage, puis correction des bugs.",
+  "steps": [
+   "Schémas",
+   "Soudure des composants",
+   "Assemblage",
+   "Recherche et correction des bugs"
+  ],
+  "role": "Travail en binôme sur toutes les étapes. Ma part exacte : [À PRÉCISER]",
+  "result": "Prototype complet assemblé et débogué.",
+  "acs": [
+   {
+    "comp": "Concevoir",
+    "items": [
+     {
+      "code": "AC11.02",
+      "label": "Réaliser un prototype pour des solutions techniques matériel et/ou logiciel"
+     }
+    ]
+   },
+   {
+    "comp": "Vérifier",
+    "items": [
+     {
+      "code": "AC12.02",
+      "label": "Identifier un dysfonctionnement"
+     },
+     {
+      "code": "AC12.03",
+      "label": "Décrire un dysfonctionnement"
+     }
+    ]
+   }
+  ]
+ }
+};
 const BUT1 = [
-  { title: 'Robot suiveur de ligne', meta: 'MARS – AVR. 2026 · BINÔME', media: '', img: 'img/robot.jpg', fit: 'cover', alt: 'Robot suiveur de ligne sur la piste', hasImg2: true, img2: 'img/robot-carte.jpg', alt2: 'Carte de commande analogique du robot', desc: 'Commande analogique : schéma et routage du PCB sous KiCad, réalisation et soudure de la carte, capteur infrarouge, moteur à courant continu. Commande numérique : STM32 programmé pour traiter les signaux du capteur et commander le moteur.', role: 'Travail en binôme sur les deux commandes. Répartition détaillée : [À PRÉCISER]', result: 'Robot fonctionnel : il suit la ligne en autonomie.', status: 'TERMINÉ', tags: ['KiCad', 'Routage PCB', 'Soudure', 'Capteur IR', 'Moteur CC', 'STM32', 'Langage C'] },
-  { title: 'Tracker de lumière', meta: 'MAI – JUIN 2026 · BUREAU D\'ÉTUDES DE 5', media: '', img: 'img/tracker.jpg', fit: 'cover', alt: 'Tracker de lumière et ses deux capteurs', hasImg2: false, img2: '', alt2: '', desc: 'Système motorisé qui s\'oriente vers la lumière. Étude du fonctionnement global et de la commande du moteur pas à pas, analyse des deux cartes, code de commande écrit en équipe.', role: 'Comprendre le fonctionnement de la carte de commande.', result: '[RÉSULTAT À PRÉCISER]', status: 'TERMINÉ', tags: ['Moteur pas à pas', 'Analyse de cartes', 'Travail en équipe'] },
-  { title: 'Dé électronique', meta: '[DATE] · BINÔME', media: '', img: 'img/de.jpg', fit: 'contain', alt: 'Carte du dé électronique avec afficheur 7 segments', hasImg2: false, img2: '', alt2: '', desc: 'Réalisation d\'un prototype complet : schémas, soudure, assemblage, puis correction des bugs.', role: 'Travail en binôme sur toutes les étapes. Ma part exacte : [À PRÉCISER]', result: 'Prototype complet assemblé et débogué.', status: 'TERMINÉ', tags: ['Schémas', 'Soudure', 'Assemblage', 'Débogage'] }
+  { id: 'robot', title: 'Robot suiveur de ligne', meta: 'MARS – AVR. 2026 · BINÔME', media: '', img: 'img/robot.jpg', fit: 'cover', alt: 'Robot suiveur de ligne sur la piste', hasImg2: true, img2: 'img/robot-carte.jpg', alt2: 'Carte de commande analogique du robot', desc: 'Robot autonome qui suit une ligne : carte de commande conçue sous KiCad et soudée, puis pilotée par une STM32.', role: 'Travail en binôme sur les deux commandes. Répartition détaillée : [À PRÉCISER]', result: 'Robot fonctionnel : il suit la ligne en autonomie.', status: 'TERMINÉ', tags: ['KiCad', 'Routage PCB', 'Soudure', 'Capteur IR', 'Moteur CC', 'STM32', 'Langage C'] },
+  { id: 'tracker', title: 'Tracker de lumière', meta: 'MAI – JUIN 2026 · BUREAU D\'ÉTUDES DE 5', media: '', img: 'img/tracker.jpg', fit: 'cover', alt: 'Tracker de lumière et ses deux capteurs', hasImg2: false, img2: '', alt2: '', desc: 'Système motorisé qui s\'oriente vers la lumière : analyse des cartes et commande d\'un moteur pas à pas.', role: 'Comprendre le fonctionnement de la carte de commande.', result: '[RÉSULTAT À PRÉCISER]', status: 'TERMINÉ', tags: ['Moteur pas à pas', 'Analyse de cartes', 'Travail en équipe'] },
+  { id: 'de', title: 'Dé électronique', meta: '[DATE] · BINÔME', media: '', img: 'img/de.jpg', fit: 'contain', alt: 'Carte du dé électronique avec afficheur 7 segments', hasImg2: false, img2: '', alt2: '', desc: 'Prototype complet d\'un dé électronique à afficheur 7 segments, de la soudure au débogage.', role: 'Travail en binôme sur toutes les étapes. Ma part exacte : [À PRÉCISER]', result: 'Prototype complet assemblé et débogué.', status: 'TERMINÉ', tags: ['Schémas', 'Soudure', 'Assemblage', 'Débogage'] }
 ];
 const TOOL = (mono, name, what) => ({ mono, name, what, border: '1px solid #D0D0CC', fg: '#1E2023' });
 const TODO = (what) => ({ mono: '?', name: '[À COMPLÉTER]', what, border: '1px dashed #BEBEBA', fg: '#5E6166' });
 class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: null }; this.panels = {}; }
+  toggle(id) {
+    const next = this.state.open === id ? null : id;
+    this.setState({ open: next });
+    if (next) setTimeout(() => { try { const el = this.panels[next === 'rc' ? 'rc' : 'b1']; el && el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 60);
+  }
   renderVals() {
+    const o = this.state.open;
+    const d = o ? DETAILS[o] : { title: '', meta: '', level: '', intro: '', steps: [], role: '', result: '', acs: [] };
+    const btn = (id) => o === id ? 'Fermer le détail ↑' : 'Voir le détail ↓';
     return {
+      rcOpen: o === 'rc', b1Open: !!o && o !== 'rc', xp: { ...d, steps: d.steps.map((t, i) => ({ n: String(i + 1).padStart(2, '0'), t })) },
+      setRcPanel: (el) => { this.panels.rc = el; }, setB1Panel: (el) => { this.panels.b1 = el; },
+      rcBtn: btn('rc'), rcExpanded: o === 'rc' ? 'true' : 'false', rcRing: o === 'rc' ? '#1E2023' : '#DADAD6', toggleRc: () => this.toggle('rc'),
+      closeDetail: () => this.setState({ open: null }),
       rcChoices: [
         { k: 'MICROCONTRÔLEUR', v: 'STM32 Nucleo-L432KC' },
         { k: 'LIAISON RADIO', v: 'Module HC-12' },
@@ -193,18 +410,7 @@ class Component extends DCLogic {
         { n: '05', t: 'Tests : chaque carte, liaison radio, voiture complète' }
       ],
       rcTags: ['KiCad', 'Routage PCB', 'Soudure', 'STM32', 'Programmation embarquée', 'Liaison radio HC-12', 'Tests'],
-      but1: BUT1,
-      skills: [
-        { skill: 'KiCad · schéma et routage PCB', proof: 'Voiture RC, Robot suiveur' },
-        { skill: 'Soudure et implantation', proof: 'Voiture RC, Robot suiveur, Dé' },
-        { skill: 'STM32 · programmation embarquée', proof: 'Voiture RC, Robot suiveur' },
-        { skill: 'Langage C', proof: 'Robot suiveur' },
-        { skill: 'Liaison radio HC-12', proof: 'Voiture RC' },
-        { skill: 'Tests et débogage', proof: 'Voiture RC, Dé' },
-        { skill: 'Capteur IR · moteur CC', proof: 'Robot suiveur' },
-        { skill: 'Moteur pas à pas · analyse de cartes', proof: 'Tracker de lumière' },
-        { skill: 'Travail en équipe (2 à 5 personnes)', proof: 'Les 4 projets' }
-      ],
+      but1: BUT1.map((p) => ({ ...p, btn: btn(p.id), expanded: o === p.id ? 'true' : 'false', ring: o === p.id ? '#1E2023' : '#DADAD6', toggle: () => this.toggle(p.id) })),
       bdeActions: [
         'Partenariats démarchés : bars, soirées, événements',
         'BDE soutenu par Red Bull',
