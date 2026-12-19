@@ -269,8 +269,8 @@ const DETAILS = {
    "Mise en œuvre du capteur infrarouge et du moteur à courant continu",
    "Programmation de la STM32 : traitement des signaux du capteur et commande du moteur"
   ],
-  "role": "Travail en binôme sur les deux commandes. Répartition détaillée : [À PRÉCISER]",
-  "result": "Robot fonctionnel : il suit la ligne en autonomie.",
+  "role": "Travail en binôme sur les deux commandes, analogique et numérique.",
+  "result": "Robot fonctionnel avec les deux commandes : il suit la ligne en autonomie.",
   "acs": [
    {
     "comp": "Concevoir",
@@ -312,7 +312,7 @@ const DETAILS = {
    "Écriture du code de commande en équipe"
   ],
   "role": "Comprendre le fonctionnement de la carte de commande.",
-  "result": "[RÉSULTAT À PRÉCISER]",
+  "result": "Fonctionnel en simulation : en remplaçant les deux capteurs de lumière (gauche et droite) par des boutons-poussoirs, le tracker s’orientait du bon côté et s’arrêtait quand les deux étaient activés en même temps. Avec une vraie source de lumière, en revanche, le système ne réagissait pas.",
   "acs": [
    {
     "comp": "Concevoir",
@@ -329,6 +329,10 @@ const DETAILS = {
      {
       "code": "AC12.01",
       "label": "Appliquer une procédure d’essais"
+     },
+     {
+      "code": "AC12.02",
+      "label": "Identifier un dysfonctionnement"
      }
     ]
    }
@@ -345,8 +349,8 @@ const DETAILS = {
    "Assemblage",
    "Recherche et correction des bugs"
   ],
-  "role": "Travail en binôme sur toutes les étapes. Ma part exacte : [À PRÉCISER]",
-  "result": "Prototype complet assemblé et débogué.",
+  "role": "Travail en binôme sur l’ensemble des étapes.",
+  "result": "Dé fonctionnel : prototype assemblé, débogué et opérationnel.",
   "acs": [
    {
     "comp": "Concevoir",
@@ -374,8 +378,8 @@ const DETAILS = {
  }
 };
 const BUT1 = [
-  { id: 'robot', title: 'Robot suiveur de ligne', meta: 'MARS – AVR. 2026 · BINÔME', media: '', img: 'img/robot.jpg', fit: 'cover', alt: 'Robot suiveur de ligne sur la piste', hasImg2: true, img2: 'img/robot-carte.jpg', alt2: 'Carte de commande analogique du robot', desc: 'Robot autonome qui suit une ligne : carte de commande conçue sous KiCad et soudée, puis pilotée par une STM32.', role: 'Travail en binôme sur les deux commandes. Répartition détaillée : [À PRÉCISER]', result: 'Robot fonctionnel : il suit la ligne en autonomie.', status: 'TERMINÉ', tags: ['KiCad', 'Routage PCB', 'Soudure', 'Capteur IR', 'Moteur CC', 'STM32', 'Langage C'] },
   { id: 'tracker', title: 'Tracker de lumière', meta: 'MAI – JUIN 2026 · BUREAU D\'ÉTUDES DE 5', media: '', img: 'img/tracker.jpg', fit: 'cover', alt: 'Tracker de lumière et ses deux capteurs', hasImg2: false, img2: '', alt2: '', desc: 'Système motorisé qui s\'oriente vers la lumière : analyse des cartes et commande d\'un moteur pas à pas.', role: 'Comprendre le fonctionnement de la carte de commande.', result: '[RÉSULTAT À PRÉCISER]', status: 'TERMINÉ', tags: ['Moteur pas à pas', 'Analyse de cartes', 'Travail en équipe'] },
+  { id: 'robot', title: 'Robot suiveur de ligne', meta: 'MARS – AVR. 2026 · BINÔME', media: '', img: 'img/robot.jpg', fit: 'cover', alt: 'Robot suiveur de ligne sur la piste', hasImg2: true, img2: 'img/robot-carte.jpg', alt2: 'Carte de commande analogique du robot', desc: 'Robot autonome qui suit une ligne : carte de commande conçue sous KiCad et soudée, puis pilotée par une STM32.', role: 'Travail en binôme sur les deux commandes. Répartition détaillée : [À PRÉCISER]', result: 'Robot fonctionnel : il suit la ligne en autonomie.', status: 'TERMINÉ', tags: ['KiCad', 'Routage PCB', 'Soudure', 'Capteur IR', 'Moteur CC', 'STM32', 'Langage C'] },
   { id: 'de', title: 'Dé électronique', meta: 'NOV. – DÉC. 2025 · BINÔME', media: '', img: 'img/de.jpg', fit: 'contain', alt: 'Carte du dé électronique avec afficheur 7 segments', hasImg2: false, img2: '', alt2: '', desc: 'Prototype complet d\'un dé électronique à afficheur 7 segments, de la soudure au débogage.', role: 'Travail en binôme sur toutes les étapes. Ma part exacte : [À PRÉCISER]', result: 'Prototype complet assemblé et débogué.', status: 'TERMINÉ', tags: ['Schémas', 'Soudure', 'Assemblage', 'Débogage'] }
 ];
 const TOOL = (mono, name, what) => ({ mono, name, what, border: '1px solid #D0D0CC', fg: '#1E2023' });
