@@ -564,7 +564,8 @@ const ANIM_CATS = [
         { cat: 'PROGRAMMATION', tools: [TOOL('C++', 'C / C++', 'Programmation embarquée', 'cpp'), TOOL('ST', 'STM32CubeIDE', 'Programmation STM32', 'st'), TOOL('ST', 'STM32CubeMX', 'Configuration STM32', 'st'), TOOL('Q', 'Quartus', 'Circuits logiques et VHDL', null, 'img/logo-quartus.png')] },
         { cat: 'AUTRES OUTILS', tools: [TOOL('CE', 'Control Expert', 'Automatisme : Ladder et Grafcet', 'schneider'), TOOL('365', 'Microsoft 365', 'Word, Excel, PowerPoint', null, 'img/logo-office365.png'), TOOL('AI', 'Claude', 'IA : documentation, débogage et aide au développement', 'claude')] }
       ];
-const ANIM_FLAT = ANIM_CATS.flatMap((g) => g.tools.map((t) => ({ ...t, cat: g.cat })));
+const ANIM_ORDER = ['C / C++', 'KiCad', 'STM32CubeIDE', 'STM32CubeMX', 'Quartus', 'Fusion 360', 'Microsoft 365', 'PSIM', 'Control Expert', 'QElectroTech', 'Claude'];
+const ANIM_FLAT = ANIM_CATS.flatMap((g) => g.tools.map((t) => ({ ...t, cat: g.cat }))).sort((a, b) => { const r = (x) => { const i = ANIM_ORDER.indexOf(x.name); return i < 0 ? 99 : i; }; return r(a) - r(b); });
 const ANIM_ROW = (a) => { const b = a.map((t, i) => ({ ...t, full: true, bare: false })); return b.map((t) => ({ ...t, hid: 'false' })).concat(b.map((t) => ({ ...t, hid: 'true' }))); };
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { open: null }; this.panels = {}; }
