@@ -20,8 +20,9 @@ a{color:#222222}a:hover{color:#222222}
 :root{--acc:#45484D;--acc-hi:#6B6F73;--acc-soft:#FFFFFF}
 .js-rv .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .js-rv .rv.in{opacity:1;transform:none}
-.lift{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.lift:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(30,32,35,.10);border-color:var(--acc-hi)!important}
+.lift{transition:border-color .3s ease,background-color .3s ease}
+.lift:hover{border-color:#9C9C98!important}
+html:not([data-theme="light"]) .lift:hover{border-color:#5E5E5E!important}
 .btn-acc{transition:background .2s,color .2s,border-color .2s}
 .btn-acc:hover{background:var(--acc)!important;border-color:var(--acc)!important;color:#FFFFFF!important}
 .flink{color:#3A3D42;text-decoration:none}.flink:hover{color:var(--acc)}
@@ -376,181 +377,181 @@ body{padding-bottom:84px}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
 const DETAILS = {
- "rc": {
-  "title": "Voiture télécommandée",
-  "meta": "SEPT. 2026 → AUJOURD’HUI · PROJET TUTORÉ · ÉQUIPE DE 4",
-  "level": "BUT2",
-  "intro": "En équipe de 4, nous concevons toute l’électronique d’une voiture télécommandée et de sa manette, à partir du châssis et de la mécanique d’une voiture RC existante (FTX Comet 1/12).",
-  "steps": [
-   "Architecture et choix des composants",
-   "Schémas et routage PCB sous KiCad (voiture et manette)",
-   "Fabrication, implantation et soudure",
-   "Programmation embarquée : joysticks, radio, propulsion, direction",
-   "Tests : chaque carte, liaison radio, voiture complète"
-  ],
-  "role": "Répartition des rôles en cours dans l’équipe de 4.",
-  "result": "Projet en cours.",
-  "acs": [
-   {
-    "comp": "Concevoir",
-    "items": [
-     {
-      "code": "AC21.01",
-      "label": "Proposer des solutions techniques liées à l’analyse fonctionnelle"
-     },
-     {
-      "code": "AC21.02",
-      "label": "Dérisquer les solutions techniques retenues"
-     }
+  "rc": {
+    "title": "Voiture télécommandée",
+    "meta": "OCT. 2026 → AUJOURD’HUI · PROJET TUTORÉ · ÉQUIPE DE 4",
+    "level": "BUT2",
+    "intro": "En équipe de 4, nous concevons toute l’électronique d’une voiture télécommandée et de sa manette, à partir du châssis et de la mécanique d’une voiture RC existante (FTX Comet 1/12).",
+    "steps": [
+      "Cahier des charges et découpage fonctionnel",
+      "Étude et choix des composants",
+      "Schémas et PCB sous KiCad (voiture et manette)",
+      "Tests des composants sur plaque d’essai, puis soudure",
+      "Programmation embarquée et essais"
+    ],
+    "role": "Étude de la mécanique de la voiture, puis conception du schéma et du PCB de la carte de la voiture. En janvier : tests des composants.",
+    "result": "Cahier des charges, choix techniques et PCB des deux cartes terminés. Tests et soudure en janvier.",
+    "acs": [
+      {
+        "comp": "Concevoir",
+        "items": [
+          {
+            "code": "AC21.01",
+            "label": "Proposer des solutions techniques liées à l’analyse fonctionnelle"
+          },
+          {
+            "code": "AC21.02",
+            "label": "Dérisquer les solutions techniques retenues"
+          }
+        ]
+      },
+      {
+        "comp": "Vérifier",
+        "items": [
+          {
+            "code": "AC22.01",
+            "label": "Identifier les tests et mesures à mettre en place pour valider le fonctionnement d’un système"
+          }
+        ]
+      },
+      {
+        "comp": "Maintenir",
+        "items": [
+          {
+            "code": "AC23.03",
+            "label": "Diagnostiquer un dysfonctionnement dans un système"
+          }
+        ]
+      },
+      {
+        "comp": "Implanter",
+        "items": [
+          {
+            "code": "AC24.01ESE",
+            "label": "Appliquer une procédure de fabrication pour implanter les composants matériels et/ou logiciels dans un système"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "comp": "Vérifier",
-    "items": [
-     {
-      "code": "AC22.01",
-      "label": "Identifier les tests et mesures à mettre en place pour valider le fonctionnement d’un système"
-     }
+  },
+  "robot": {
+    "title": "Robot suiveur de ligne",
+    "meta": "MARS – AVR. 2026 · BINÔME",
+    "level": "BUT1",
+    "intro": "Commande analogique : schéma et routage du PCB sous KiCad, réalisation et soudure de la carte, capteur infrarouge, moteur à courant continu. Commande numérique : STM32 programmé pour traiter les signaux du capteur et commander le moteur.",
+    "steps": [
+      "Schéma et routage du PCB de la commande analogique sous KiCad",
+      "Réalisation et soudure de la carte",
+      "Mise en œuvre du capteur infrarouge et du moteur à courant continu",
+      "Programmation de la STM32 : traitement des signaux du capteur et commande du moteur"
+    ],
+    "role": "Travail en binôme sur les deux commandes, analogique et numérique.",
+    "result": "Robot fonctionnel avec les deux commandes : il suit la ligne en autonomie.",
+    "acs": [
+      {
+        "comp": "Concevoir",
+        "items": [
+          {
+            "code": "AC11.02",
+            "label": "Réaliser un prototype pour des solutions techniques matériel et/ou logiciel"
+          },
+          {
+            "code": "AC11.03",
+            "label": "Rédiger un dossier de fabrication à partir d’un dossier de conception"
+          }
+        ]
+      },
+      {
+        "comp": "Vérifier",
+        "items": [
+          {
+            "code": "AC12.01",
+            "label": "Appliquer une procédure d’essais"
+          },
+          {
+            "code": "AC12.02",
+            "label": "Identifier un dysfonctionnement"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "comp": "Maintenir",
-    "items": [
-     {
-      "code": "AC23.03",
-      "label": "Diagnostiquer un dysfonctionnement dans un système"
-     }
+  },
+  "tracker": {
+    "title": "Tracker de lumière",
+    "meta": "MAI – JUIN 2026 · BUREAU D'ÉTUDES DE 5",
+    "level": "BUT1",
+    "intro": "Système motorisé qui s’oriente vers la lumière. Étude du fonctionnement global et de la commande du moteur pas à pas, analyse des deux cartes, code de commande écrit en équipe.",
+    "steps": [
+      "Étude du fonctionnement global du système",
+      "Analyse des deux cartes électroniques",
+      "Étude de la commande du moteur pas à pas",
+      "Écriture du code de commande en équipe"
+    ],
+    "role": "Comprendre le fonctionnement de la carte de commande.",
+    "result": "Fonctionnel en simulation : en remplaçant les deux capteurs de lumière (gauche et droite) par des boutons-poussoirs, le tracker s’orientait du bon côté et s’arrêtait quand les deux étaient activés en même temps. Avec une vraie source de lumière, en revanche, le système ne réagissait pas.",
+    "acs": [
+      {
+        "comp": "Concevoir",
+        "items": [
+          {
+            "code": "AC11.01",
+            "label": "Produire une analyse fonctionnelle d’un système simple"
+          }
+        ]
+      },
+      {
+        "comp": "Vérifier",
+        "items": [
+          {
+            "code": "AC12.01",
+            "label": "Appliquer une procédure d’essais"
+          },
+          {
+            "code": "AC12.02",
+            "label": "Identifier un dysfonctionnement"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "comp": "Implanter",
-    "items": [
-     {
-      "code": "AC24.01ESE",
-      "label": "Appliquer une procédure de fabrication pour implanter les composants matériels et/ou logiciels dans un système"
-     }
+  },
+  "de": {
+    "title": "Dé électronique",
+    "meta": "NOV. – DÉC. 2025 · BINÔME",
+    "level": "BUT1",
+    "intro": "Réalisation d'un prototype complet : schémas, soudure, assemblage, puis correction des bugs.",
+    "steps": [
+      "Schémas",
+      "Soudure des composants",
+      "Assemblage",
+      "Recherche et correction des bugs"
+    ],
+    "role": "Travail en binôme sur l’ensemble des étapes.",
+    "result": "Dé fonctionnel : prototype assemblé, débogué et opérationnel.",
+    "acs": [
+      {
+        "comp": "Concevoir",
+        "items": [
+          {
+            "code": "AC11.02",
+            "label": "Réaliser un prototype pour des solutions techniques matériel et/ou logiciel"
+          }
+        ]
+      },
+      {
+        "comp": "Vérifier",
+        "items": [
+          {
+            "code": "AC12.02",
+            "label": "Identifier un dysfonctionnement"
+          },
+          {
+            "code": "AC12.03",
+            "label": "Décrire un dysfonctionnement"
+          }
+        ]
+      }
     ]
-   }
-  ]
- },
- "robot": {
-  "title": "Robot suiveur de ligne",
-  "meta": "MARS – AVR. 2026 · BINÔME",
-  "level": "BUT1",
-  "intro": "Commande analogique : schéma et routage du PCB sous KiCad, réalisation et soudure de la carte, capteur infrarouge, moteur à courant continu. Commande numérique : STM32 programmé pour traiter les signaux du capteur et commander le moteur.",
-  "steps": [
-   "Schéma et routage du PCB de la commande analogique sous KiCad",
-   "Réalisation et soudure de la carte",
-   "Mise en œuvre du capteur infrarouge et du moteur à courant continu",
-   "Programmation de la STM32 : traitement des signaux du capteur et commande du moteur"
-  ],
-  "role": "Travail en binôme sur les deux commandes, analogique et numérique.",
-  "result": "Robot fonctionnel avec les deux commandes : il suit la ligne en autonomie.",
-  "acs": [
-   {
-    "comp": "Concevoir",
-    "items": [
-     {
-      "code": "AC11.02",
-      "label": "Réaliser un prototype pour des solutions techniques matériel et/ou logiciel"
-     },
-     {
-      "code": "AC11.03",
-      "label": "Rédiger un dossier de fabrication à partir d’un dossier de conception"
-     }
-    ]
-   },
-   {
-    "comp": "Vérifier",
-    "items": [
-     {
-      "code": "AC12.01",
-      "label": "Appliquer une procédure d’essais"
-     },
-     {
-      "code": "AC12.02",
-      "label": "Identifier un dysfonctionnement"
-     }
-    ]
-   }
-  ]
- },
- "tracker": {
-  "title": "Tracker de lumière",
-  "meta": "MAI – JUIN 2026 · BUREAU D'ÉTUDES DE 5",
-  "level": "BUT1",
-  "intro": "Système motorisé qui s’oriente vers la lumière. Étude du fonctionnement global et de la commande du moteur pas à pas, analyse des deux cartes, code de commande écrit en équipe.",
-  "steps": [
-   "Étude du fonctionnement global du système",
-   "Analyse des deux cartes électroniques",
-   "Étude de la commande du moteur pas à pas",
-   "Écriture du code de commande en équipe"
-  ],
-  "role": "Comprendre le fonctionnement de la carte de commande.",
-  "result": "Fonctionnel en simulation : en remplaçant les deux capteurs de lumière (gauche et droite) par des boutons-poussoirs, le tracker s’orientait du bon côté et s’arrêtait quand les deux étaient activés en même temps. Avec une vraie source de lumière, en revanche, le système ne réagissait pas.",
-  "acs": [
-   {
-    "comp": "Concevoir",
-    "items": [
-     {
-      "code": "AC11.01",
-      "label": "Produire une analyse fonctionnelle d’un système simple"
-     }
-    ]
-   },
-   {
-    "comp": "Vérifier",
-    "items": [
-     {
-      "code": "AC12.01",
-      "label": "Appliquer une procédure d’essais"
-     },
-     {
-      "code": "AC12.02",
-      "label": "Identifier un dysfonctionnement"
-     }
-    ]
-   }
-  ]
- },
- "de": {
-  "title": "Dé électronique",
-  "meta": "NOV. – DÉC. 2025 · BINÔME",
-  "level": "BUT1",
-  "intro": "Réalisation d'un prototype complet : schémas, soudure, assemblage, puis correction des bugs.",
-  "steps": [
-   "Schémas",
-   "Soudure des composants",
-   "Assemblage",
-   "Recherche et correction des bugs"
-  ],
-  "role": "Travail en binôme sur l’ensemble des étapes.",
-  "result": "Dé fonctionnel : prototype assemblé, débogué et opérationnel.",
-  "acs": [
-   {
-    "comp": "Concevoir",
-    "items": [
-     {
-      "code": "AC11.02",
-      "label": "Réaliser un prototype pour des solutions techniques matériel et/ou logiciel"
-     }
-    ]
-   },
-   {
-    "comp": "Vérifier",
-    "items": [
-     {
-      "code": "AC12.02",
-      "label": "Identifier un dysfonctionnement"
-     },
-     {
-      "code": "AC12.03",
-      "label": "Décrire un dysfonctionnement"
-     }
-    ]
-   }
-  ]
- }
+  }
 };
 const BUT1 = [
   { id: 'tracker', title: 'Tracker de lumière', meta: 'MAI – JUIN 2026 · BUREAU D\'ÉTUDES DE 5', media: '', img: 'img/tracker.jpg', fit: 'cover', alt: 'Tracker de lumière et ses deux capteurs', hasImg2: false, img2: '', alt2: '', desc: 'Système motorisé qui s\'oriente vers la lumière : analyse des cartes et commande d\'un moteur pas à pas.', role: 'Comprendre le fonctionnement de la carte de commande.', result: '[RÉSULTAT À PRÉCISER]', status: 'TERMINÉ', tags: ['Moteur pas à pas', 'Analyse de cartes', 'Travail en équipe'] },
@@ -584,17 +585,17 @@ class Component extends DCLogic {
       rcBtn: btn('rc'), rcExpanded: o === 'rc' ? 'true' : 'false', rcRing: o === 'rc' ? '#222222' : '#DADAD6', toggleRc: () => this.toggle('rc'),
       closeDetail: () => this.setState({ open: null }),
       rcChoices: [
-        { k: 'MICROCONTRÔLEUR', v: 'STM32 Nucleo-L432KC' },
+        { k: 'MICROCONTRÔLEUR', v: 'STM32 NUCLEO-F303K8' },
         { k: 'LIAISON RADIO', v: 'Module HC-12' },
         { k: 'COMMANDE', v: 'Joysticks analogiques' },
         { k: 'CARTES', v: 'Voiture + manette, KiCad' }
       ],
       rcSteps: [
-        { n: '01', t: 'Architecture et choix des composants' },
-        { n: '02', t: 'Schémas et routage PCB sous KiCad (voiture et manette)' },
-        { n: '03', t: 'Fabrication, implantation et soudure' },
-        { n: '04', t: 'Programmation embarquée : joysticks, radio, propulsion, direction' },
-        { n: '05', t: 'Tests : chaque carte, liaison radio, voiture complète' }
+        { n: '01', t: "Cahier des charges et découpage fonctionnel" },
+        { n: '02', t: "Étude et choix des composants" },
+        { n: '03', t: "Schémas et PCB sous KiCad (voiture et manette)" },
+        { n: '04', t: "Tests des composants sur plaque d’essai, puis soudure" },
+        { n: '05', t: "Programmation embarquée et essais" }
       ],
       rcTags: ['KiCad', 'Routage PCB', 'Soudure', 'STM32', 'Programmation embarquée', 'Liaison radio HC-12', 'Tests'],
       but1: BUT1.map((p) => ({ ...p, btn: btn(p.id), expanded: o === p.id ? 'true' : 'false', ring: o === p.id ? '#222222' : '#DADAD6', toggle: () => this.toggle(p.id) })),

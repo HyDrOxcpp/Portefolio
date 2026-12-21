@@ -22,8 +22,9 @@ button:focus-visible,a:focus-visible{outline:2px solid #222222;outline-offset:3p
 :root{--acc:#45484D;--acc-hi:#6B6F73;--acc-soft:#FFFFFF}
 .js-rv .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .js-rv .rv.in{opacity:1;transform:none}
-.lift{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.lift:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(30,32,35,.10);border-color:var(--acc-hi)!important}
+.lift{transition:border-color .3s ease,background-color .3s ease}
+.lift:hover{border-color:#9C9C98!important}
+html:not([data-theme="light"]) .lift:hover{border-color:#5E5E5E!important}
 .btn-acc{transition:background .2s,color .2s,border-color .2s}
 .btn-acc:hover{background:var(--acc)!important;border-color:var(--acc)!important;color:#FFFFFF!important}
 .flink{color:#3A3D42;text-decoration:none}.flink:hover{color:var(--acc)}

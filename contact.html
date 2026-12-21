@@ -19,8 +19,9 @@ a:focus-visible{outline:2px solid #222222;outline-offset:3px}
 :root{--acc:#45484D;--acc-hi:#6B6F73;--acc-soft:#FFFFFF}
 .js-rv .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .js-rv .rv.in{opacity:1;transform:none}
-.lift{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.lift:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(30,32,35,.10);border-color:var(--acc-hi)!important}
+.lift{transition:border-color .3s ease,background-color .3s ease}
+.lift:hover{border-color:#9C9C98!important}
+html:not([data-theme="light"]) .lift:hover{border-color:#5E5E5E!important}
 .btn-acc{transition:background .2s,color .2s,border-color .2s}
 .btn-acc:hover{background:var(--acc)!important;border-color:var(--acc)!important;color:#FFFFFF!important}
 .flink{color:#3A3D42;text-decoration:none}.flink:hover{color:var(--acc)}
@@ -35,6 +36,13 @@ html:not([data-theme="light"]) .cbtn{background:#333333;border-color:#3A3A3A;col
 html:not([data-theme="light"]) .cbtn:hover{border-color:#E9E9E6}
 html:not([data-theme="light"]) .cbtn.prim{background:#E9E9E6;color:#222222}
 .cbtn.prim{background:#222222;border-color:#222222;color:#F5F5F5}
+
+.gl-cbg{position:absolute;left:0;right:0;top:0;height:760px;pointer-events:none;z-index:0;overflow:hidden}
+.gl-cbg .dots{position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(34,34,34,.16) 1px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 72% 20%,#000 0%,rgba(0,0,0,.45) 45%,transparent 78%);mask-image:radial-gradient(ellipse 70% 80% at 72% 20%,#000 0%,rgba(0,0,0,.45) 45%,transparent 78%)}
+.gl-cbg .glow{position:absolute;right:-8%;top:-18%;width:min(760px,80vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0))}
+html:not([data-theme="light"]) .gl-cbg .dots{background-image:radial-gradient(circle at 1px 1px,rgba(233,233,230,.14) 1px,transparent 1.6px)}
+html:not([data-theme="light"]) .gl-cbg .glow{background:radial-gradient(closest-side,rgba(233,233,230,.07),rgba(233,233,230,0))}
+.gl-croot>main,.gl-croot>footer{position:relative;z-index:1}
 
 html,body{overscroll-behavior-x:none}
 html:not([data-theme="light"]){--acc:#C9C9C5;--acc-soft:#3A3A3A;color-scheme:dark}
@@ -186,7 +194,8 @@ body{padding-bottom:84px}
 @media (prefers-reduced-motion: reduce){.gl-rail,.gl-lbl,.gl-txt{transition:none}.gl-mono::after,.gl-rail.gl-intro{animation:none}}
 </style>
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #222222; background-color: #E9E9E6; min-height: 100vh; display: flex; flex-direction: column">
+<div class="gl-croot" style="position: relative; overflow-x: hidden; font-family: Inter, system-ui, sans-serif; color: #222222; background-color: #E9E9E6; min-height: 100vh; display: flex; flex-direction: column">
+<div class="gl-cbg" aria-hidden="true"><div class="glow"></div><div class="dots"></div></div>
 
 <div class="gl-rail-wrap">
 <dc-import name="Anim-Nav" current="3" hint-size="64px,440px"></dc-import>
